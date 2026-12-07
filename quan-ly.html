@@ -65,6 +65,39 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sched{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin:6px 0}
 .ovl{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:50}
 .ovl .card{width:min(520px,100%);max-height:90vh;overflow:auto;margin:0}
+/* điểm danh nhanh, lịch tuần, PDF */
+.seg{display:flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px;width:fit-content;max-width:100%;overflow-x:auto}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:9px;min-height:40px;cursor:pointer;font-weight:600;color:var(--mute);white-space:nowrap}.seg button.on{background:var(--blue);color:#fff}
+.dcard h3{font-size:17px}.offc{opacity:.75}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.sc{border:0;border-radius:99px;padding:9px 14px;min-height:42px;font-size:15px;cursor:pointer;font-weight:500}
+.sc.ok{background:var(--blueBg);color:var(--blue)}.sc.abs{background:var(--redBg);color:var(--red);text-decoration:line-through}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wday{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:120px}.wday.today{border-color:var(--blue);box-shadow:0 0 0 2px var(--blueBg)}
+.wh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}.wh span{color:var(--mute);font-size:13px}
+.wblk{display:grid;gap:1px;width:100%;text-align:left;background:var(--blueBg);border:0;border-left:4px solid var(--blue);border-radius:8px;padding:7px 8px;margin-bottom:6px;cursor:pointer;color:var(--ink);font-size:13px}
+.wblk b{font-size:13px}.wblk span{font-weight:600;line-height:1.25}.wblk small{color:var(--mute)}
+.wst{font-size:12px;font-weight:600}.wst.ok{color:var(--ok)}.wst.off{color:var(--red)}.wst.todo{color:#b26b00}
+@media(max-width:900px){.week{grid-template-columns:1fr}.wday{min-height:0}}
+.pp{width:1123px;min-height:794px;background:#fff;color:#18233d;padding:44px 48px;font-family:"Be Vietnam Pro",sans-serif;box-sizing:border-box}
+.pph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1b2f78;padding-bottom:14px;margin-bottom:22px}.pph h1{font-size:32px;color:#1b2f78}.pph p{margin:6px 0 0;font-size:16px;color:#5d6680}.pph span{color:#5d6680;font-size:14px}
+.ppg{display:grid;gap:12px}.ppd{background:#1b2f78;color:#fff;font-weight:700;text-align:center;padding:9px;border-radius:10px 10px 0 0;font-size:17px}
+.ppb{border:1px solid #dfe4ef;border-top:0;padding:12px;display:grid;gap:3px;background:#f6f8fe}.ppb:nth-child(odd){background:#fff}.ppb b{font-size:16px;color:#2346b8}.ppb span{font-size:15px;font-weight:600;line-height:1.3}.ppb small{font-size:13px;color:#5d6680}
+.ppf{margin-top:26px;font-size:14px;color:#5d6680}
+/* thống kê */
+.hero{background:linear-gradient(135deg,#1b2f78,#2346b8);color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:16px;display:grid;gap:8px}
+.hero span{opacity:.85;font-size:15px}.hero b{font-size:clamp(30px,6vw,46px);line-height:1.1;display:block;margin:4px 0}.hero p{margin:4px 0 0;font-size:16px;line-height:1.5}.hero p b{display:inline;font-size:inherit}.hero small{opacity:.7;font-size:13px}
+.kpis.big .kpi b{font-size:clamp(22px,3.2vw,30px)}
+.grid2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.grid2 .card{margin:0}.grid2{margin-bottom:16px}
+.hbar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;background:none;border:0;padding:7px 4px;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;color:var(--ink)}
+.hbar:hover{background:var(--blueBg)}.hl{display:grid}.hl b{font-size:14px;line-height:1.3}.hl small{color:var(--mute);font-size:12px}
+.ht{height:12px;background:var(--blueBg);border-radius:99px;overflow:hidden}.ht i{display:block;height:100%;background:var(--blue);border-radius:99px}.hv{font-weight:700;font-size:14px;white-space:nowrap}
+.mbars{display:flex;gap:10px;align-items:flex-end;height:220px}.mb{flex:1;display:grid;gap:4px;justify-items:center;height:100%;grid-template-rows:1fr auto auto}
+.mc{display:flex;gap:3px;align-items:flex-end;height:100%;width:100%;justify-content:center}.mc i{width:40%;max-width:26px;border-radius:5px 5px 0 0;min-height:2px}
+.mc i.a,.lg.a{background:var(--blue)}.mc i.p,.lg.p{background:var(--ok)}.lg{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle}
+.mb b{font-size:12px;white-space:nowrap}.mb span{font-size:12px;color:var(--mute)}
+@media(max-width:600px){.kpis.big{grid-template-columns:1fr 1fr}.kpis.big .kpi:first-child{grid-column:1/-1}.hero{padding:18px}}
+@media(max-width:600px){.hbar{grid-template-columns:1fr auto}.ht{grid-column:1/-1;order:3}}
 /* parent view */
 .ph{max-width:560px;margin:0 auto;padding:0 16px 48px}
 .demo{background:#f6c445;color:#2b2100;padding:10px 16px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -125,6 +158,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 function cls(id){return S.classes.find(c=>c.id===id)}
 function stu(id){return S.students.find(s=>s.id===id)}
 function feeOf(se){return se.fee!=null&&se.fee!==''?+se.fee:(+(cls(se.cls)?.fee)||0)}
+function chargeOf(se,s){const o=s&&s.fees&&s.fees[se.cls];return o!=null&&o!==''?+o:feeOf(se)}
 function genMonth(cid,ym){
   const c=cls(cid);if(!c)return 0;const[y,m]=ym.split('-').map(Number);let added=0;
   for(let d=new Date(y,m-1,1);d.getMonth()===m-1;d.setDate(d.getDate()+1)){
@@ -139,7 +173,7 @@ function statement(s,upto){
   const ses=S.sessions.filter(x=>s.cls.includes(x.cls)&&x.date<=upto&&(!s.from||x.date>=s.from)).sort((a,b)=>(a.date+a.s).localeCompare(b.date+b.s));
   const M={};const mo=ym=>M[ym]||(M[ym]={ym,items:[],n:0,amt:0,paid:0,pays:[],by:{}});
   let charged=0,paid=0;
-  for(const x of ses){const st=x.off?'off':x.absent.includes(s.id)?'abs':'ok',f=feeOf(x),o=mo(x.date.slice(0,7));o.items.push({x,st,f});if(st==='ok'){o.n++;o.amt+=f;charged+=f;const g=o.by[x.cls+'|'+f]||(o.by[x.cls+'|'+f]={cls:x.cls,f,n:0});g.n++}}
+  for(const x of ses){const st=x.off?'off':x.absent.includes(s.id)?'abs':'ok',f=chargeOf(x,s),o=mo(x.date.slice(0,7));o.items.push({x,st,f});if(st==='ok'){o.n++;o.amt+=f;charged+=f;const g=o.by[x.cls+'|'+f]||(o.by[x.cls+'|'+f]={cls:x.cls,f,n:0});g.n++}}
   for(const p of S.payments.filter(p=>p.sid===s.id)){const o=mo(p.date.slice(0,7));o.paid+=+p.amount;o.pays.push(p);paid+=+p.amount}
   const months=Object.values(M).sort((a,b)=>a.ym.localeCompare(b.ym));let run=0;
   for(const o of months){run+=o.amt-o.paid;o.run=run}
@@ -176,35 +210,62 @@ function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(h.startsWith('ph-')){const parts=h.slice(3).split('-');const c=S.classes.find(c=>h.slice(3)===hkey(c.id)||h.slice(3).startsWith(hkey(c.id)+'-'));
     if(c){const rest=h.slice(3+hkey(c.id).length+1);const s=S.students.find(s=>s.code.toLowerCase()===rest);PH={cls:c.id,sid:s?.id||null};return render()}}
-  PH=null;const t=['tong-quan','lop-hoc','hoc-sinh','diem-danh','thu-hoc-phi','cai-dat'];if(t.includes(h))tab=h;render();
+  PH=null;const t=['tong-quan','lich-tuan','lop-hoc','hoc-sinh','diem-danh','thu-hoc-phi','cai-dat'];if(t.includes(h))tab=h;render();
 }
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 addEventListener('hashchange',route);
 
 /* ---------- giao diện quản lý ---------- */
-const TABS=[['tong-quan','Tổng quan'],['lop-hoc','Lớp & lịch học'],['hoc-sinh','Học sinh'],['diem-danh','Điểm danh'],['thu-hoc-phi','Thu học phí'],['cai-dat','Cài đặt']];
+const TABS=[['tong-quan','Tổng quan'],['lich-tuan','Lịch tuần'],['lop-hoc','Lớp & lịch học'],['hoc-sinh','Học sinh'],['diem-danh','Điểm danh'],['thu-hoc-phi','Thu học phí'],['cai-dat','Cài đặt']];
 const clsOpts=(sel,all)=>(all?`<option value="">Tất cả lớp</option>`:'')+S.classes.map(c=>`<option value="${esc(c.id)}"${c.id===sel?' selected':''}>${esc(cname(c))}</option>`).join('');
 const schedText=c=>c.sched.length?c.sched.map(x=>`${DOWL[x.d]} ${x.s}–${x.e}`).join(' · '):'<span class="mute">Chưa nhập lịch</span>';
 const inCls=cid=>S.students.filter(s=>s.cls.includes(cid)&&s.active!==false);
 
 function render(){
   if(PH)return renderParent();
-  const body={'tong-quan':vOverview,'lop-hoc':vClasses,'hoc-sinh':vStudents,'diem-danh':vAttend,'thu-hoc-phi':vFee,'cai-dat':vSettings}[tab]();
+  const body={'tong-quan':vOverview,'lop-hoc':vClasses,'hoc-sinh':vStudents,'diem-danh':vAttend,'thu-hoc-phi':vFee,'cai-dat':vSettings,'lich-tuan':vWeek}[tab]();
   $('#app').innerHTML=`<header class="top"><h1>${esc(S.settings.center)} · Quản lý học phí</h1>
   <p>Ngày chốt sổ: <b>${dmy(S.settings.cutoff||TODAY)}</b>${S.demo?' · đang dùng dữ liệu ảo (tên học sinh, điểm danh, thanh toán là giả lập)':''}</p>
   <nav class="tabs">${TABS.map(([k,l])=>`<button data-act="tab" data-k="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</nav></header><main>${body}</main>`;
 }
+function hm(sc){const[h1,m1]=sc.s.split(':').map(Number),[h2,m2]=(sc.e||sc.s).split(':').map(Number);return Math.max(0,h2*60+m2-h1*60-m1)}
+const n1=v=>(Math.round(v*10)/10).toString().replace('.',',');
+const tr=v=>v>=1e6?(Math.round(v/1e5)/10).toString().replace('.',',')+' triệu':vnd(v);
 function vOverview(){
-  const all=S.students.filter(s=>s.active!==false).map(s=>({s,st:statement(s)}));
+  const act=S.students.filter(s=>s.active!==false),all=act.map(s=>({s,st:statement(s)}));
+  const teach=S.classes.filter(c=>c.sched.length&&!c.hide);
+  const W=52/12; // số tuần trung bình mỗi tháng
+  const per=teach.map(c=>{const ss=inCls(c.id),bpw=c.sched.length,mins=c.sched.reduce((a,x)=>a+hm(x),0);
+    const one=ss.reduce((a,s)=>a+chargeOf({cls:c.id,fee:null},s),0);return{c,n:ss.length,bpw,mins,month:Math.round(one*bpw*W)}}).sort((a,b)=>b.month-a.month);
+  const uniq=new Set(teach.flatMap(c=>inCls(c.id).map(s=>s.id))).size,enrol=per.reduce((a,x)=>a+x.n,0);
+  const bpw=per.reduce((a,x)=>a+x.bpw,0),hpw=per.reduce((a,x)=>a+x.mins,0)/60,est=per.reduce((a,x)=>a+x.month,0);
   const due=all.reduce((a,x)=>a+Math.max(0,x.st.due),0),debtors=all.filter(x=>x.st.due>0).sort((a,b)=>b.st.due-a.st.due);
-  const ym=TODAY.slice(0,7),got=S.payments.filter(p=>p.date.startsWith(ym)).reduce((a,p)=>a+ +p.amount,0);
-  return `<div class="kpis"><div class="kpi"><span>Tổng còn phải thu</span><b class="red">${vnd(due)}</b><span>tính đến ${dmy(S.settings.cutoff||TODAY)}</span></div>
-  <div class="kpi"><span>Đã thu ${ymLabel(ym).toLowerCase()}</span><b class="blue">${vnd(got)}</b><span>${S.payments.filter(p=>p.date.startsWith(ym)).length} lần chuyển</span></div>
-  <div class="kpi"><span>Học sinh còn nợ</span><b>${debtors.length} / ${all.length}</b><span>${S.classes.length} lớp</span></div></div>
+  // từng tháng: tiền học đã phát sinh (theo điểm danh) và đã thu
+  const M={};for(const x of all)for(const o of x.st.months){const m=M[o.ym]||(M[o.ym]={amt:0,paid:0});m.amt+=o.amt;m.paid+=o.paid}
+  const yms=Object.keys(M).sort().slice(-6),mx=Math.max(1,...yms.map(k=>Math.max(M[k].amt,M[k].paid)));
+  const ym=TODAY.slice(0,7),cur=M[ym]||{amt:0,paid:0};
+  const maxc=Math.max(1,...per.map(x=>x.month));
+  const T=(S.settings.teacher||'cô').replace(/^./,c=>c.toUpperCase());
+  return `<div class="hero"><div><span>Mỗi tháng dự kiến thu khoảng</span><b>${tr(est)}</b>
+    <p>${T} đang dạy <b>${teach.length} lớp</b>, <b>${uniq} học sinh</b>, <b>${bpw} buổi</b> mỗi tuần (khoảng <b>${n1(hpw)} giờ</b>).</p></div>
+    <small>Tính theo lịch học hằng tuần, sĩ số và học phí hiện tại, trung bình ${(Math.round(W*10)/10).toString().replace('.',',')} tuần một tháng, chưa trừ buổi nghỉ.</small></div>
+  <div class="kpis big">
+    <div class="kpi"><span>Học sinh</span><b>${uniq}</b><span>${enrol} lượt đăng ký (có em học 2 lớp)</span></div>
+    <div class="kpi"><span>Số lớp</span><b>${teach.length}</b><span>${bpw} buổi / tuần</span></div>
+    <div class="kpi"><span>Giờ dạy</span><b>${n1(hpw)} giờ</b><span>mỗi tuần · khoảng ${Math.round(hpw*W)} giờ / tháng</span></div>
+    <div class="kpi"><span>${ymLabel(ym)}</span><b class="blue">${tr(cur.amt)}</b><span>tiền học đến hôm nay · đã thu ${tr(cur.paid)}</span></div>
+    <div class="kpi"><span>Còn phải thu</span><b class="red">${tr(due)}</b><span>${debtors.length} em chưa đóng đủ</span></div>
+  </div>
+  <div class="grid2">
+  <div class="card"><h2>Mỗi lớp mang lại bao nhiêu mỗi tháng</h2><p class="mute" style="margin:0 0 10px">Ước tính theo sĩ số và lịch học hiện tại.</p>
+    ${per.map(x=>`<button class="hbar" data-act="feecls" data-k="${esc(x.c.id)}"><span class="hl"><b>${esc(cname(x.c))}</b><small>${x.n} HS · ${x.bpw} buổi/tuần</small></span><span class="ht"><i style="width:${Math.max(2,x.month/maxc*100)}%"></i></span><span class="hv">${tr(x.month)}</span></button>`).join('')||'<p class="mute">Chưa có lớp nào có lịch học.</p>'}</div>
+  <div class="card"><h2>Tiền học từng tháng</h2><p class="mute" style="margin:0 0 10px"><i class="lg a"></i> Tiền học theo điểm danh &nbsp; <i class="lg p"></i> Đã thu</p>
+    ${yms.length?`<div class="mbars">${yms.map(k=>`<div class="mb"><div class="mc"><i class="a" style="height:${M[k].amt/mx*100}%" title="${vnd(M[k].amt)}"></i><i class="p" style="height:${M[k].paid/mx*100}%" title="${vnd(M[k].paid)}"></i></div><b>${tr(M[k].amt)}</b><span>T${+k.slice(5)}/${k.slice(2,4)}</span></div>`).join('')}</div>`:'<p class="mute">Chưa có buổi học nào được điểm danh.</p>'}</div>
+  </div>
   <div class="card"><h2>Các lớp</h2><div class="scroll"><table class="stack"><thead><tr><th>Lớp</th><th>Lịch tuần</th><th class="n">Học phí/buổi</th><th class="n">Sĩ số</th><th class="n">Còn phải thu</th><th></th></tr></thead><tbody>
   ${S.classes.map(c=>{const ss=inCls(c.id),d=ss.reduce((a,s)=>a+Math.max(0,statement(s).due),0);return `<tr><td><b>${esc(cname(c))}</b> <span class="tag">${esc(c.id)}</span></td><td>${schedText(c)}</td><td class="n">${c.fee?vnd(c.fee):'<span class="mute">chưa nhập</span>'}</td><td class="n">${ss.length}</td><td class="n ${d?'red':''}">${vnd(d)}</td><td><button class="btn sm ghost" data-act="feecls" data-k="${esc(c.id)}">Thu học phí</button> <button class="btn sm ghost" data-act="zalo" data-k="${esc(c.id)}">Copy tin nhắn</button></td></tr>`}).join('')}
   </tbody></table></div></div>
-  <div class="card"><h2>Nợ nhiều nhất</h2>${debtors.length?`<table class="stack"><thead><tr><th>Học sinh</th><th>Lớp</th><th class="n">Còn nợ</th><th></th></tr></thead><tbody>${debtors.slice(0,10).map(x=>`<tr><td>${esc(x.s.name)} <span class="tag">${esc(x.s.code)}</span></td><td>${esc(x.s.cls.join(', '))}</td><td class="n red">${vnd(x.st.due)}</td><td><button class="btn sm ghost" data-act="slip" data-k="${x.s.id}">Xem phiếu</button></td></tr>`).join('')}</tbody></table>`:'<p class="mute">Không ai còn nợ.</p>'}</div>`;
+  <div class="card"><h2>Còn nợ nhiều nhất</h2>${debtors.length?`<table class="stack"><thead><tr><th>Học sinh</th><th>Lớp</th><th class="n">Còn nợ</th><th></th></tr></thead><tbody>${debtors.slice(0,10).map(x=>`<tr><td>${esc(x.s.name)} <span class="tag">${esc(x.s.code)}</span></td><td>${esc(x.s.cls.join(', '))}</td><td class="n red">${vnd(x.st.due)}</td><td><button class="btn sm ghost" data-act="slip" data-k="${x.s.id}">Xem phiếu</button></td></tr>`).join('')}</tbody></table>`:'<p class="mute">Không ai còn nợ.</p>'}</div>`;
 }
 function vClasses(){
   return `<div class="note" style="margin-bottom:16px">Nhập học phí một buổi và lịch học trong tuần của từng lớp. Ở tab Điểm danh, bấm “Tạo buổi theo lịch” để sinh các buổi trong tháng, sau đó tích học sinh vắng. Buổi nào thầy nghỉ thì đánh dấu “GV nghỉ”, buổi đó không tính tiền cho ai.</div>
@@ -218,6 +279,7 @@ function vClasses(){
   <button class="btn sm danger" data-act="delsch" data-c="${esc(c.id)}" data-i="${i}" aria-label="Xóa buổi trong tuần">✕</button></div>`).join('')}
   <button class="btn sm ghost" data-act="addsch" data-c="${esc(c.id)}">+ Thêm buổi trong tuần</button>
   <label class="f" style="margin-top:10px">Ghi chú<input value="${esc(c.note)}" data-f="note" data-c="${esc(c.id)}"></label>
+  <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px"><input type="checkbox" data-f="chide" data-c="${esc(c.id)}" ${c.hide?'checked':''} style="min-height:auto"> Lớp thử / nội bộ: không đưa vào thống kê và lịch PDF</label>
   <div class="row" style="margin-top:12px"><button class="btn sm danger" data-act="delcls" data-c="${esc(c.id)}">Xóa lớp</button></div></div>`).join('')}</div>`;
 }
 function vStudents(){
@@ -229,21 +291,95 @@ function vStudents(){
   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Học sinh (${list.length})</h2>
   <div class="row"><select data-f="stucls">${clsOpts(f.cls,true)}</select><input type="search" placeholder="Tìm tên, mã…" value="${esc(f.q)}" data-f="stuq"></div></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Họ tên</th><th>Lớp</th><th>Phụ huynh</th><th class="n">Còn nợ</th><th></th></tr></thead><tbody>
-  ${list.map(s=>{const d=statement(s).due;return `<tr><td><span class="tag">${esc(s.code)}</span></td><td>${esc(s.name)}${s.active===false?' <span class="mute">(đã nghỉ)</span>':''}</td><td>${esc(s.cls.join(', '))}</td><td>${esc(s.parent)} ${esc(s.phone)}</td><td class="n ${d>0?'red':''}">${vnd(d)}</td><td><button class="btn sm ghost" data-act="editstu" data-k="${s.id}">Sửa</button> <button class="btn sm ghost" data-act="slip" data-k="${s.id}">Phiếu</button></td></tr>`}).join('')}
+  ${list.map(s=>{const d=statement(s).due;return `<tr><td><span class="tag">${esc(s.code)}</span></td><td>${esc(s.name)}${s.active===false?' <span class="mute">(đã nghỉ)</span>':''}${s.fees?Object.entries(s.fees).map(([c,v])=>` <span class="tag">${esc(c)}: ${vnd(v)}</span>`).join(''):''}</td><td>${esc(s.cls.join(', '))}</td><td>${esc(s.parent)} ${esc(s.phone)}</td><td class="n ${d>0?'red':''}">${vnd(d)}</td><td><button class="btn sm ghost" data-act="editstu" data-k="${s.id}">Sửa</button> <button class="btn sm ghost" data-act="slip" data-k="${s.id}">Phiếu</button></td></tr>`}).join('')}
   </tbody></table></div></div>`;
 }
+const modeBar=()=>`<div class="seg" role="tablist"><button class="${view.att.mode!=='thang'?'on':''}" data-act="attmode" data-k="ngay">Điểm danh theo ngày</button><button class="${view.att.mode==='thang'?'on':''}" data-act="attmode" data-k="thang">Cả tháng</button></div>`;
+const addDays=(ds,n)=>{const d=parseD(ds);d.setDate(d.getDate()+n);return ymd(d)};
+function vDay(){
+  const d=view.att.day||TODAY,wd=parseD(d).getDay();
+  const blocks=[];
+  for(const c of S.classes){
+    const ses=S.sessions.filter(x=>x.cls===c.id&&x.date===d);
+    ses.forEach(x=>blocks.push({c,x,s:x.s,e:x.e}));
+    c.sched.filter(sc=>+sc.d===wd&&!ses.some(x=>x.s===sc.s)).forEach(sc=>blocks.push({c,x:null,s:sc.s,e:sc.e}));
+  }
+  blocks.sort((a,b)=>a.s.localeCompare(b.s));
+  const card=({c,x,s,e})=>{const ss=inCls(c.id).filter(st=>!st.from||st.from<=d);
+    const head=`<div class="row" style="justify-content:space-between"><div><h3>${esc(s)}–${esc(e||'')} · ${esc(cname(c))}</h3><span class="mute">${ss.length} học sinh · ${c.fee?vnd(c.fee)+'/buổi':'chưa có học phí'}</span></div>`;
+    if(!x){return `<div class="card dcard">${head}</div>${d>TODAY?'<p class="mute" style="margin:8px 0 0">Chưa tới ngày học.</p>':`<p class="mute" style="margin:8px 0">Chưa điểm danh buổi này.</p><div class="row"><button class="btn" data-act="mkses" data-c="${esc(c.id)}" data-s="${esc(s)}" data-e="${esc(e||'')}">Có học · tất cả có mặt</button><button class="btn ghost" data-act="mkoff" data-c="${esc(c.id)}" data-s="${esc(s)}" data-e="${esc(e||'')}">Cô nghỉ buổi này</button></div>`}</div>`}
+    const pres=ss.filter(st=>!x.absent.includes(st.id)).length;
+    return `<div class="card dcard${x.off?' offc':''}">${head}<span class="tag" style="${x.off?'background:var(--redBg);color:var(--red)':''}">${x.off?'Cô nghỉ – không tính tiền':`Có mặt ${pres}/${ss.length}`}</span></div>
+    ${x.off?'':`<p class="mute" style="margin:8px 0 6px;font-size:14px">Chạm vào tên em vắng (chạm lại để bỏ).</p><div class="chips">${ss.map(st=>{const a=x.absent.includes(st.id);return `<button class="sc ${a?'abs':'ok'}" data-act="tick" data-k="${x.id}" data-s="${st.id}" aria-pressed="${a}">${a?'✗ ':''}${esc(st.name)}</button>`}).join('')}</div>`}
+    <div class="row" style="margin-top:10px"><button class="btn sm ghost" data-act="off" data-k="${x.id}">${x.off?'Đổi lại: có dạy':'Cô nghỉ buổi này'}</button><button class="btn sm danger" data-act="delses" data-k="${x.id}">Xoá buổi</button></div></div>`};
+  return `${modeBar()}<div class="card"><div class="row" style="justify-content:space-between"><div class="row"><button class="btn ghost sm" data-act="dayprev" aria-label="Ngày trước">‹</button>
+    <input type="date" value="${d}" data-f="attday" aria-label="Ngày"><button class="btn ghost sm" data-act="daynext" aria-label="Ngày sau">›</button>${d!==TODAY?'<button class="btn sm" data-act="daytoday">Hôm nay</button>':''}</div>
+    <b>${DOWL[wd]}, ${dmy(d)}</b></div></div>
+  ${blocks.length?blocks.map(card).join(''):`<div class="card"><p class="mute">Ngày này không có lớp theo lịch.</p></div>`}
+  <div class="card"><div class="row"><select id="bu_cls" aria-label="Lớp học bù">${clsOpts(S.classes[0]?.id)}</select><input type="time" id="bu_s" value="18:00" aria-label="Giờ bắt đầu"><input type="time" id="bu_e" value="20:00" aria-label="Giờ kết thúc"><button class="btn ghost" data-act="mkbu">+ Thêm buổi học bù ngày này</button></div></div>`;
+}
 function vAttend(){
+  if(view.att.mode!=='thang')return vDay();
   const v=view.att,c=cls(v.cls);if(!c)return '<p>Chưa có lớp.</p>';
   const ses=S.sessions.filter(x=>x.cls===c.id&&x.date.startsWith(v.ym)).sort((a,b)=>(a.date+a.s).localeCompare(b.date+b.s));
   const ss=inCls(c.id).filter(s=>true);
-  return `<div class="card"><div class="row"><select data-f="attcls" aria-label="Lớp">${clsOpts(c.id)}</select><input type="month" value="${v.ym}" data-f="attym" aria-label="Tháng">
+  return `${modeBar()}<div class="card"><div class="row"><select data-f="attcls" aria-label="Lớp">${clsOpts(c.id)}</select><input type="month" value="${v.ym}" data-f="attym" aria-label="Tháng">
   <button class="btn" data-act="gen">Tạo buổi theo lịch</button><button class="btn ghost" data-act="addses">+ Buổi học bù / thêm</button></div>
   <p class="mute" style="margin:10px 0 0">${esc(c.id)}: ${schedText(c)} · ${c.fee?vnd(c.fee)+'/buổi':'<b class="red">chưa nhập học phí</b>'}. Bấm vào ô để đổi Có mặt ↔ Vắng.</p></div>
   ${ses.length?`<div class="card scroll"><table class="att"><thead><tr><th>Học sinh</th>${ses.map(x=>`<th><div>${dm(x.date)}</div><div class="mute" style="font-weight:400">${esc(x.s)}</div>
   <button class="btn sm ${x.off?'danger':'ghost'}" style="min-height:30px;padding:2px 6px;font-size:12px;margin-top:4px" data-act="off" data-k="${x.id}">${x.off?'GV nghỉ':'Có dạy'}</button>
   <button class="btn sm danger" style="min-height:30px;padding:2px 6px;font-size:12px;margin-top:4px" data-act="delses" data-k="${x.id}" aria-label="Xóa buổi">✕</button></th>`).join('')}<th>Số buổi</th><th>Tiền</th></tr></thead><tbody>
-  ${ss.map(s=>{let n=0,m=0;const cells=ses.map(x=>{const pre=s.from&&x.date<s.from;if(x.off||pre)return `<td><span class="cell off" style="display:inline-grid;place-items:center">${pre?'·':'–'}</span></td>`;const a=x.absent.includes(s.id);if(!a){n++;m+=feeOf(x)}return `<td><button class="cell ${a?'abs':'ok'}" data-act="tick" data-k="${x.id}" data-s="${s.id}" aria-label="${esc(s.name)} ${dm(x.date)} ${a?'vắng':'có mặt'}">${a?'V':'✓'}</button></td>`}).join('');
+  ${ss.map(s=>{let n=0,m=0;const cells=ses.map(x=>{const pre=s.from&&x.date<s.from;if(x.off||pre)return `<td><span class="cell off" style="display:inline-grid;place-items:center">${pre?'·':'–'}</span></td>`;const a=x.absent.includes(s.id);if(!a){n++;m+=chargeOf(x,s)}return `<td><button class="cell ${a?'abs':'ok'}" data-act="tick" data-k="${x.id}" data-s="${s.id}" aria-label="${esc(s.name)} ${dm(x.date)} ${a?'vắng':'có mặt'}">${a?'V':'✓'}</button></td>`}).join('');
   return `<tr><td>${esc(s.name)}</td>${cells}<td><b>${n}</b></td><td class="n">${vnd(m)}</td></tr>`}).join('')}</tbody></table></div>`:`<div class="card"><p>Tháng này chưa có buổi học nào. ${c.sched.length?'Bấm “Tạo buổi theo lịch”.':'Hãy nhập lịch tuần ở tab Lớp & lịch học, hoặc thêm buổi thủ công.'}</p></div>`}`;
+}
+function weekStart(){const d=parseD(view.wk||TODAY);const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return ymd(d)}
+const WEEK=[1,2,3,4,5,6,0];
+function slotsOf(day,pub){return S.classes.filter(c=>!pub||!c.hide).flatMap(c=>c.sched.filter(sc=>+sc.d===day).map(sc=>({c,s:sc.s,e:sc.e}))).sort((a,b)=>a.s.localeCompare(b.s))}
+function vWeek(){
+  const w0=weekStart();
+  const all=S.classes.reduce((a,c)=>a+c.sched.length,0),uniq=new Set(S.classes.filter(c=>c.sched.length).flatMap(c=>inCls(c.id).map(s=>s.id))).size;
+  const mins=S.classes.reduce((a,c)=>a+c.sched.reduce((b,sc)=>{const[h1,m1]=sc.s.split(':').map(Number),[h2,m2]=(sc.e||sc.s).split(':').map(Number);return b+Math.max(0,h2*60+m2-h1*60-m1)},0),0);
+  const days=WEEK.map((wd,i)=>{const ds=addDays(w0,i);
+    const extra=S.sessions.filter(x=>x.date===ds&&!cls(x.cls)?.sched.some(sc=>+sc.d===wd&&sc.s===x.s)).map(x=>({c:cls(x.cls),s:x.s,e:x.e,bu:true})).filter(x=>x.c);
+    const sl=[...slotsOf(wd),...extra].sort((a,b)=>a.s.localeCompare(b.s));
+    return `<div class="wday${ds===TODAY?' today':''}"><div class="wh"><b>${DOWL[wd]}</b><span>${dmy(ds).slice(0,5)}</span></div>
+    ${sl.length?sl.map(x=>{const se=S.sessions.find(y=>y.cls===x.c.id&&y.date===ds&&y.s===x.s),n=inCls(x.c.id).length;
+      const st=se?(se.off?'<span class="wst off">Cô nghỉ</span>':`<span class="wst ok">Có mặt ${n-se.absent.filter(id=>inCls(x.c.id).some(s=>s.id===id)).length}/${n}</span>`):(ds<=TODAY?'<span class="wst todo">Chưa điểm danh</span>':'');
+      return `<button class="wblk" data-act="goday" data-k="${ds}"><b>${esc(x.s)}–${esc(x.e||'')}</b><span>${esc(cname(x.c))}${x.bu?' (học bù)':''}</span><small>${n} HS · ${x.c.fee?vnd(x.c.fee):'—'}</small>${st}</button>`}).join(''):'<p class="mute" style="font-size:13px;margin:6px 0">Không có lớp</p>'}</div>`}).join('');
+  return `<div class="kpis"><div class="kpi"><span>Số lớp đang dạy</span><b>${S.classes.filter(c=>c.sched.length).length}</b></div><div class="kpi"><span>Buổi / tuần</span><b>${all}</b><span>${n1(mins/60)} giờ dạy</span></div><div class="kpi"><span>Học sinh</span><b>${uniq}</b><span>không trùng</span></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><div class="row"><button class="btn ghost sm" data-act="wkprev" aria-label="Tuần trước">‹</button><b>Tuần ${dmy(w0).slice(0,5)} – ${dmy(addDays(w0,6))}</b><button class="btn ghost sm" data-act="wknext" aria-label="Tuần sau">›</button>${view.wk?'<button class="btn sm" data-act="wktoday">Tuần này</button>':''}</div>
+  <button class="btn" data-act="pdf">Tải lịch học (PDF) cho phụ huynh</button></div><p class="mute" style="margin:8px 0 0;font-size:14px">Bấm vào một buổi để điểm danh.</p></div>
+  <div class="week">${days}</div>`;
+}
+/* ---- D. PDF lịch học cho phụ huynh mới ---- */
+function pdfDialog(){const st=S.settings;dialog(`<h2>Lịch học gửi phụ huynh</h2><p class="mute">File PDF khổ ngang A4, không có tên học sinh.</p><div style="display:grid;gap:10px">
+  <label class="f">Tiêu đề<input id="pd_t" value="${esc(st.pdfTitle||'Lịch học các lớp Ngữ văn – '+(st.teacher||''))}"></label>
+  <label class="f">Dòng liên hệ (số điện thoại, Zalo, địa chỉ…)<input id="pd_c" value="${esc(st.contact||'')}" placeholder="Vd: Cô Thảo · 09xx xxx xxx (Zalo)"></label>
+  <label><input type="checkbox" id="pd_f" ${st.pdfFee!==false?'checked':''} style="min-height:auto"> Hiện học phí mỗi buổi</label>
+  <label><input type="checkbox" id="pd_n" ${st.pdfCount?'checked':''} style="min-height:auto"> Hiện số học sinh đang học</label></div>
+  <div class="row" style="margin-top:14px"><button class="btn" data-act="pdfok">Tạo file PDF</button><button class="btn ghost" data-act="close">Hủy</button></div>`)}
+const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+function pdfPage(o){
+  const cols=WEEK.filter(wd=>slotsOf(wd,1).length);
+  return `<div class="pp"><div class="pph"><div><h1>${esc(o.t)}</h1><p>${esc(S.settings.center||'')}${o.c?' · '+esc(o.c):''}</p></div><span>Cập nhật ${dmy(TODAY)}</span></div>
+  <div class="ppg" style="grid-template-columns:repeat(${cols.length},minmax(0,1fr))">${cols.map(wd=>`<div><div class="ppd">${DOWL[wd]}</div>${slotsOf(wd,1).map(x=>`<div class="ppb"><b>${esc(x.s)} – ${esc(x.e||'')}</b><span>${esc(cname(x.c))}</span>${o.f&&x.c.fee?`<small>${vnd(x.c.fee)} / buổi</small>`:''}${o.n?`<small>${inCls(x.c.id).length} học sinh đang học</small>`:''}</div>`).join('')}</div>`).join('')}</div>
+  <p class="ppf">Học phí tính theo số buổi thực học, thông báo và chuyển khoản qua mã QR hằng tháng. Phụ huynh muốn đăng ký cho con xin liên hệ ${esc(S.settings.teacher||'giáo viên')}${o.c?' ('+esc(o.c)+')':''}.</p></div>`;
+}
+async function makePdf(){
+  const o={t:$('#pd_t').value.trim()||'Lịch học',c:$('#pd_c').value.trim(),f:$('#pd_f').checked,n:$('#pd_n').checked};
+  Object.assign(S.settings,{pdfTitle:o.t,contact:o.c,pdfFee:o.f,pdfCount:o.n});save();
+  $('#ovl').innerHTML='<div class="ovl"><div class="card"><p>Đang tạo file PDF…</p></div></div>';
+  const host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0';host.innerHTML=pdfPage(o);document.body.appendChild(host);
+  try{
+    await loadJs('vendor/html2canvas.min.js');
+    await loadJs('vendor/jspdf.umd.min.js');
+    if(document.fonts)await document.fonts.ready;
+    const cv=await html2canvas(host.firstElementChild,{scale:2,backgroundColor:'#ffffff'});
+    const pdf=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+    const W=297,H=Math.min(210,W*cv.height/cv.width);pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,W,H);
+    pdf.save('Lich-hoc-'+noAcc(S.settings.teacher||'').replace(/\s+/g,'-')+'.pdf');closeOvl();toast('Đã tạo file PDF. Kiểm tra mục Tải về trên máy.');
+  }catch(e){closeOvl();toast('Không tạo được PDF (lỗi mạng). Thử lại sau.')}
+  host.remove();
 }
 function vFee(){
   const v=view.fee,c=cls(v.cls)||S.classes[0];if(!c)return '';
@@ -353,14 +489,27 @@ document.addEventListener('click',e=>{
     <label class="f">Họ tên<input id="e_name" value="${esc(s.name)}"></label><label class="f">Phụ huynh<input id="e_par" value="${esc(s.parent)}"></label>
     <label class="f">Số điện thoại<input id="e_ph" type="tel" value="${esc(s.phone)}"></label><label class="f">Bắt đầu học từ ngày (để trống nếu học từ đầu)<input id="e_from" type="date" value="${esc(s.from)}"></label>
     <div class="f">Lớp<div class="row">${S.classes.map(c=>`<label><input type="checkbox" class="e_cls" value="${esc(c.id)}" ${s.cls.includes(c.id)?'checked':''} style="min-height:auto"> ${esc(c.id)}</label>`).join('')}</div></div>
+    <div class="f">Học phí riêng của em này (để trống = theo học phí lớp)${s.cls.map(cid=>`<label class="row" style="gap:8px;color:var(--ink)"><span style="min-width:90px">${esc(cid)}</span><input type="number" min="0" step="1000" class="e_fee" data-c="${esc(cid)}" value="${s.fees&&s.fees[cid]!=null?esc(s.fees[cid]):''}" placeholder="${esc(cls(cid)?.fee||'')}" style="flex:1"></label>`).join('')}</div>
     <label><input type="checkbox" id="e_act" ${s.active!==false?'checked':''} style="min-height:auto"> Đang học</label></div>
     <div class="row" style="margin-top:14px"><button class="btn" data-act="savestu" data-k="${s.id}">Lưu</button><button class="btn ghost" data-act="close">Hủy</button><button class="btn danger" data-act="delstu" data-k="${s.id}">Xóa học sinh</button></div>`);break}
-  case 'savestu':{const s=stu(k);s.name=$('#e_name').value.trim()||s.name;s.parent=$('#e_par').value;s.phone=$('#e_ph').value;s.from=$('#e_from').value;s.active=$('#e_act').checked;s.cls=[...document.querySelectorAll('.e_cls:checked')].map(x=>x.value);save();closeOvl();render();break}
+  case 'savestu':{const s=stu(k);s.name=$('#e_name').value.trim()||s.name;s.parent=$('#e_par').value;s.phone=$('#e_ph').value;s.from=$('#e_from').value;s.active=$('#e_act').checked;s.cls=[...document.querySelectorAll('.e_cls:checked')].map(x=>x.value);s.fees={};document.querySelectorAll('.e_fee').forEach(i=>{if(i.value!==''&&s.cls.includes(i.dataset.c))s.fees[i.dataset.c]=+i.value});if(!Object.keys(s.fees).length)delete s.fees;save();closeOvl();render();break}
   case 'delstu':if(!armed())return;S.students=S.students.filter(s=>s.id!==k);S.payments=S.payments.filter(p=>p.sid!==k);save();closeOvl();render();break;
   case 'gen':{const n=genMonth(view.att.cls,view.att.ym);save();render();if(!n)toast(cls(view.att.cls).sched.length?'Không có buổi mới (đã tạo đủ, hoặc các buổi còn lại chưa tới ngày).':'Lớp này chưa có lịch tuần.');break}
   case 'addses':dialog(`<h2>Thêm buổi học</h2><div style="display:grid;gap:10px"><label class="f">Ngày<input id="n_d" type="date" value="${TODAY}"></label><div class="row"><label class="f">Bắt đầu<input id="n_s" type="time" value="18:00"></label><label class="f">Kết thúc<input id="n_e" type="time" value="19:30"></label></div>
     <label class="f">Học phí buổi này (để trống = theo lớp)<input id="n_f" type="number" min="0" step="1000"></label></div><div class="row" style="margin-top:14px"><button class="btn" data-act="addsesok">Thêm</button><button class="btn ghost" data-act="close">Hủy</button></div>`);break;
   case 'addsesok':{const d=$('#n_d').value;if(!d)return;S.sessions.push({id:uid(),cls:view.att.cls,date:d,s:$('#n_s').value,e:$('#n_e').value,off:false,absent:[],fee:$('#n_f').value===''?null:+$('#n_f').value});view.att.ym=d.slice(0,7);save();closeOvl();render();break}
+  case 'attmode':view.att.mode=k;render();break;
+  case 'dayprev':view.att.day=addDays(view.att.day||TODAY,-1);render();break;
+  case 'daynext':view.att.day=addDays(view.att.day||TODAY,1);render();break;
+  case 'daytoday':view.att.day=TODAY;render();break;
+  case 'mkses':case 'mkoff':S.sessions.push({id:uid(),cls:b.dataset.c,date:view.att.day||TODAY,s:b.dataset.s,e:b.dataset.e,off:a==='mkoff',absent:[],fee:null});save();render();break;
+  case 'mkbu':S.sessions.push({id:uid(),cls:$('#bu_cls').value,date:view.att.day||TODAY,s:$('#bu_s').value,e:$('#bu_e').value,off:false,absent:[],fee:null,extra:true});save();render();break;
+  case 'wkprev':view.wk=addDays(weekStart(),-7);render();break;
+  case 'wknext':view.wk=addDays(weekStart(),7);render();break;
+  case 'wktoday':view.wk=null;render();break;
+  case 'goday':view.att.mode='ngay';view.att.day=k;go('diem-danh');break;
+  case 'pdf':pdfDialog();break;
+  case 'pdfok':makePdf();break;
   case 'tick':{const x=S.sessions.find(x=>x.id===k),sid=b.dataset.s,i=x.absent.indexOf(sid);i<0?x.absent.push(sid):x.absent.splice(i,1);save();render();break}
   case 'off':{const x=S.sessions.find(x=>x.id===k);x.off=!x.off;save();render();break}
   case 'delses':if(!armed())return;S.sessions=S.sessions.filter(x=>x.id!==k);save();render();break;
@@ -391,9 +540,9 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target,f=t.dataset.f;if(!f)return;const c=t.dataset.c&&cls(t.dataset.c),i=+t.dataset.i;
-  if(f==='cname'){c.name=t.value.trim();}else if(f==='fee')c.fee=+t.value||0;else if(f==='note')c.note=t.value;else if(f==='sd')c.sched[i].d=+t.value;else if(f==='ss')c.sched[i].s=t.value;else if(f==='se')c.sched[i].e=t.value;
+  if(f==='cname'){c.name=t.value.trim();}else if(f==='fee')c.fee=+t.value||0;else if(f==='note')c.note=t.value;else if(f==='chide'){c.hide=t.checked;save();render();return}else if(f==='sd')c.sched[i].d=+t.value;else if(f==='ss')c.sched[i].s=t.value;else if(f==='se')c.sched[i].e=t.value;
   else if(f==='set'){S.settings[t.dataset.k]=t.value.trim();if(t.dataset.k==='center')render()}
-  else if(f==='attcls'){view.att.cls=t.value;render()}else if(f==='attym'){view.att.ym=t.value||TODAY.slice(0,7);render()}
+  else if(f==='attday'){view.att.day=t.value||TODAY;render()}else if(f==='attcls'){view.att.cls=t.value;render()}else if(f==='attym'){view.att.ym=t.value||TODAY.slice(0,7);render()}
   else if(f==='feecls'){view.fee.cls=t.value;view.recon=null;render()}else if(f==='cutoff'){S.settings.cutoff=t.value||TODAY;render()}
   else if(f==='stucls'){view.stu.cls=t.value;render()}
   save();

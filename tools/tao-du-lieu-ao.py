@@ -10,7 +10,7 @@ CLASSES = [
   dict(id='V9A', name='Văn 9 – Ôn thi vào 10', fee=150000, sched=[dict(d=2,s='18:00',e='19:30'),dict(d=5,s='18:00',e='19:30')], n=12),
   dict(id='V11', name='Văn 11 – Nâng cao', fee=180000, sched=[dict(d=6,s='14:00',e='16:00')], n=10),
   dict(id='V12', name='Văn 12 – Luyện thi tốt nghiệp', fee=200000, sched=[dict(d=0,s='08:00',e='10:00'),dict(d=3,s='19:00',e='20:30')], n=11),
-  dict(id='THU', name='Lớp thử chuyển khoản', fee=2000, sched=[dict(d=1,s='19:00',e='20:30'),dict(d=4,s='19:00',e='20:30')], n=0),
+  dict(id='THU', name='Lớp thử chuyển khoản', fee=2000, sched=[dict(d=1,s='19:00',e='20:30'),dict(d=4,s='19:00',e='20:30')], n=0, hide=True),
 ]
 used=set(); students=[]; sessions=[]; payments=[]; code=1
 def ten():
