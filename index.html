@@ -47,6 +47,11 @@ input[type=search]{width:100%;background:var(--paper);border:1.5px solid var(--l
 .ovl{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:9}
 .ovl .box{background:#fff;border-radius:14px;padding:14px;max-width:420px;width:100%;max-height:92vh;overflow:auto;text-align:center}
 .ovl img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.apps{max-width:420px;margin:16px auto 0;text-align:left}
+.apps h3{font-size:16px;margin:0 0 4px}.apps p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.agrid a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.2}
+.agrid a small{font-weight:400;font-size:12px;color:var(--mute)}.agrid a.af{border-color:var(--blue)}.agrid a.af small{color:var(--blue)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#18233d;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:10}
 </style>
 </head>
@@ -132,7 +137,7 @@ function render(){
   <div class="card"><div class="due" style="padding-top:18px"><span class="mute">Số tiền cần đóng</span>${pay?`<span class="amt">${vnd(st.due)}</span>
     <div class="who">Học phí của <strong>${esc(s.name)}</strong><br><span>${esc(s.cls.map(id=>cname(cls(id)||{id})).join(', '))} · ${st.owed.map(o=>'T'+(+o.ym.slice(5))+': '+o.n+' buổi').join(' · ')}</span></div>
     <div class="qr">${qrSvg(vietqr(st.due,info))}</div><p class="mute" style="font-size:13px;margin:0">Mã VietQR · số tiền và nội dung có tên con đã điền sẵn</p>
-    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="btn" data-act="img">Lưu ảnh mã QR</button></div>${bill}`
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="btn" data-act="img">Lưu ảnh mã QR</button></div>${appsHtml(st.due,info)}${bill}`
     :`<span class="amt" style="color:var(--ok)">${st.due<0?'Thừa '+vnd(-st.due):'Đã đóng đủ'}</span><div class="who">Học sinh <strong>${esc(s.name)}</strong></div>`}</div>
   ${pay?`<div class="pad" style="padding-top:0"><div class="kv"><span>Ngân hàng</span><strong>${esc(ST.bankName)}</strong><i></i>
     <span>Số TK</span><strong>${esc(ST.acc)}</strong><button class="btn sm ghost" data-act="copy" data-v="${esc(ST.acc)}">Copy</button>
@@ -146,6 +151,19 @@ function render(){
     <div style="text-align:right;font-size:14px">Còn nợ cộng dồn: <b style="color:${m.run>0?'var(--red)':'var(--ok)'}">${vnd(m.run)}</b></div></div>`).join('')}
     <p class="mute" style="font-size:13px"><span class="chip ok">có học</span><span class="chip abs">vắng</span><span class="chip off">cô nghỉ</span> Chỉ buổi có học mới tính tiền.</p></div>`;
   scrollTo(0,0);
+}
+/* Mở app ngân hàng qua dịch vụ deeplink của VietQR (dl.vietqr.io).
+   af:true = app được ghi nhận là tự điền số tiền + nội dung; còn lại chỉ mở app (trang copy sẵn nội dung để dán).
+   Danh sách cần kiểm tra lại trên điện thoại thật; sửa ở đây nếu app nào không mở. */
+const APPS=[
+  {id:'mb',n:'MB Bank',af:true},{id:'icb',n:'VietinBank',af:true},{id:'bidv',n:'BIDV',af:true},{id:'acb',n:'ACB ONE',af:true},{id:'ocb',n:'OCB OMNI',af:true},
+  {id:'tcb',n:'Techcombank'},{id:'vcb',n:'Vietcombank'},{id:'vpb',n:'VPBank NEO'},{id:'tpb',n:'TPBank'},{id:'vba',n:'Agribank'}];
+const MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+const dl=(app,amt,info)=>`https://dl.vietqr.io/pay?app=${app}&ba=${encodeURIComponent(ST.acc+'@'+(ST.bankCode||'tcb'))}&am=${Math.round(amt)}&tn=${encodeURIComponent(noAcc(info))}`;
+function appsHtml(amt,info){
+  if(!MOBILE)return `<p class="note" style="max-width:420px;margin:14px auto 0;text-align:left">Đang xem trên máy tính: các bác mở app ngân hàng trên điện thoại, bấm <b>Quét QR</b> và quét thẳng mã trên màn hình này.</p>`;
+  return `<div class="apps"><h3>Hoặc bấm mở thẳng app ngân hàng</h3><p>App có chữ “điền sẵn” sẽ tự điền số tiền và nội dung. App khác chỉ mở lên, nội dung đã được copy sẵn, các bác dán vào ô nội dung.</p>
+  <div class="agrid">${APPS.map(a=>`<a class="${a.af?'af':''}" href="${esc(dl(a.id,amt,info))}" data-app="${a.af?1:0}" data-memo="${esc(info)}" data-amt="${Math.round(amt)}">${esc(a.n)}<small>${a.af?'điền sẵn':'mở app'}</small></a>`).join('')}</div></div>`;
 }
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
 function copy(v){(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Đã copy: '+v)).catch(()=>{const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('Đã copy: '+v)}catch(e){toast(v)}t.remove()})}
@@ -163,6 +181,10 @@ function qrImage(s){
   return cv.toDataURL('image/png');
 }
 document.addEventListener('click',e=>{
+  const ap=e.target.closest('.agrid a');
+  if(ap){e.preventDefault();const go=()=>{location.href=ap.href};const v=ap.dataset.memo;
+    const done=()=>{toast(ap.dataset.app==='1'?'Đang mở app…':'Đã copy nội dung. Trong app, các bác dán vào ô nội dung, số tiền '+(+ap.dataset.amt).toLocaleString('vi-VN')+' đ');setTimeout(go,ap.dataset.app==='1'?150:900)};
+    (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(done,done);return}
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.code){location.hash=b.dataset.code;return}
   if(b.dataset.lop){location.search='?lop='+encodeURIComponent(b.dataset.lop);return}

@@ -44,7 +44,7 @@ for c in CLASSES:
         if r<0.6: payments.append(dict(id=sid(),sid=s['id'],date='2026-11-2'+str(random.randint(5,9)),amount=amt,note='Học phí tháng 11',src='ảo'))
         elif r<0.7: payments.append(dict(id=sid(),sid=s['id'],date='2026-11-28',amount=amt//2//1000*1000,note='Đóng một phần',src='ảo'))
 for c in CLASSES: c.pop('n')
-data=dict(settings=dict(center='Trường Minh Academy',teacher='cô Thảo',bankName='Techcombank',bankBin='970407',acc='2412198900',accName='NGUYEN DOAN TRUONG GIANG',prefix='TM',parentLink='',cutoff=CUTOFF.isoformat()),
+data=dict(settings=dict(center='Trường Minh Academy',teacher='cô Thảo',bankName='Techcombank',bankBin='970407',bankCode='tcb',acc='2412198900',accName='NGUYEN DOAN TRUONG GIANG',prefix='TM',parentLink='',cutoff=CUTOFF.isoformat()),
           classes=CLASSES,students=students,sessions=sessions,payments=payments,demo=True)
 json.dump(data,open('data.json','w'),ensure_ascii=False,indent=0)
 print(len(students),'học sinh ảo,',len(sessions),'buổi,',len(payments),'khoản đóng')
