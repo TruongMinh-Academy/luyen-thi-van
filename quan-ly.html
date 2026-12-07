@@ -2,7 +2,15 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="app.webmanifest">
+<meta name="theme-color" content="#1b2f78">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lớp Văn">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Quản lý học phí · Lớp Văn cô Thảo</title>
 <meta name="robots" content="noindex,nofollow">
 
@@ -95,9 +103,35 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mbars{display:flex;gap:10px;align-items:flex-end;height:220px}.mb{flex:1;display:grid;gap:4px;justify-items:center;height:100%;grid-template-rows:1fr auto auto}
 .mc{display:flex;gap:3px;align-items:flex-end;height:100%;width:100%;justify-content:center}.mc i{width:40%;max-width:26px;border-radius:5px 5px 0 0;min-height:2px}
 .mc i.a,.lg.a{background:var(--blue)}.mc i.p,.lg.p{background:var(--ok)}.lg{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle}
-.mb b{font-size:12px;white-space:nowrap}.mb span{font-size:12px;color:var(--mute)}
+.mb b{font-size:12px;white-space:nowrap}
+.ovbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}.ovbar .seg{margin:0}.ovlbl{font-size:18px;min-width:130px;text-align:center}
+.wds{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:14px;align-items:center}.wdc{background:rgba(255,255,255,.16);border-radius:99px;padding:3px 10px}
+.mbars.y{height:230px;gap:4px}.mbars.y .mb{border:0;background:none;cursor:pointer;padding:4px 0;border-radius:10px;color:var(--ink);font:inherit}.mbars.y .mb:hover{background:var(--blueBg)}.mbars.y .mb.sel{background:var(--blueBg);outline:2px solid var(--blue)}
+.mbars.y .mc i{width:26%;max-width:16px}.mc i.e,.lg.e{background:#b9c6ec}
+@media(max-width:600px){.mbars.y{overflow-x:auto;justify-content:flex-start}.mbars.y .mb{min-width:58px}.mbars.y .mb b{font-size:11px}}.mb span{font-size:12px;color:var(--mute)}
 @media(max-width:600px){.kpis.big{grid-template-columns:1fr 1fr}.kpis.big .kpi:first-child{grid-column:1/-1}.hero{padding:18px}}
 @media(max-width:600px){.hbar{grid-template-columns:1fr auto}.ht{grid-column:1/-1;order:3}}
+/* cài app + điều hướng điện thoại */
+.ibar{display:flex;gap:12px;align-items:center;background:#fff8e6;color:#3d2c00;padding:10px max(4vw,14px);border-bottom:1px solid #f0d58a}
+.ibar img{border-radius:11px;flex:none}.ibar div{flex:1;display:grid;line-height:1.3}.ibar b{font-size:15px}.ibar span{font-size:13px;opacity:.8}
+.ibar .btn{flex:none;background:#1b2f78;border-color:#1b2f78;color:#fff}.ix{border:0;background:none;font-size:24px;line-height:1;padding:6px;cursor:pointer;color:inherit;min-height:44px}
+.isteps{list-style:none;padding:0;margin:8px 0;display:grid;gap:12px}.isteps li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45}
+.in{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.msheet{display:grid;gap:8px}.msheet button{display:flex;gap:14px;align-items:center;width:100%;padding:14px 16px;border:1px solid var(--line);background:var(--paper);border-radius:12px;font-size:17px;font-weight:600;cursor:pointer;min-height:56px;color:var(--ink)}.msheet svg{color:var(--blue)}
+.bnav{display:none}
+@media(max-width:760px){
+ body{font-size:17px}
+ .top{padding:calc(10px + env(safe-area-inset-top)) 16px 10px}.top h1{font-size:20px}.hm1{display:none}.top p{margin:2px 0 0;font-size:13px}.tabs{display:none}
+ main{padding:14px 12px calc(96px + env(safe-area-inset-bottom))}
+ .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(20,30,70,.08)}
+ .bnav button{display:grid;justify-items:center;gap:2px;border:0;background:none;color:var(--mute);font-size:12px;font-weight:600;padding:6px 0;min-height:56px;cursor:pointer;border-radius:12px}
+ .bnav button.on{color:var(--blue)}.bnav button.on svg{background:var(--blueBg);border-radius:99px;padding:2px 14px;box-sizing:content-box}
+ .btn{min-height:46px}.btn.sm{min-height:40px}
+ .card{padding:14px;border-radius:14px;margin-bottom:12px}h2{font-size:19px}
+ .sc{min-height:46px;font-size:16px;padding:10px 16px}
+ .ovl .card{max-height:88vh;overflow:auto}
+ .hidem{display:none}
+}
 /* parent view */
 .ph{max-width:560px;margin:0 auto;padding:0 16px 48px}
 .demo{background:#f6c445;color:#2b2100;padding:10px 16px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -204,7 +238,7 @@ function qrSvg(text){
 }
 
 /* ---------- điều hướng ---------- */
-let tab='tong-quan',view={att:{cls:'',ym:TODAY.slice(0,7)},fee:{cls:''},stu:{cls:'',q:''},recon:null};
+let tab='tong-quan',view={ov:{ym:TODAY.slice(0,7),year:false},att:{cls:'',ym:TODAY.slice(0,7)},fee:{cls:''},stu:{cls:'',q:''},recon:null};
 let PH=null; // {cls, sid}
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
@@ -221,48 +255,85 @@ const clsOpts=(sel,all)=>(all?`<option value="">Tất cả lớp</option>`:'')+S
 const schedText=c=>c.sched.length?c.sched.map(x=>`${DOWL[x.d]} ${x.s}–${x.e}`).join(' · '):'<span class="mute">Chưa nhập lịch</span>';
 const inCls=cid=>S.students.filter(s=>s.cls.includes(cid)&&s.active!==false);
 
+const BNAV=[['tong-quan','Tổng quan','home'],['lich-tuan','Lịch','cal'],['diem-danh','Điểm danh','check'],['thu-hoc-phi','Học phí','money'],['them','Thêm','menu']];
+const sv=d=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICO={home:sv('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),cal:sv('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+ check:sv('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/>'),money:sv('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9v.01M18 15v.01"/>'),
+ menu:sv('<path d="M4 7h16M4 12h16M4 17h16"/>'),cls:sv('<path d="M4 5h16v11H4z"/><path d="M8 20h8M12 16v4"/>'),stu:sv('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.6.2 4.4 2 4.8 5"/>'),
+ set:sv('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
+ dl:sv('<path d="M12 3v12M7 10l5 5 5-5"/><rect x="4" y="17" width="16" height="4" rx="1.5"/>')};
+/* ---- cài app lên điện thoại ---- */
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),INAPP=/Zalo|FBAN|FBAV|Instagram|Messenger|Line\//i.test(UA),PHONE=/Android|iPhone|iPad|iPod/i.test(UA)||IOS;
+let DEFER=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;if(!PH)render()});
+addEventListener('appinstalled',()=>{DEFER=null;localStorage.setItem('lv_inst','1');render()});
+function installBar(){if(STANDALONE||localStorage.getItem('lv_inst_hide')||!(PHONE||DEFER))return '';
+  return `<div class="ibar"><img src="icons/icon-192.png" alt="" width="44" height="44"><div><b>Cài app “Lớp Văn” lên điện thoại</b><span>Mở nhanh từ màn hình chính như một ứng dụng</span></div><button class="btn" data-act="install">Cài app</button><button class="ix" data-act="ihide" aria-label="Ẩn">×</button></div>`}
+function installHelp(){
+  if(DEFER){DEFER.prompt();DEFER.userChoice.then(c=>{if(c.outcome==='accepted')localStorage.setItem('lv_inst','1');DEFER=null;render()});return}
+  const st=(n,t)=>`<li><span class="in">${n}</span><div>${t}</div></li>`;
+  const link=location.href.split('#')[0];
+  let body;
+  if(INAPP)body=`<p>Cô đang mở trong Zalo nên chưa cài được. Cô làm thế này:</p><ol class="isteps">${st(1,'Bấm nút <b>Copy link</b> bên dưới.')}${st(2,IOS?'Mở <b>Safari</b>, dán link vào ô địa chỉ.':'Mở <b>Chrome</b>, dán link vào ô địa chỉ.')}${st(3,'Bấm lại nút <b>Cài app</b> ở đầu trang.')}</ol><button class="btn" data-act="copylink" data-k="${esc(link)}" style="width:100%;margin-top:6px">Copy link</button>`;
+  else if(IOS)body=`<ol class="isteps">${st(1,`Bấm nút <b>Chia sẻ</b> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-4px"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> ở thanh dưới cùng của Safari.`)}${st(2,'Kéo xuống, chọn <b>Thêm vào MH chính</b>.')}${st(3,'Bấm <b>Thêm</b>. Biểu tượng “Lớp Văn” sẽ hiện trên màn hình chính.')}</ol>`;
+  else body=`<ol class="isteps">${st(1,'Bấm nút <b>⋮</b> (3 chấm) góc trên bên phải Chrome.')}${st(2,'Chọn <b>Thêm vào màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.')}${st(3,'Bấm <b>Cài đặt</b>. Biểu tượng “Lớp Văn” sẽ hiện trên màn hình chính.')}</ol>`;
+  dialog(`<div class="row" style="gap:12px;margin-bottom:10px"><img src="icons/icon-192.png" alt="" width="52" height="52" style="border-radius:12px"><h2 style="margin:0">Cài app lên điện thoại</h2></div>${body}<button class="btn ghost" data-act="close" style="width:100%;margin-top:12px">Đóng</button>`)}
+function moreSheet(){dialog(`<h2>Thêm</h2><div class="msheet">${[['lop-hoc','Lớp & lịch học','cls'],['hoc-sinh','Học sinh','stu'],['cai-dat','Cài đặt','set']].map(([k,l,ic])=>`<button data-act="tab" data-k="${k}">${ICO[ic]}<span>${l}</span></button>`).join('')}${STANDALONE?'':`<button data-act="install">${ICO.dl}<span>Cài app lên điện thoại</span></button>`}</div><button class="btn ghost" data-act="close" style="width:100%;margin-top:12px">Đóng</button>`)}
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 function render(){
   if(PH)return renderParent();
   const body={'tong-quan':vOverview,'lop-hoc':vClasses,'hoc-sinh':vStudents,'diem-danh':vAttend,'thu-hoc-phi':vFee,'cai-dat':vSettings,'lich-tuan':vWeek}[tab]();
-  $('#app').innerHTML=`<header class="top"><h1>${esc(S.settings.center)} · Quản lý học phí</h1>
+  const more=['lop-hoc','hoc-sinh','cai-dat'].includes(tab);
+  $('#app').innerHTML=`${installBar()}<header class="top"><h1><span class="hm1">${esc(S.settings.center)} · </span>Quản lý học phí</h1>
   <p>Ngày chốt sổ: <b>${dmy(S.settings.cutoff||TODAY)}</b>${S.demo?' · đang dùng dữ liệu ảo (tên học sinh, điểm danh, thanh toán là giả lập)':''}</p>
-  <nav class="tabs">${TABS.map(([k,l])=>`<button data-act="tab" data-k="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</nav></header><main>${body}</main>`;
+  <nav class="tabs">${TABS.map(([k,l])=>`<button data-act="tab" data-k="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</nav></header><main>${body}</main>
+  <nav class="bnav" aria-label="Điều hướng">${BNAV.map(([k,l,ic])=>`<button data-act="${k==='them'?'more':'tab'}" data-k="${k}" class="${k===tab||(k==='them'&&more)?'on':''}" aria-label="${l}">${ICO[ic]}<span>${l}</span></button>`).join('')}</nav>`;
 }
 function hm(sc){const[h1,m1]=sc.s.split(':').map(Number),[h2,m2]=(sc.e||sc.s).split(':').map(Number);return Math.max(0,h2*60+m2-h1*60-m1)}
 const n1=v=>(Math.round(v*10)/10).toString().replace('.',',');
-const tr=v=>v>=1e6?(Math.round(v/1e5)/10).toString().replace('.',',')+' triệu':vnd(v);
+const tr=v=>v>=1e9?(Math.round(v/1e7)/100).toString().replace('.',',')+' tỷ':v>=1e6?(Math.round(v/1e5)/10).toString().replace('.',',')+' triệu':vnd(v);
+function wdCount(ym,d){const[y,m]=ym.split('-').map(Number);let n=0;for(let x=new Date(y,m-1,1);x.getMonth()===m-1;x.setDate(x.getDate()+1))if(x.getDay()===d)n++;return n}
+function estMonth(ym){ // dự kiến theo lịch: đúng số thứ trong tháng
+  const per=S.classes.filter(c=>c.sched.length&&!c.hide).map(c=>{const ss=inCls(c.id),one=ss.reduce((a,s)=>a+chargeOf({cls:c.id,fee:null},s),0),nb=c.sched.reduce((a,x)=>a+wdCount(ym,+x.d),0);
+    return{c,n:ss.length,nb,mins:c.sched.reduce((a,x)=>a+hm(x)*wdCount(ym,+x.d),0),amt:one*nb}});
+  return{per,amt:per.reduce((a,x)=>a+x.amt,0),nb:per.reduce((a,x)=>a+x.nb,0),mins:per.reduce((a,x)=>a+x.mins,0)};
+}
+const addMon=(ym,n)=>{const[y,m]=ym.split('-').map(Number),d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 function vOverview(){
-  const act=S.students.filter(s=>s.active!==false),all=act.map(s=>({s,st:statement(s)}));
+  const v=view.ov,ym=v.ym,Y=ym.slice(0,4),YM=[...Array(12)].map((_,i)=>Y+'-'+String(i+1).padStart(2,'0'));
+  const act=S.students.filter(s=>s.active!==false&&!s.cls.every(id=>cls(id)?.hide)),all=act.map(s=>({s,st:statement(s)}));
   const teach=S.classes.filter(c=>c.sched.length&&!c.hide);
-  const W=52/12; // số tuần trung bình mỗi tháng
-  const per=teach.map(c=>{const ss=inCls(c.id),bpw=c.sched.length,mins=c.sched.reduce((a,x)=>a+hm(x),0);
-    const one=ss.reduce((a,s)=>a+chargeOf({cls:c.id,fee:null},s),0);return{c,n:ss.length,bpw,mins,month:Math.round(one*bpw*W)}}).sort((a,b)=>b.month-a.month);
-  const uniq=new Set(teach.flatMap(c=>inCls(c.id).map(s=>s.id))).size,enrol=per.reduce((a,x)=>a+x.n,0);
-  const bpw=per.reduce((a,x)=>a+x.bpw,0),hpw=per.reduce((a,x)=>a+x.mins,0)/60,est=per.reduce((a,x)=>a+x.month,0);
+  const uniq=new Set(teach.flatMap(c=>inCls(c.id).map(s=>s.id))).size,enrol=teach.reduce((a,c)=>a+inCls(c.id).length,0);
+  const bpw=teach.reduce((a,c)=>a+c.sched.length,0),hpw=teach.reduce((a,c)=>a+c.sched.reduce((b,x)=>b+hm(x),0),0)/60;
   const due=all.reduce((a,x)=>a+Math.max(0,x.st.due),0),debtors=all.filter(x=>x.st.due>0).sort((a,b)=>b.st.due-a.st.due);
-  // từng tháng: tiền học đã phát sinh (theo điểm danh) và đã thu
   const M={};for(const x of all)for(const o of x.st.months){const m=M[o.ym]||(M[o.ym]={amt:0,paid:0});m.amt+=o.amt;m.paid+=o.paid}
-  const yms=Object.keys(M).sort().slice(-6),mx=Math.max(1,...yms.map(k=>Math.max(M[k].amt,M[k].paid)));
-  const ym=TODAY.slice(0,7),cur=M[ym]||{amt:0,paid:0};
-  const maxc=Math.max(1,...per.map(x=>x.month));
-  const T=(S.settings.teacher||'cô').replace(/^./,c=>c.toUpperCase());
-  return `<div class="hero"><div><span>Mỗi tháng dự kiến thu khoảng</span><b>${tr(est)}</b>
-    <p>${T} đang dạy <b>${teach.length} lớp</b>, <b>${uniq} học sinh</b>, <b>${bpw} buổi</b> mỗi tuần (khoảng <b>${n1(hpw)} giờ</b>).</p></div>
-    <small>Tính theo lịch học hằng tuần, sĩ số và học phí hiện tại, trung bình ${(Math.round(W*10)/10).toString().replace('.',',')} tuần một tháng, chưa trừ buổi nghỉ.</small></div>
+  const E={};YM.forEach(k=>E[k]=estMonth(k));
+  // phạm vi đang xem
+  const keys=v.year?YM:[ym],est=keys.reduce((a,k)=>a+E[k].amt,0),nb=keys.reduce((a,k)=>a+E[k].nb,0),hrs=keys.reduce((a,k)=>a+E[k].mins,0)/60;
+  const real=keys.reduce((a,k)=>a+(M[k]?.amt||0),0),paid=keys.reduce((a,k)=>a+(M[k]?.paid||0),0);
+  const perMap={};for(const k of keys)for(const x of E[k].per){const o=perMap[x.c.id]||(perMap[x.c.id]={c:x.c,n:x.n,nb:0,amt:0});o.nb+=x.nb;o.amt+=x.amt}
+  const per=Object.values(perMap).sort((a,b)=>b.amt-a.amt),maxc=Math.max(1,...per.map(x=>x.amt));
+  const T=(S.settings.teacher||'cô').replace(/^./,c=>c.toUpperCase()),lbl=v.year?'Cả năm '+Y:ymLabel(ym);
+  const wdl=v.year?'':[1,2,3,4,5,6,0].filter(d=>teach.some(c=>c.sched.some(x=>+x.d===d))).map(d=>`<span class="wdc">${wdCount(ym,d)} ${DOWL[d]}</span>`).join('');
+  const mx=Math.max(1,...YM.map(k=>Math.max(E[k].amt,M[k]?.amt||0)));
+  return `<div class="ovbar"><div class="seg"><button class="${v.year?'':'on'}" data-act="ovyear" data-k="0">Theo tháng</button><button class="${v.year?'on':''}" data-act="ovyear" data-k="1">Cả năm</button></div>
+    <div class="row"><button class="btn ghost sm" data-act="ovprev" aria-label="Trước">‹</button><b class="ovlbl">${lbl}</b><button class="btn ghost sm" data-act="ovnext" aria-label="Sau">›</button>${ym!==TODAY.slice(0,7)?'<button class="btn sm" data-act="ovnow">Tháng này</button>':''}</div></div>
+  <div class="hero"><div><span>${lbl} · dự kiến thu khoảng</span><b>${tr(est)}</b>
+    <p>${v.year?`Trung bình <b>${tr(est/12)}</b> mỗi tháng. `:''}<b>${teach.length} lớp</b>, <b>${uniq} học sinh</b>, <b>${nb} buổi</b> (khoảng <b>${n1(hrs)} giờ</b> dạy)${v.year?' trong năm':' trong tháng'}.</p>
+    ${wdl?`<div class="wds">Tháng này có ${wdl}</div>`:''}</div>
+    <small>Tính theo lịch học, sĩ số và học phí hiện tại, đếm đúng số thứ trong ${v.year?'từng tháng':'tháng'}; chưa trừ buổi nghỉ${v.year?', nghỉ Tết, nghỉ hè':''}.${real?` Theo điểm danh thực tế: ${tr(real)}.`:''}</small></div>
   <div class="kpis big">
-    <div class="kpi"><span>Học sinh</span><b>${uniq}</b><span>${enrol} lượt đăng ký (có em học 2 lớp)</span></div>
-    <div class="kpi"><span>Số lớp</span><b>${teach.length}</b><span>${bpw} buổi / tuần</span></div>
-    <div class="kpi"><span>Giờ dạy</span><b>${n1(hpw)} giờ</b><span>mỗi tuần · khoảng ${Math.round(hpw*W)} giờ / tháng</span></div>
-    <div class="kpi"><span>${ymLabel(ym)}</span><b class="blue">${tr(cur.amt)}</b><span>tiền học đến hôm nay · đã thu ${tr(cur.paid)}</span></div>
-    <div class="kpi"><span>Còn phải thu</span><b class="red">${tr(due)}</b><span>${debtors.length} em chưa đóng đủ</span></div>
+    <div class="kpi"><span>Học sinh</span><b>${uniq}</b><span>${enrol} lượt đăng ký${enrol>uniq?' (có em học 2 lớp)':''}</span></div>
+    <div class="kpi"><span>Số lớp</span><b>${teach.length}</b><span>${bpw} buổi / tuần · ${n1(hpw)} giờ</span></div>
+    <div class="kpi"><span>Số buổi ${v.year?'cả năm':'trong tháng'}</span><b>${nb}</b><span>khoảng ${n1(hrs)} giờ dạy</span></div>
+    <div class="kpi"><span>Tiền học theo điểm danh</span><b class="blue">${tr(real)}</b><span>đã thu ${tr(paid)}</span></div>
+    <div class="kpi"><span>Còn phải thu (tất cả)</span><b class="red">${tr(due)}</b><span>${debtors.length} em chưa đóng đủ</span></div>
   </div>
-  <div class="grid2">
-  <div class="card"><h2>Mỗi lớp mang lại bao nhiêu mỗi tháng</h2><p class="mute" style="margin:0 0 10px">Ước tính theo sĩ số và lịch học hiện tại.</p>
-    ${per.map(x=>`<button class="hbar" data-act="feecls" data-k="${esc(x.c.id)}"><span class="hl"><b>${esc(cname(x.c))}</b><small>${x.n} HS · ${x.bpw} buổi/tuần</small></span><span class="ht"><i style="width:${Math.max(2,x.month/maxc*100)}%"></i></span><span class="hv">${tr(x.month)}</span></button>`).join('')||'<p class="mute">Chưa có lớp nào có lịch học.</p>'}</div>
-  <div class="card"><h2>Tiền học từng tháng</h2><p class="mute" style="margin:0 0 10px"><i class="lg a"></i> Tiền học theo điểm danh &nbsp; <i class="lg p"></i> Đã thu</p>
-    ${yms.length?`<div class="mbars">${yms.map(k=>`<div class="mb"><div class="mc"><i class="a" style="height:${M[k].amt/mx*100}%" title="${vnd(M[k].amt)}"></i><i class="p" style="height:${M[k].paid/mx*100}%" title="${vnd(M[k].paid)}"></i></div><b>${tr(M[k].amt)}</b><span>T${+k.slice(5)}/${k.slice(2,4)}</span></div>`).join('')}</div>`:'<p class="mute">Chưa có buổi học nào được điểm danh.</p>'}</div>
-  </div>
-  <div class="card"><h2>Các lớp</h2><div class="scroll"><table class="stack"><thead><tr><th>Lớp</th><th>Lịch tuần</th><th class="n">Học phí/buổi</th><th class="n">Sĩ số</th><th class="n">Còn phải thu</th><th></th></tr></thead><tbody>
+  <div class="card"><h2>12 tháng năm ${Y}</h2><p class="mute" style="margin:0 0 10px"><i class="lg e"></i> Dự kiến theo lịch &nbsp; <i class="lg a"></i> Theo điểm danh &nbsp; <i class="lg p"></i> Đã thu · bấm vào tháng để xem</p>
+    <div class="mbars y">${YM.map(k=>`<button class="mb${!v.year&&k===ym?' sel':''}" data-act="ovpick" data-k="${k}"><div class="mc"><i class="e" style="height:${E[k].amt/mx*100}%"></i><i class="a" style="height:${(M[k]?.amt||0)/mx*100}%"></i><i class="p" style="height:${(M[k]?.paid||0)/mx*100}%"></i></div><b>${tr(E[k].amt).replace(' triệu','tr')}</b><span>T${+k.slice(5)} · ${E[k].nb} buổi</span></button>`).join('')}</div></div>
+  <div class="card"><h2>Mỗi lớp mang lại bao nhiêu · ${lbl.toLowerCase()}</h2>
+    ${per.map(x=>`<button class="hbar" data-act="feecls" data-k="${esc(x.c.id)}"><span class="hl"><b>${esc(cname(x.c))}</b><small>${x.n} HS · ${x.nb} buổi</small></span><span class="ht"><i style="width:${Math.max(2,x.amt/maxc*100)}%"></i></span><span class="hv">${tr(x.amt)}</span></button>`).join('')||'<p class="mute">Chưa có lớp nào có lịch học.</p>'}</div>
+  <div class="card hidem"><h2>Các lớp</h2><div class="scroll"><table class="stack"><thead><tr><th>Lớp</th><th>Lịch tuần</th><th class="n">Học phí/buổi</th><th class="n">Sĩ số</th><th class="n">Còn phải thu</th><th></th></tr></thead><tbody>
   ${S.classes.map(c=>{const ss=inCls(c.id),d=ss.reduce((a,s)=>a+Math.max(0,statement(s).due),0);return `<tr><td><b>${esc(cname(c))}</b> <span class="tag">${esc(c.id)}</span></td><td>${schedText(c)}</td><td class="n">${c.fee?vnd(c.fee):'<span class="mute">chưa nhập</span>'}</td><td class="n">${ss.length}</td><td class="n ${d?'red':''}">${vnd(d)}</td><td><button class="btn sm ghost" data-act="feecls" data-k="${esc(c.id)}">Thu học phí</button> <button class="btn sm ghost" data-act="zalo" data-k="${esc(c.id)}">Copy tin nhắn</button></td></tr>`}).join('')}
   </tbody></table></div></div>
   <div class="card"><h2>Còn nợ nhiều nhất</h2>${debtors.length?`<table class="stack"><thead><tr><th>Học sinh</th><th>Lớp</th><th class="n">Còn nợ</th><th></th></tr></thead><tbody>${debtors.slice(0,10).map(x=>`<tr><td>${esc(x.s.name)} <span class="tag">${esc(x.s.code)}</span></td><td>${esc(x.s.cls.join(', '))}</td><td class="n red">${vnd(x.st.due)}</td><td><button class="btn sm ghost" data-act="slip" data-k="${x.s.id}">Xem phiếu</button></td></tr>`).join('')}</tbody></table>`:'<p class="mute">Không ai còn nợ.</p>'}</div>`;
@@ -475,7 +546,15 @@ document.addEventListener('click',e=>{
   if(a==='ovlbg'&&e.target!==b)return;
   const armed=()=>{if(b.dataset.armed)return true;b.dataset.armed=1;b.textContent='Bấm lại để xóa';return false};
   switch(a){
-  case 'tab':go(k);break;
+  case 'tab':closeOvl();go(k);scrollTo(0,0);break;
+  case 'more':moreSheet();break;
+  case 'install':installHelp();break;
+  case 'ihide':localStorage.setItem('lv_inst_hide','1');render();break;
+  case 'copylink':navigator.clipboard?.writeText(k).then(()=>toast('Đã copy link. Cô mở Safari / Chrome và dán vào ô địa chỉ.'),()=>prompt('Copy link này:',k));break;
+  case 'ovyear':view.ov.year=k==='1';render();break;
+  case 'ovprev':case 'ovnext':view.ov.ym=addMon(view.ov.ym,(a==='ovprev'?-1:1)*(view.ov.year?12:1));render();break;
+  case 'ovnow':view.ov.ym=TODAY.slice(0,7);render();break;
+  case 'ovpick':view.ov.ym=k;view.ov.year=false;render();break;
   case 'feecls':view.fee.cls=k;go('thu-hoc-phi');break;
   case 'addcls':{const id=noAcc($('#newcls').value.trim()).toUpperCase().replace(/[^A-Z0-9]/g,'');if(!id||cls(id))return;S.classes.push({id,fee:0,sched:[],note:''});save();render();break}
   case 'delcls':if(!armed())return;S.classes=S.classes.filter(c=>c.id!==b.dataset.c);S.sessions=S.sessions.filter(x=>x.cls!==b.dataset.c);S.students.forEach(s=>s.cls=s.cls.filter(c=>c!==b.dataset.c));save();render();break;
@@ -553,7 +632,7 @@ function boot(){const f=S.classes[0]?.id||'';if(!cls(view.att.cls))view.att.cls=
 function loadRemote(){$('#app').innerHTML='<p style="padding:24px">Đang tải dữ liệu…</p>';
   fetch('data.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{S=d;S.settings.cutoff=S.settings.cutoff||TODAY;save();boot()})
   .catch(()=>{if(!S)S={settings:{center:'Trường Minh Academy',teacher:'cô Thảo',bankName:'Techcombank',bankBin:'970407',acc:'',accName:'',prefix:'TM',parentLink:'',cutoff:TODAY},classes:[],students:[],sessions:[],payments:[]};boot()})}
-if(S&&S.classes)boot();else loadRemote();
+if(S&&S.classes&&!S.demo)boot();else loadRemote();
 }
 </script>
 </body>

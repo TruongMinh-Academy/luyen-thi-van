@@ -13,50 +13,160 @@
  },
  "classes": [
   {
-   "id": "V9A",
-   "name": "Văn 9 – Ôn thi vào 10",
-   "fee": 150000,
+   "id": "12T2",
+   "name": "Lớp 12 ôn luyện – chiều thứ Hai",
+   "fee": 170000,
+   "sched": [
+    {
+     "d": 1,
+     "s": "14:20",
+     "e": "16:20"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "12DGNLT2",
+   "name": "Lớp 12 đánh giá năng lực (ĐGNL) – tối thứ Hai",
+   "fee": 170000,
+   "sched": [
+    {
+     "d": 1,
+     "s": "18:00",
+     "e": "20:00"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "11T3",
+   "name": "Lớp 11 – sáng thứ Ba",
+   "fee": 180000,
+   "sched": [
+    {
+     "d": 2,
+     "s": "09:20",
+     "e": "11:10"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "10T3",
+   "name": "Văn 10 – tối thứ Ba",
+   "fee": 180000,
    "sched": [
     {
      "d": 2,
      "s": "18:00",
-     "e": "19:30"
-    },
-    {
-     "d": 5,
-     "s": "18:00",
-     "e": "19:30"
+     "e": "20:00"
     }
-   ]
+   ],
+   "note": ""
   },
   {
-   "id": "V11",
-   "name": "Văn 11 – Nâng cao",
+   "id": "12DGNLT3",
+   "name": "Lớp 12 ĐGNL – tối thứ Ba",
+   "fee": 170000,
+   "sched": [
+    {
+     "d": 2,
+     "s": "20:00",
+     "e": "22:00"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "11T4",
+   "name": "Lớp 11 – sáng thứ Tư",
+   "fee": 180000,
+   "sched": [
+    {
+     "d": 3,
+     "s": "09:00",
+     "e": "11:00"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "12T4C",
+   "name": "Lớp 12 – chiều thứ Tư",
+   "fee": 170000,
+   "sched": [
+    {
+     "d": 3,
+     "s": "14:30",
+     "e": "16:30"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "12T4T",
+   "name": "Lớp 12 – tối thứ Tư",
+   "fee": 170000,
+   "sched": [
+    {
+     "d": 3,
+     "s": "17:45",
+     "e": "19:45"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "9T5",
+   "name": "Lớp 9 – tối thứ Năm",
+   "fee": 180000,
+   "sched": [
+    {
+     "d": 4,
+     "s": "18:15",
+     "e": "20:15"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "11T6",
+   "name": "Lớp 11 – sáng thứ Sáu",
+   "fee": 180000,
+   "sched": [
+    {
+     "d": 5,
+     "s": "08:30",
+     "e": "10:30"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "12DGNLT7",
+   "name": "Lớp 12 ĐGNL – sáng thứ Bảy",
+   "fee": 170000,
+   "sched": [
+    {
+     "d": 6,
+     "s": "08:30",
+     "e": "10:30"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "11T7",
+   "name": "Lớp 11 – chiều thứ Bảy",
    "fee": 180000,
    "sched": [
     {
      "d": 6,
-     "s": "14:00",
-     "e": "16:00"
+     "s": "15:00",
+     "e": "17:00"
     }
-   ]
-  },
-  {
-   "id": "V12",
-   "name": "Văn 12 – Luyện thi tốt nghiệp",
-   "fee": 200000,
-   "sched": [
-    {
-     "d": 0,
-     "s": "08:00",
-     "e": "10:00"
-    },
-    {
-     "d": 3,
-     "s": "19:00",
-     "e": "20:30"
-    }
-   ]
+   ],
+   "note": ""
   },
   {
    "id": "THU",
@@ -79,404 +189,1493 @@
  ],
  "students": [
   {
-   "id": "sexfuu7",
+   "id": "h001",
    "code": "TM001",
-   "name": "Trần Ngọc Tâm",
+   "name": "Hà Chi",
    "cls": [
-    "V9A"
+    "12T2",
+    "12DGNLT7"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "sjvbzz7",
+   "id": "h002",
    "code": "TM002",
-   "name": "Đỗ Hoàng Dương",
+   "name": "Hải Yến",
    "cls": [
-    "V9A"
+    "12T2",
+    "12DGNLT7"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "s5f39h5",
+   "id": "h003",
    "code": "TM003",
-   "name": "Phạm Thanh Yến",
+   "name": "Bùi Khánh Chi",
    "cls": [
-    "V9A"
+    "12T2"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "s93s48b",
+   "id": "h004",
    "code": "TM004",
-   "name": "Đỗ Hà Vy",
+   "name": "Đỗ Thị Diệu Linh",
    "cls": [
-    "V9A"
+    "12T2"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "sqidg58",
+   "id": "h005",
    "code": "TM005",
-   "name": "Đỗ Quỳnh Quân",
+   "name": "Đỗ Thùy Lâm",
    "cls": [
-    "V9A"
+    "12T2",
+    "12DGNLT7"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "sj8qh78",
+   "id": "h006",
    "code": "TM006",
-   "name": "Ngô Tuấn Khoa",
+   "name": "Hà Anh",
    "cls": [
-    "V9A"
+    "12T2",
+    "12DGNLT7"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "ss3v835",
+   "id": "h007",
    "code": "TM007",
-   "name": "Nguyễn Thanh Châu",
+   "name": "Hoàng Ngân",
    "cls": [
-    "V9A"
+    "12T2"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "snutacj",
+   "id": "h008",
    "code": "TM008",
-   "name": "Trần Khánh Dương",
+   "name": "Hoàng Anh",
    "cls": [
-    "V9A"
+    "12T2"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "s79zns9",
+   "id": "h009",
    "code": "TM009",
-   "name": "Bùi Minh Quân",
+   "name": "Lê Quang Anh",
    "cls": [
-    "V9A"
+    "12T2"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "s795cuw",
+   "id": "h010",
    "code": "TM010",
-   "name": "Dương Ngọc Huy",
+   "name": "Thảo Anh",
    "cls": [
-    "V9A"
+    "12T2",
+    "12DGNLT7"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "s7g6s6m",
+   "id": "h011",
    "code": "TM011",
-   "name": "Đặng Khánh Nam",
+   "name": "Trần Thùy Dương",
    "cls": [
-    "V9A"
+    "12T2",
+    "12DGNLT7"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "s58et9z",
+   "id": "h012",
    "code": "TM012",
-   "name": "Vũ Mai Ngân",
+   "name": "Tống Trần Khôi Nguyên",
    "cls": [
-    "V9A"
+    "12T2",
+    "12DGNLT7"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "scmfvzs",
+   "id": "h013",
    "code": "TM013",
-   "name": "Vũ Mai Khoa",
+   "name": "Hoàng Tùng",
    "cls": [
-    "V11"
+    "12T2",
+    "12DGNLT7"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "sigbpvc",
+   "id": "h014",
    "code": "TM014",
-   "name": "Đỗ Quỳnh Linh",
+   "name": "Bảo Trân",
    "cls": [
-    "V11"
+    "12DGNLT2",
+    "12T4C"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "s32kgfj",
+   "id": "h015",
    "code": "TM015",
-   "name": "Vũ Quỳnh Huy",
+   "name": "Cao Minh",
    "cls": [
-    "V11"
+    "12DGNLT2",
+    "12T4T"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "s2xsvcn",
+   "id": "h016",
    "code": "TM016",
-   "name": "Vũ Ngọc Phong",
+   "name": "Đào Duy Anh",
    "cls": [
-    "V11"
+    "12DGNLT2"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "skuuuyi",
+   "id": "h017",
    "code": "TM017",
-   "name": "Dương Tuấn Trang",
+   "name": "Khánh Linh",
    "cls": [
-    "V11"
+    "12DGNLT2"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "s2na85y",
+   "id": "h018",
    "code": "TM018",
-   "name": "Bùi Mai Vy",
+   "name": "Nguyễn Minh Anh",
    "cls": [
-    "V11"
+    "12DGNLT2"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "skbmwjk",
+   "id": "h019",
    "code": "TM019",
-   "name": "Hoàng Bảo Hân",
+   "name": "Nguyễn Ngọc Khánh Vi",
    "cls": [
-    "V11"
+    "12DGNLT2"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "sbhazez",
+   "id": "h020",
    "code": "TM020",
-   "name": "Dương Hà Giang",
+   "name": "Nguyễn Phương",
    "cls": [
-    "V11"
+    "12DGNLT2"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "svpjrig",
+   "id": "h021",
    "code": "TM021",
-   "name": "Bùi Minh Nam",
+   "name": "Ngô Đức Anh",
    "cls": [
-    "V11"
+    "12DGNLT2"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "sw9ge2s",
+   "id": "h022",
    "code": "TM022",
-   "name": "Đỗ Đức Nhi",
+   "name": "Thảo Nguyên",
    "cls": [
-    "V11"
+    "12DGNLT2",
+    "12T4C"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "sgpb7rp",
+   "id": "h023",
    "code": "TM023",
-   "name": "Đặng Khánh Huy",
+   "name": "Trần Hoàng Minh",
    "cls": [
-    "V12"
+    "12DGNLT2"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "s5ipt9i",
+   "id": "h024",
    "code": "TM024",
-   "name": "Ngô Minh Nhi",
+   "name": "Bảo Châu",
    "cls": [
-    "V12"
+    "11T3"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "swz3njj",
+   "id": "h025",
    "code": "TM025",
-   "name": "Trần Đức Tâm",
+   "name": "Bảo Quang",
    "cls": [
-    "V12"
+    "11T3"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "sjidctv",
+   "id": "h026",
    "code": "TM026",
-   "name": "Dương Phương Long",
+   "name": "Diệu Tường",
    "cls": [
-    "V12"
+    "11T3"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "smityi7",
+   "id": "h027",
    "code": "TM027",
-   "name": "Bùi Thanh Châu",
+   "name": "Diệu Linh",
    "cls": [
-    "V12"
+    "11T3"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "skmdmj4",
+   "id": "h028",
    "code": "TM028",
-   "name": "Đỗ Phương Yến",
+   "name": "Khanh",
    "cls": [
-    "V12"
+    "11T3"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "s9bvqzf",
+   "id": "h029",
    "code": "TM029",
-   "name": "Vũ Tuấn My",
+   "name": "Minh Anh",
    "cls": [
-    "V12"
+    "11T3"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "s74jwjc",
+   "id": "h030",
    "code": "TM030",
-   "name": "Dương Ngọc Nam",
+   "name": "Chi",
    "cls": [
-    "V12"
+    "11T3"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "s8adgys",
+   "id": "h031",
    "code": "TM031",
-   "name": "Lê Thu Trang",
+   "name": "Phương Anh",
    "cls": [
-    "V12"
+    "11T3",
+    "11T4"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "sxbknf5",
+   "id": "h032",
    "code": "TM032",
-   "name": "Lê Mai Linh",
+   "name": "Phương Thảo",
    "cls": [
-    "V12"
+    "11T3"
    ],
    "parent": "",
    "phone": "",
-   "from": "",
-   "active": true
+   "active": true,
+   "from": ""
   },
   {
-   "id": "s5nkrq9",
+   "id": "h033",
    "code": "TM033",
-   "name": "Đỗ Phương Ngân",
+   "name": "Quang Huy",
    "cls": [
-    "V12"
+    "11T3"
    ],
    "parent": "",
    "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h034",
+   "code": "TM034",
+   "name": "Quân",
+   "cls": [
+    "11T3"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h035",
+   "code": "TM035",
+   "name": "Trần Hữu Quang Minh",
+   "cls": [
+    "11T3"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h036",
+   "code": "TM036",
+   "name": "Thùy Dương",
+   "cls": [
+    "11T3",
+    "11T7"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h037",
+   "code": "TM037",
+   "name": "Bảo Nhi",
+   "cls": [
+    "10T3"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h038",
+   "code": "TM038",
+   "name": "Ngân Hà",
+   "cls": [
+    "10T3"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h039",
+   "code": "TM039",
+   "name": "Hồng Anh",
+   "cls": [
+    "10T3"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h040",
+   "code": "TM040",
+   "name": "Khôi Nguyên",
+   "cls": [
+    "10T3"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h041",
+   "code": "TM041",
+   "name": "Minh Ánh",
+   "cls": [
+    "10T3"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h042",
+   "code": "TM042",
+   "name": "Ngọc Oanh",
+   "cls": [
+    "10T3"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h043",
+   "code": "TM043",
+   "name": "Nguyễn Châu",
+   "cls": [
+    "10T3"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h044",
+   "code": "TM044",
+   "name": "Nguyễn Nhật Hà An",
+   "cls": [
+    "12DGNLT3"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h045",
+   "code": "TM045",
+   "name": "Anh Thư",
+   "cls": [
+    "12DGNLT3"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h046",
+   "code": "TM046",
+   "name": "Đức Anh",
+   "cls": [
+    "12DGNLT3"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h047",
+   "code": "TM047",
+   "name": "Lê Sang",
+   "cls": [
+    "12DGNLT3"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h048",
+   "code": "TM048",
+   "name": "Lê Thủy Tiên",
+   "cls": [
+    "12DGNLT3"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h049",
+   "code": "TM049",
+   "name": "Minh Phúc",
+   "cls": [
+    "12DGNLT3"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h050",
+   "code": "TM050",
+   "name": "Bảo Anh",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h051",
+   "code": "TM051",
+   "name": "Bảo Khánh",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h052",
+   "code": "TM052",
+   "name": "Châu Giang",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h053",
+   "code": "TM053",
+   "name": "Diệu Anh",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h054",
+   "code": "TM054",
+   "name": "Đào Ngọc Anh",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h055",
+   "code": "TM055",
+   "name": "Hoàng Thụy Nhi",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h056",
+   "code": "TM056",
+   "name": "Bùi Khánh An",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h057",
+   "code": "TM057",
+   "name": "Hoàng Hà An",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h058",
+   "code": "TM058",
+   "name": "Nguyễn Đỗ Khánh Ngọc",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h059",
+   "code": "TM059",
+   "name": "Minh Hạnh",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h060",
+   "code": "TM060",
+   "name": "Ngọc Bích",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h061",
+   "code": "TM061",
+   "name": "Phương Vi",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h062",
+   "code": "TM062",
+   "name": "Tường Vi",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h063",
+   "code": "TM063",
+   "name": "Xuân Diệp",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h064",
+   "code": "TM064",
+   "name": "Nguyễn Đức Minh",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h065",
+   "code": "TM065",
+   "name": "Phương",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h066",
+   "code": "TM066",
+   "name": "Trà My",
+   "cls": [
+    "11T4",
+    "12T4T"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h067",
+   "code": "TM067",
+   "name": "Trần Việt Dũng",
+   "cls": [
+    "11T4"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
    "from": "",
-   "active": true
+   "fees": {
+    "11T4": 150000
+   }
+  },
+  {
+   "id": "h068",
+   "code": "TM068",
+   "name": "Đỗ Diệp Anh",
+   "cls": [
+    "12T4C"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h069",
+   "code": "TM069",
+   "name": "Đỗ Quỳnh Chi",
+   "cls": [
+    "12T4C",
+    "12DGNLT7"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h070",
+   "code": "TM070",
+   "name": "Nguyễn Hoàng My",
+   "cls": [
+    "12T4C"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": "",
+   "fees": {
+    "12T4C": 150000
+   }
+  },
+  {
+   "id": "h071",
+   "code": "TM071",
+   "name": "Lan",
+   "cls": [
+    "12T4C"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h072",
+   "code": "TM072",
+   "name": "Tuệ Thư",
+   "cls": [
+    "12T4C"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h073",
+   "code": "TM073",
+   "name": "Khánh Ngọc",
+   "cls": [
+    "12T4C"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h074",
+   "code": "TM074",
+   "name": "Bùi Quân",
+   "cls": [
+    "12T4T"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h075",
+   "code": "TM075",
+   "name": "Trâm Anh",
+   "cls": [
+    "12T4T"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h076",
+   "code": "TM076",
+   "name": "Hải Bình",
+   "cls": [
+    "12T4T"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h077",
+   "code": "TM077",
+   "name": "Hải Vũ",
+   "cls": [
+    "12T4T"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h078",
+   "code": "TM078",
+   "name": "Hoàng Phúc An",
+   "cls": [
+    "12T4T"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h079",
+   "code": "TM079",
+   "name": "Nguyễn Bảo Uyên",
+   "cls": [
+    "12T4T"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h080",
+   "code": "TM080",
+   "name": "Nguyễn Lê Hoàng",
+   "cls": [
+    "12T4T"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h081",
+   "code": "TM081",
+   "name": "Nhật Mai",
+   "cls": [
+    "12T4T"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h082",
+   "code": "TM082",
+   "name": "Quỳnh Anh",
+   "cls": [
+    "12T4T"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h083",
+   "code": "TM083",
+   "name": "Thanh Nga",
+   "cls": [
+    "12T4T"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h084",
+   "code": "TM084",
+   "name": "Hà Linh",
+   "cls": [
+    "12T4T"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h085",
+   "code": "TM085",
+   "name": "Yến Nhi",
+   "cls": [
+    "12T4T"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h086",
+   "code": "TM086",
+   "name": "Nguyễn Ngọc",
+   "cls": [
+    "12T4T"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h087",
+   "code": "TM087",
+   "name": "Hưng",
+   "cls": [
+    "9T5"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h088",
+   "code": "TM088",
+   "name": "Ngọc Diệp",
+   "cls": [
+    "9T5"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h089",
+   "code": "TM089",
+   "name": "Khánh Linh (Yên Hòa)",
+   "cls": [
+    "9T5"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h090",
+   "code": "TM090",
+   "name": "Khánh Linh (Trần Duy Hưng)",
+   "cls": [
+    "9T5"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h091",
+   "code": "TM091",
+   "name": "Phương Nga",
+   "cls": [
+    "9T5"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h092",
+   "code": "TM092",
+   "name": "Anh Tú",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h093",
+   "code": "TM093",
+   "name": "Hiền Anh",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h094",
+   "code": "TM094",
+   "name": "Đặng Nguyễn Bảo Châu",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h095",
+   "code": "TM095",
+   "name": "Bảo Ngân",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h096",
+   "code": "TM096",
+   "name": "Huy Phong",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h097",
+   "code": "TM097",
+   "name": "Kim Anh",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h098",
+   "code": "TM098",
+   "name": "Linh Đan",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h099",
+   "code": "TM099",
+   "name": "Minh Ngọc",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h100",
+   "code": "TM100",
+   "name": "Phan Ngọc Khánh An",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h101",
+   "code": "TM101",
+   "name": "Quang Anh",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h102",
+   "code": "TM102",
+   "name": "Song Đan",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h103",
+   "code": "TM103",
+   "name": "Thế Phong",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h104",
+   "code": "TM104",
+   "name": "Thủy Tiên",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h105",
+   "code": "TM105",
+   "name": "Tường Linh",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h106",
+   "code": "TM106",
+   "name": "Vũ Khánh Ngọc",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h107",
+   "code": "TM107",
+   "name": "Ngô Khánh An",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h108",
+   "code": "TM108",
+   "name": "Kim Khánh",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h109",
+   "code": "TM109",
+   "name": "Lâm Chi",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h110",
+   "code": "TM110",
+   "name": "Ngọc Minh",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h111",
+   "code": "TM111",
+   "name": "Nhật Linh",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h112",
+   "code": "TM112",
+   "name": "Phương Linh",
+   "cls": [
+    "11T6"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h113",
+   "code": "TM113",
+   "name": "Anh Khoa",
+   "cls": [
+    "12DGNLT7"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h114",
+   "code": "TM114",
+   "name": "Nguyễn Thị Diệu Linh",
+   "cls": [
+    "12DGNLT7"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h115",
+   "code": "TM115",
+   "name": "Hoàng Thọ Phúc",
+   "cls": [
+    "12DGNLT7"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h116",
+   "code": "TM116",
+   "name": "Nhi",
+   "cls": [
+    "12DGNLT7"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h117",
+   "code": "TM117",
+   "name": "Phạm Cao Bảo Huy",
+   "cls": [
+    "12DGNLT7"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h118",
+   "code": "TM118",
+   "name": "Thanh Tùng",
+   "cls": [
+    "12DGNLT7"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h119",
+   "code": "TM119",
+   "name": "Bảo Chi",
+   "cls": [
+    "12DGNLT7"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h120",
+   "code": "TM120",
+   "name": "Nghiêm Bảo Anh",
+   "cls": [
+    "11T7"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h121",
+   "code": "TM121",
+   "name": "Minh Khánh",
+   "cls": [
+    "11T7"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
+  },
+  {
+   "id": "h122",
+   "code": "TM122",
+   "name": "Hồng Minh",
+   "cls": [
+    "11T7"
+   ],
+   "parent": "",
+   "phone": "",
+   "active": true,
+   "from": ""
   },
   {
    "id": "sw6e2t6",
-   "code": "TM034",
+   "code": "TM123",
    "name": "Học sinh Thử",
    "cls": [
     "THU"
@@ -488,311 +1687,6 @@
   }
  ],
  "sessions": [
-  {
-   "id": "sgn4j6a",
-   "cls": "V9A",
-   "date": "2026-11-03",
-   "s": "18:00",
-   "e": "19:30",
-   "off": false,
-   "absent": [
-    "sjvbzz7",
-    "ss3v835",
-    "s58et9z"
-   ],
-   "fee": null
-  },
-  {
-   "id": "sfa6fnr",
-   "cls": "V9A",
-   "date": "2026-11-06",
-   "s": "18:00",
-   "e": "19:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "shctyja",
-   "cls": "V9A",
-   "date": "2026-11-10",
-   "s": "18:00",
-   "e": "19:30",
-   "off": false,
-   "absent": [
-    "s58et9z"
-   ],
-   "fee": null
-  },
-  {
-   "id": "sw9iq8i",
-   "cls": "V9A",
-   "date": "2026-11-13",
-   "s": "18:00",
-   "e": "19:30",
-   "off": false,
-   "absent": [
-    "sjvbzz7",
-    "s5f39h5",
-    "s795cuw"
-   ],
-   "fee": null
-  },
-  {
-   "id": "suf4kiv",
-   "cls": "V9A",
-   "date": "2026-11-17",
-   "s": "18:00",
-   "e": "19:30",
-   "off": true,
-   "absent": [],
-   "fee": null,
-   "offNote": "Cô bận"
-  },
-  {
-   "id": "s42jn2a",
-   "cls": "V9A",
-   "date": "2026-11-20",
-   "s": "18:00",
-   "e": "19:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "sg2edyy",
-   "cls": "V9A",
-   "date": "2026-11-24",
-   "s": "18:00",
-   "e": "19:30",
-   "off": false,
-   "absent": [
-    "sexfuu7",
-    "s93s48b",
-    "s7g6s6m"
-   ],
-   "fee": null
-  },
-  {
-   "id": "sbb8wv6",
-   "cls": "V9A",
-   "date": "2026-11-27",
-   "s": "18:00",
-   "e": "19:30",
-   "off": false,
-   "absent": [
-    "s5f39h5",
-    "snutacj",
-    "s7g6s6m"
-   ],
-   "fee": null
-  },
-  {
-   "id": "swh97kj",
-   "cls": "V9A",
-   "date": "2026-12-01",
-   "s": "18:00",
-   "e": "19:30",
-   "off": false,
-   "absent": [
-    "ss3v835"
-   ],
-   "fee": null
-  },
-  {
-   "id": "sp5x7qe",
-   "cls": "V9A",
-   "date": "2026-12-04",
-   "s": "18:00",
-   "e": "19:30",
-   "off": false,
-   "absent": [
-    "snutacj"
-   ],
-   "fee": null
-  },
-  {
-   "id": "svhy89h",
-   "cls": "V11",
-   "date": "2026-11-07",
-   "s": "14:00",
-   "e": "16:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "sry7yfe",
-   "cls": "V11",
-   "date": "2026-11-14",
-   "s": "14:00",
-   "e": "16:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "sf9vsqk",
-   "cls": "V11",
-   "date": "2026-11-21",
-   "s": "14:00",
-   "e": "16:00",
-   "off": true,
-   "absent": [],
-   "fee": null,
-   "offNote": "Cô bận"
-  },
-  {
-   "id": "sw5xw93",
-   "cls": "V11",
-   "date": "2026-11-28",
-   "s": "14:00",
-   "e": "16:00",
-   "off": false,
-   "absent": [
-    "skbmwjk"
-   ],
-   "fee": null
-  },
-  {
-   "id": "swmn7qy",
-   "cls": "V11",
-   "date": "2026-12-05",
-   "s": "14:00",
-   "e": "16:00",
-   "off": false,
-   "absent": [
-    "skbmwjk"
-   ],
-   "fee": null
-  },
-  {
-   "id": "spzk557",
-   "cls": "V12",
-   "date": "2026-11-01",
-   "s": "08:00",
-   "e": "10:00",
-   "off": false,
-   "absent": [
-    "sgpb7rp",
-    "smityi7",
-    "skmdmj4"
-   ],
-   "fee": null
-  },
-  {
-   "id": "szpv68f",
-   "cls": "V12",
-   "date": "2026-11-04",
-   "s": "19:00",
-   "e": "20:30",
-   "off": false,
-   "absent": [
-    "s5nkrq9"
-   ],
-   "fee": null
-  },
-  {
-   "id": "spnhfyk",
-   "cls": "V12",
-   "date": "2026-11-08",
-   "s": "08:00",
-   "e": "10:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "shmp5n5",
-   "cls": "V12",
-   "date": "2026-11-11",
-   "s": "19:00",
-   "e": "20:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "sbjtuz3",
-   "cls": "V12",
-   "date": "2026-11-15",
-   "s": "08:00",
-   "e": "10:00",
-   "off": true,
-   "absent": [],
-   "fee": null,
-   "offNote": "Cô bận"
-  },
-  {
-   "id": "sa87ty9",
-   "cls": "V12",
-   "date": "2026-11-18",
-   "s": "19:00",
-   "e": "20:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "sigjqy7",
-   "cls": "V12",
-   "date": "2026-11-22",
-   "s": "08:00",
-   "e": "10:00",
-   "off": false,
-   "absent": [
-    "sgpb7rp",
-    "s74jwjc"
-   ],
-   "fee": null
-  },
-  {
-   "id": "s2dwsf7",
-   "cls": "V12",
-   "date": "2026-11-25",
-   "s": "19:00",
-   "e": "20:30",
-   "off": false,
-   "absent": [
-    "sxbknf5"
-   ],
-   "fee": null
-  },
-  {
-   "id": "s7ygtuc",
-   "cls": "V12",
-   "date": "2026-11-29",
-   "s": "08:00",
-   "e": "10:00",
-   "off": false,
-   "absent": [
-    "s9bvqzf"
-   ],
-   "fee": null
-  },
-  {
-   "id": "sfce6g2",
-   "cls": "V12",
-   "date": "2026-12-02",
-   "s": "19:00",
-   "e": "20:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s78bjwi",
-   "cls": "V12",
-   "date": "2026-12-06",
-   "s": "08:00",
-   "e": "10:00",
-   "off": false,
-   "absent": [
-    "sgpb7rp",
-    "s5ipt9i"
-   ],
-   "fee": null
-  },
   {
    "id": "s6vs648",
    "cls": "THU",
@@ -918,191 +1812,7 @@
    "fee": null
   }
  ],
- "payments": [
-  {
-   "id": "s4wbxnd",
-   "sid": "s93s48b",
-   "date": "2026-11-25",
-   "amount": 900000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "shhciyv",
-   "sid": "sqidg58",
-   "date": "2026-11-25",
-   "amount": 1050000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "siy422r",
-   "sid": "sj8qh78",
-   "date": "2026-11-28",
-   "amount": 1050000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "simb3sj",
-   "sid": "ss3v835",
-   "date": "2026-11-28",
-   "amount": 450000,
-   "note": "Đóng một phần",
-   "src": "ảo"
-  },
-  {
-   "id": "sbt84sw",
-   "sid": "snutacj",
-   "date": "2026-11-26",
-   "amount": 900000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "smcsxwd",
-   "sid": "s795cuw",
-   "date": "2026-11-25",
-   "amount": 900000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "sr8dqj3",
-   "sid": "s7g6s6m",
-   "date": "2026-11-28",
-   "amount": 375000,
-   "note": "Đóng một phần",
-   "src": "ảo"
-  },
-  {
-   "id": "s488xac",
-   "sid": "sigbpvc",
-   "date": "2026-11-26",
-   "amount": 540000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "stwbp7t",
-   "sid": "s32kgfj",
-   "date": "2026-11-28",
-   "amount": 270000,
-   "note": "Đóng một phần",
-   "src": "ảo"
-  },
-  {
-   "id": "szfnagj",
-   "sid": "s2xsvcn",
-   "date": "2026-11-28",
-   "amount": 270000,
-   "note": "Đóng một phần",
-   "src": "ảo"
-  },
-  {
-   "id": "sq7pkvf",
-   "sid": "skuuuyi",
-   "date": "2026-11-29",
-   "amount": 540000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "sigbt4c",
-   "sid": "s2na85y",
-   "date": "2026-11-26",
-   "amount": 540000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "sq8xxyw",
-   "sid": "skbmwjk",
-   "date": "2026-11-29",
-   "amount": 360000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "s9wsc9i",
-   "sid": "sbhazez",
-   "date": "2026-11-25",
-   "amount": 540000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "szs7nzt",
-   "sid": "svpjrig",
-   "date": "2026-11-29",
-   "amount": 540000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "s7fbyei",
-   "sid": "s5ipt9i",
-   "date": "2026-11-28",
-   "amount": 800000,
-   "note": "Đóng một phần",
-   "src": "ảo"
-  },
-  {
-   "id": "sr8jwm9",
-   "sid": "sjidctv",
-   "date": "2026-11-29",
-   "amount": 1600000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "sa2f94x",
-   "sid": "smityi7",
-   "date": "2026-11-29",
-   "amount": 1400000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "sbsrh2r",
-   "sid": "s9bvqzf",
-   "date": "2026-11-27",
-   "amount": 1400000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "smvabxm",
-   "sid": "s74jwjc",
-   "date": "2026-11-28",
-   "amount": 1400000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "sr8k8he",
-   "sid": "s8adgys",
-   "date": "2026-11-26",
-   "amount": 1600000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "svj4sb6",
-   "sid": "sxbknf5",
-   "date": "2026-11-29",
-   "amount": 1400000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  },
-  {
-   "id": "sj2a6hg",
-   "sid": "s5nkrq9",
-   "date": "2026-11-26",
-   "amount": 1400000,
-   "note": "Học phí tháng 11",
-   "src": "ảo"
-  }
- ],
- "demo": true
+ "payments": [],
+ "demo": false,
+ "rev": 1
 }

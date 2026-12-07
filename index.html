@@ -137,7 +137,7 @@ function head(){$('#center').textContent=C?cname(C):`${ST.center||'Lớp Văn'} 
 function render(){
   C=cls(String(params.get('lop')||'').toUpperCase());head();
   document.body.classList.remove('paying');
-  if(!C){$('#app').innerHTML=`<h2 style="margin-top:20px">Các bác chọn lớp của con</h2><div class="pick">${D.classes.map(c=>`<button data-lop="${esc(c.id)}"><span>${esc(cname(c))}</span><span class="tag">${D.students.filter(s=>s.cls.includes(c.id)&&s.active!==false).length} HS</span></button>`).join('')}</div>`;return}
+  if(!C){$('#app').innerHTML=`<h2 style="margin-top:20px">Các bác chọn lớp của con</h2><div class="pick">${D.classes.filter(c=>!c.hide).map(c=>`<button data-lop="${esc(c.id)}"><span>${esc(cname(c))}</span><span class="tag">${D.students.filter(s=>s.cls.includes(c.id)&&s.active!==false).length} HS</span></button>`).join('')}</div>`;return}
   const s=stu(location.hash.slice(1));
   if(!s||!s.cls.includes(C.id)){
     const list=inCls();
