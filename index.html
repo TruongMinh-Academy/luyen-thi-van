@@ -47,6 +47,25 @@ input[type=search]{width:100%;background:var(--paper);border:1.5px solid var(--l
 .ovl{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:9}
 .ovl .box{background:#fff;border-radius:14px;padding:14px;max-width:420px;width:100%;max-height:92vh;overflow:auto;text-align:center}
 .ovl img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.paying .head{padding:10px 16px}.paying .head h1{font-size:17px}.paying .head p{display:none}.paying .test{padding:4px 8px;font-size:12px}
+.paybar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:14px;color:var(--mute)}
+.link{background:none;border:0;color:var(--blue);font-weight:600;padding:8px 4px;min-height:40px;cursor:pointer;font-size:15px}
+.pcard{text-align:center;padding:14px 16px 10px;margin-top:4px}
+.pwho{font-size:16px;color:var(--mute)}.pwho strong{display:block;font-size:22px;color:var(--blue);line-height:1.2}
+.pamt{font-size:clamp(32px,9vw,40px);font-weight:700;color:var(--red);line-height:1.1;margin-top:4px;white-space:nowrap}
+.psum{font-size:14px;color:var(--mute);margin:2px 0 0}
+.pqr{width:min(210px,56vw,30vh);padding:8px;margin:10px auto 12px}
+.smart{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;font-size:17px;border-radius:14px}
+.smart small{font-weight:400;font-size:12px;opacity:.85}
+.prow{display:flex;justify-content:space-around;flex-wrap:wrap;margin-top:2px}
+.prow .link{font-size:14px;padding:8px 2px}
+.phint{font-size:14px;color:var(--mute);margin:0}
+details.more{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-top:10px;padding:0 16px}
+details.more summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--blue)}details.more[open]{padding-bottom:14px}
+details.more .bill{margin-top:0}
+.sheet{align-items:end}.sheet .box{text-align:left;border-radius:16px 16px 0 0;max-width:560px}
+.agrid button{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600;font-size:15px;line-height:1.2;text-align:left;cursor:pointer}
+.agrid button small{font-weight:400;font-size:12px;color:var(--mute)}.agrid button.af{border-color:var(--blue)}.agrid button.af small{color:var(--blue)}
 .apps{max-width:420px;margin:16px auto 0;text-align:left}
 .apps h3{font-size:16px;margin:0 0 4px}.apps p{margin:0 0 8px;font-size:13px;color:var(--mute)}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
@@ -117,6 +136,7 @@ function head(){$('#center').textContent=C?cname(C):`${ST.center||'Lớp Văn'} 
 
 function render(){
   C=cls(String(params.get('lop')||'').toUpperCase());head();
+  document.body.classList.remove('paying');
   if(!C){$('#app').innerHTML=`<h2 style="margin-top:20px">Các bác chọn lớp của con</h2><div class="pick">${D.classes.map(c=>`<button data-lop="${esc(c.id)}"><span>${esc(cname(c))}</span><span class="tag">${D.students.filter(s=>s.cls.includes(c.id)&&s.active!==false).length} HS</span></button>`).join('')}</div>`;return}
   const s=stu(location.hash.slice(1));
   if(!s||!s.cls.includes(C.id)){
@@ -133,23 +153,30 @@ function render(){
     ${Object.values(o.by).map(g=>`<div class="bl"><span>${multi?'Lớp '+esc(g.cls)+': ':''}${g.n} buổi × ${vnd(g.f)}</span><span>${vnd(g.n*g.f)}</span></div>`).join('')}
     ${o.cov?`<div class="bl ok"><span>Đã đóng trước</span><span>−${vnd(o.cov)}</span></div>`:''}</div>`).join('')}
     ${extra>0?`<div class="bl ok"><span>Tiền đóng dư kỳ trước</span><span>−${vnd(extra)}</span></div>`:''}<div class="bt"><span>Tổng cần đóng</span><span>${vnd(st.due)}</span></div></div>`;
-  $('#app').innerHTML=`<button class="btn sm ghost" style="margin-top:14px" data-act="back">← Chọn lại tên con</button> <button class="btn sm ghost" style="margin-top:14px" data-act="classes">Các lớp khác</button>
-  <div class="card"><div class="due" style="padding-top:18px"><span class="mute">Số tiền cần đóng</span>${pay?`<span class="amt">${vnd(st.due)}</span>
-    <div class="who">Học phí của <strong>${esc(s.name)}</strong><br><span>${esc(s.cls.map(id=>cname(cls(id)||{id})).join(', '))} · ${st.owed.map(o=>'T'+(+o.ym.slice(5))+': '+o.n+' buổi').join(' · ')}</span></div>
-    <div class="qr">${qrSvg(vietqr(st.due,info))}</div><p class="mute" style="font-size:13px;margin:0">Mã VietQR · số tiền và nội dung có tên con đã điền sẵn</p>
-    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="btn" data-act="img">Lưu ảnh mã QR</button></div>${appsHtml(st.due,info)}${bill}`
-    :`<span class="amt" style="color:var(--ok)">${st.due<0?'Thừa '+vnd(-st.due):'Đã đóng đủ'}</span><div class="who">Học sinh <strong>${esc(s.name)}</strong></div>`}</div>
-  ${pay?`<div class="pad" style="padding-top:0"><div class="kv"><span>Ngân hàng</span><strong>${esc(ST.bankName)}</strong><i></i>
+  document.body.classList.add('paying');
+  const bk=APPS.find(a=>a.id===myBank());
+  const detail=`<details class="more"><summary>Chi tiết số buổi học và tài khoản nhận</summary>${pay?bill:''}
+    <div class="kv" style="margin-top:12px"><span>Ngân hàng</span><strong>${esc(ST.bankName)}</strong><i></i>
     <span>Số TK</span><strong>${esc(ST.acc)}</strong><button class="btn sm ghost" data-act="copy" data-v="${esc(ST.acc)}">Copy</button>
     <span>Chủ TK</span><strong>${esc(ST.accName)}</strong><i></i>
-    <span>Số tiền</span><strong>${vnd(st.due)}</strong><button class="btn sm ghost" data-act="copy" data-v="${Math.round(st.due)}">Copy</button>
+    <span>Số tiền</span><strong>${vnd(Math.max(0,st.due))}</strong><button class="btn sm ghost" data-act="copy" data-v="${Math.round(Math.max(0,st.due))}">Copy</button>
     <span>Nội dung</span><strong>${esc(info)}</strong><button class="btn sm ghost" data-act="copy" data-v="${esc(info)}">Copy</button></div>
-    <p class="note"><b>Cách chuyển trên điện thoại:</b> bấm “Lưu ảnh mã QR”, mở app ngân hàng → Quét QR → chọn ảnh vừa lưu. Hoặc bấm Copy số tài khoản, số tiền, nội dung rồi dán vào app ngân hàng. Các bác giữ nguyên nội dung chuyển khoản giúp ${esc(T())} để đối soát. ${esc(Tc())} cảm ơn các bác ạ!</p></div>`:''}</div>
-  <div class="card pad"><h2 style="font-size:19px;margin-bottom:6px">Lịch học chi tiết</h2>${st.months.map(m=>`<div class="month"><h3><span>${ymLabel(m.ym)}</span><span>${m.n} buổi · ${vnd(m.amt)}</span></h3>
-    <div style="margin:8px 0">${m.items.map(i=>`<span class="chip ${i.st}">${dm(i.x.date)}${i.st==='off'?' · nghỉ':''}</span>`).join('')}</div>
+    ${st.months.map(m=>`<div class="month"><h3><span>${ymLabel(m.ym)}</span><span>${m.n} buổi · ${vnd(m.amt)}</span></h3>
+    <div style="margin:6px 0">${m.items.map(i=>`<span class="chip ${i.st}">${dm(i.x.date)}${i.st==='off'?' · nghỉ':''}</span>`).join('')}</div>
     ${m.pays.map(p=>`<div class="mute" style="font-size:14px">Đã đóng ${dmy(p.date)}: <b style="color:var(--ok)">${vnd(p.amount)}</b></div>`).join('')}
     <div style="text-align:right;font-size:14px">Còn nợ cộng dồn: <b style="color:${m.run>0?'var(--red)':'var(--ok)'}">${vnd(m.run)}</b></div></div>`).join('')}
-    <p class="mute" style="font-size:13px"><span class="chip ok">có học</span><span class="chip abs">vắng</span><span class="chip off">cô nghỉ</span> Chỉ buổi có học mới tính tiền.</p></div>`;
+    <p class="mute" style="font-size:13px;margin:8px 0 0"><span class="chip ok">có học</span><span class="chip abs">vắng</span><span class="chip off">cô nghỉ</span> Chỉ buổi có học mới tính tiền.</p></details>`;
+  $('#app').innerHTML=`<div class="paybar"><button class="link" data-act="back">← Chọn lại tên con</button><button class="link" data-act="classes">Lớp khác</button></div>
+  <div class="card pcard">
+    <div class="pwho">Học phí của <strong>${esc(s.name)}</strong></div>
+    ${pay?`<div class="pamt">${vnd(st.due)}</div>
+    <div class="psum">${st.owed.map(o=>'T'+(+o.ym.slice(5))+': '+o.n+' buổi').join(' · ')}</div>
+    <div class="qr pqr">${qrSvg(vietqr(st.due,info))}</div>
+    ${MOBILE?`<button class="btn smart" data-act="smart">${bk?`Chuyển khoản bằng ${esc(bk.n)}<small>${bk.af?'số tiền, nội dung tự điền':'nội dung được copy sẵn để dán'}</small>`:`Mở app ngân hàng để chuyển<small>chọn app một lần, lần sau bấm là mở</small>`}</button>
+      <div class="prow"><button class="link" data-act="pickbank">${bk?'Đổi ngân hàng':'Chọn app'}</button><button class="link" data-act="img">Lưu ảnh QR</button><button class="link" data-act="copy" data-v="${esc(info)}">Copy nội dung</button></div>`
+    :`<p class="phint">Các bác mở app ngân hàng trên điện thoại, bấm <b>Quét QR</b> và quét mã này. Số tiền và nội dung tự điền.</p>`}`
+    :`<div class="pamt" style="color:var(--ok)">${st.due<0?'Thừa '+vnd(-st.due):'Đã đóng đủ'}</div><p class="psum">${esc(Tc())} cảm ơn các bác ạ!</p>`}
+  </div>${detail}`;
   scrollTo(0,0);
 }
 /* Mở app ngân hàng qua dịch vụ deeplink của VietQR (dl.vietqr.io).
@@ -160,11 +187,18 @@ const APPS=[
   {id:'tcb',n:'Techcombank'},{id:'vcb',n:'Vietcombank'},{id:'vpb',n:'VPBank NEO'},{id:'tpb',n:'TPBank'},{id:'vba',n:'Agribank'}];
 const MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
 const dl=(app,amt,info)=>`https://dl.vietqr.io/pay?app=${app}&ba=${encodeURIComponent(ST.acc+'@'+(ST.bankCode||'tcb'))}&am=${Math.round(amt)}&tn=${encodeURIComponent(noAcc(info))}`;
-function appsHtml(amt,info){
-  if(!MOBILE)return `<p class="note" style="max-width:420px;margin:14px auto 0;text-align:left">Đang xem trên máy tính: các bác mở app ngân hàng trên điện thoại, bấm <b>Quét QR</b> và quét thẳng mã trên màn hình này.</p>`;
-  return `<div class="apps"><h3>Hoặc bấm mở thẳng app ngân hàng</h3><p>App có chữ “điền sẵn” sẽ tự điền số tiền và nội dung. App khác chỉ mở lên, nội dung đã được copy sẵn, các bác dán vào ô nội dung.</p>
-  <div class="agrid">${APPS.map(a=>`<a class="${a.af?'af':''}" href="${esc(dl(a.id,amt,info))}" data-app="${a.af?1:0}" data-memo="${esc(info)}" data-amt="${Math.round(amt)}">${esc(a.n)}<small>${a.af?'điền sẵn':'mở app'}</small></a>`).join('')}</div></div>`;
+const myBank=()=>{try{return localStorage.getItem('ph_bank')||''}catch(e){return ''}};
+function openBank(id){const a=APPS.find(x=>x.id===id),s=stu(location.hash.slice(1));if(!a||!s)return;try{localStorage.setItem('ph_bank',id)}catch(e){}
+  const st=statement(s),info=memo(s,st),url=dl(id,st.due,info);
+  const go=()=>{location.href=url};
+  if(a.af){toast('Đang mở '+a.n+'…');setTimeout(go,150);return}
+  (navigator.clipboard?navigator.clipboard.writeText(info):Promise.reject()).then(()=>{toast('Đã copy nội dung. Trong app, dán vào ô nội dung · số tiền '+vnd(st.due));setTimeout(go,1100)},()=>{toast('Nội dung: '+info+' · số tiền '+vnd(st.due));setTimeout(go,1600)});
 }
+function pickBank(){$('#ovl').innerHTML=`<div class="ovl sheet" data-close="1"><div class="box"><h3 style="margin:0 0 4px">Các bác dùng app ngân hàng nào?</h3>
+  <p class="mute" style="margin:0 0 10px;font-size:13px">Chọn một lần, lần sau bấm nút là mở thẳng app.</p>
+  <div class="agrid">${APPS.map(a=>`<button data-bank="${a.id}" class="${a.af?'af':''}">${esc(a.n)}<small>${a.af?'tự điền sẵn':'mở app, dán nội dung'}</small></button>`).join('')}</div>
+  <p class="mute" style="font-size:13px;margin:10px 0">App khác: bấm “Lưu ảnh QR”, rồi trong app chọn Quét QR → chọn ảnh.</p>
+  <button class="btn ghost" data-act="close" style="width:100%">Đóng</button></div></div>`}
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
 function copy(v){(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Đã copy: '+v)).catch(()=>{const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('Đã copy: '+v)}catch(e){toast(v)}t.remove()})}
 function qrImage(s){
@@ -181,17 +215,17 @@ function qrImage(s){
   return cv.toDataURL('image/png');
 }
 document.addEventListener('click',e=>{
-  const ap=e.target.closest('.agrid a');
-  if(ap){e.preventDefault();const go=()=>{location.href=ap.href};const v=ap.dataset.memo;
-    const done=()=>{toast(ap.dataset.app==='1'?'Đang mở app…':'Đã copy nội dung. Trong app, các bác dán vào ô nội dung, số tiền '+(+ap.dataset.amt).toLocaleString('vi-VN')+' đ');setTimeout(go,ap.dataset.app==='1'?150:900)};
-    (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(done,done);return}
+  if(e.target.classList.contains('ovl')){$('#ovl').innerHTML='';return}
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.bank){$('#ovl').innerHTML='';openBank(b.dataset.bank);render();return}
   if(b.dataset.code){location.hash=b.dataset.code;return}
   if(b.dataset.lop){location.search='?lop='+encodeURIComponent(b.dataset.lop);return}
   const a=b.dataset.act;
   if(a==='back'){history.replaceState(null,'',location.pathname+location.search);render()}
   else if(a==='classes'){location.href=location.pathname}
   else if(a==='copy')copy(b.dataset.v);
+  else if(a==='smart'){const id=myBank();id?openBank(id):pickBank()}
+  else if(a==='pickbank')pickBank();
   else if(a==='img'){const s=stu(location.hash.slice(1)),url=qrImage(s),name='hoc-phi-'+s.code+'.png';
     $('#ovl').innerHTML=`<div class="ovl" data-close="1"><div class="box"><img src="${url}" alt="Ảnh mã QR học phí"><p style="margin:10px 0">Nếu ảnh chưa tự lưu: <b>nhấn giữ vào ảnh → Lưu ảnh</b> (hoặc chụp màn hình).</p>
     <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${url}" download="${name}">Tải ảnh về máy</a> <button class="btn ghost" data-act="close">Đóng</button></div></div>`;}
