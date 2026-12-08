@@ -175,8 +175,9 @@ function render(){
     ${MOBILE?`<button class="btn smart" data-act="smart">${bk?`Chuyển khoản bằng ${esc(bk.n)}<small>${bk.af?'số tiền, nội dung tự điền':'nội dung được copy sẵn để dán'}</small>`:`Mở app ngân hàng để chuyển<small>chọn app một lần, lần sau bấm là mở</small>`}</button>
       <div class="prow"><button class="link" data-act="pickbank">${bk?'Đổi ngân hàng':'Chọn app'}</button><button class="link" data-act="img">Lưu ảnh QR</button><button class="link" data-act="copy" data-v="${esc(info)}">Copy nội dung</button></div>`
     :`<p class="phint">Các bác mở app ngân hàng trên điện thoại, bấm <b>Quét QR</b> và quét mã này. Số tiền và nội dung tự điền.</p>`}`
+    :!st.months.length?`<div class="pamt" style="color:var(--mute);font-size:26px;line-height:1.25">Chưa có số buổi học</div><p class="psum">${esc(Tc())} đang cập nhật số buổi học của con. Khi có số tiền, ${esc(T())} sẽ báo các bác trong nhóm Zalo ạ.</p>`
     :`<div class="pamt" style="color:var(--ok)">${st.due<0?'Thừa '+vnd(-st.due):'Đã đóng đủ'}</div><p class="psum">${esc(Tc())} cảm ơn các bác ạ!</p>`}
-  </div>${detail}`;
+  </div>${st.months.length?detail:''}`;
   scrollTo(0,0);
 }
 /* Mở app ngân hàng qua dịch vụ deeplink của VietQR (dl.vietqr.io).
