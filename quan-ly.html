@@ -632,7 +632,12 @@ function boot(){const f=S.classes[0]?.id||'';if(!cls(view.att.cls))view.att.cls=
 function loadRemote(){$('#app').innerHTML='<p style="padding:24px">Đang tải dữ liệu…</p>';
   fetch('data.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{S=d;S.settings.cutoff=S.settings.cutoff||TODAY;save();boot()})
   .catch(()=>{if(!S)S={settings:{center:'Trường Minh Academy',teacher:'cô Thảo',bankName:'Techcombank',bankBin:'970407',acc:'',accName:'',prefix:'TM',parentLink:'',cutoff:TODAY},classes:[],students:[],sessions:[],payments:[]};boot()})}
-if(S&&S.classes&&!S.demo)boot();else loadRemote();
+if(S&&S.classes&&!S.demo){boot();
+  // máy chủ có bản dữ liệu mới hơn (rev lớn hơn) thì hỏi để cập nhật
+  fetch('data.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(!d||!(+d.rev>(+S.rev||0)))return;
+    const mine=S.sessions.filter(x=>x.cls!=='THU').length+S.payments.length;
+    if(!mine||confirm('Có dữ liệu học phí mới (cập nhật '+(d.updated||'')+'). Tải về máy này?\n\nLưu ý: điểm danh và khoản thu cô đã nhập trên máy này sẽ được thay bằng dữ liệu mới.')){S=d;save();boot();toast('Đã tải dữ liệu mới.')}}).catch(()=>{})}
+else loadRemote();
 }
 </script>
 </body>

@@ -96,12 +96,13 @@ const noAcc=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'
 const cls=id=>D.classes.find(c=>c.id===id);
 const stu=code=>D.students.find(s=>s.code.toLowerCase()===String(code).toLowerCase());
 const feeOf=x=>x.fee!=null&&x.fee!==''?+x.fee:(+(cls(x.cls)?.fee)||0);
+const chargeOf=(x,s)=>{const o=s&&s.fees&&s.fees[x.cls];return o!=null&&o!==''?+o:feeOf(x)};
 let ST={};
 
 function statement(s){
   const upto=ST.cutoff;const M={};const mo=ym=>M[ym]||(M[ym]={ym,items:[],n:0,amt:0,paid:0,pays:[],by:{}});let charged=0,paid=0;
   D.sessions.filter(x=>s.cls.includes(x.cls)&&x.date<=upto&&(!s.from||x.date>=s.from)).sort((a,b)=>(a.date+a.s).localeCompare(b.date+b.s)).forEach(x=>{
-    const st=x.off?'off':x.absent.includes(s.id)?'abs':'ok',f=feeOf(x),o=mo(x.date.slice(0,7));o.items.push({x,st});
+    const st=x.off?'off':x.absent.includes(s.id)?'abs':'ok',f=chargeOf(x,s),o=mo(x.date.slice(0,7));o.items.push({x,st});
     if(st==='ok'){o.n++;o.amt+=f;charged+=f;const g=o.by[x.cls+'|'+f]||(o.by[x.cls+'|'+f]={cls:x.cls,f,n:0});g.n++}});
   D.payments.filter(p=>p.sid===s.id).forEach(p=>{const o=mo(p.date.slice(0,7));o.paid+=+p.amount;o.pays.push(p);paid+=+p.amount});
   const months=Object.values(M).sort((a,b)=>a.ym.localeCompare(b.ym));let run=0,credit=paid;const owed=[];
