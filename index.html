@@ -99,18 +99,22 @@ const feeOf=x=>x.fee!=null&&x.fee!==''?+x.fee:(+(cls(x.cls)?.fee)||0);
 const chargeOf=(x,s)=>{const o=s&&s.fees&&s.fees[x.cls];return o!=null&&o!==''?+o:feeOf(x)};
 let ST={};
 
+// Mỗi lớp thu học phí theo một tháng (cô chọn trong app quản lý): chỉ tính các buổi của tháng đó
+const billYm=c=>(c&&c.billYm)||ST.billYm||(ST.cutoff||new Date().toISOString()).slice(0,7);
+const payYm=p=>p.ym||p.date.slice(0,7);
 function statement(s){
-  const upto=ST.cutoff;const M={};const mo=ym=>M[ym]||(M[ym]={ym,items:[],n:0,amt:0,paid:0,pays:[],by:{}});let charged=0,paid=0;
-  D.sessions.filter(x=>s.cls.includes(x.cls)&&x.date<=upto&&(!s.from||x.date>=s.from)).sort((a,b)=>(a.date+a.s).localeCompare(b.date+b.s)).forEach(x=>{
+  const B={};s.cls.forEach(id=>{const c=cls(id);if(c)B[id]=billYm(c)});const yms=new Set(Object.values(B));
+  const M={};const mo=ym=>M[ym]||(M[ym]={ym,items:[],n:0,amt:0,paid:0,pays:[],by:{}});let charged=0,paid=0;
+  D.sessions.filter(x=>B[x.cls]&&x.date.startsWith(B[x.cls])&&(!s.from||x.date>=s.from)).sort((a,b)=>(a.date+a.s).localeCompare(b.date+b.s)).forEach(x=>{
     const st=x.off?'off':x.absent.includes(s.id)?'abs':'ok',f=chargeOf(x,s),o=mo(x.date.slice(0,7));o.items.push({x,st});
     if(st==='ok'){o.n++;o.amt+=f;charged+=f;const g=o.by[x.cls+'|'+f]||(o.by[x.cls+'|'+f]={cls:x.cls,f,n:0});g.n++}});
-  D.payments.filter(p=>p.sid===s.id).forEach(p=>{const o=mo(p.date.slice(0,7));o.paid+=+p.amount;o.pays.push(p);paid+=+p.amount});
-  const months=Object.values(M).sort((a,b)=>a.ym.localeCompare(b.ym));let run=0,credit=paid;const owed=[];
-  for(const o of months){run+=o.amt-o.paid;o.run=run;if(!o.amt)continue;const cov=Math.min(credit,o.amt);credit-=cov;o.cov=cov;o.left=o.amt-cov;if(o.left>0)owed.push(o)}
-  return{months,owed,charged,paid,due:charged-paid,upto};
+  D.payments.filter(p=>p.sid===s.id&&yms.has(payYm(p))).sort((a,b)=>(a.src==='tick')-(b.src==='tick')).forEach(p=>{const o=mo(payYm(p)),a=p.src==='tick'?Math.max(0,o.amt-o.paid):+p.amount;o.paid+=a;o.pays.push({...p,amount:a});paid+=a});
+  const months=Object.values(M).sort((a,b)=>a.ym.localeCompare(b.ym));let credit=paid;const owed=[];
+  for(const o of months){o.run=o.amt-o.paid;if(!o.amt)continue;const cov=Math.min(credit,o.amt);credit-=cov;o.cov=cov;o.left=o.amt-cov;if(o.left>0)owed.push(o)}
+  return{months,owed,charged,paid,due:charged-paid,yms:[...yms].sort()};
 }
 function memo(s,st){
-  const ms=st.owed.map(o=>+o.ym.slice(5));const t=ms.length<=3?ms.map(m=>'T'+m).join(' '):'T'+ms[0]+'-T'+ms[ms.length-1];
+  const ms=(st.owed.length?st.owed.map(o=>o.ym):st.yms).map(y=>+y.slice(5));const t=ms.length<=3?ms.map(m=>'T'+m).join(' '):'T'+ms[0]+'-T'+ms[ms.length-1];
   const w=noAcc(s.name).toUpperCase().replace(/[^A-Z0-9 ]/g,'').split(/\s+/).filter(Boolean);let nm=w.join(' ');const room=25-(s.code.length+t.length+2);
   while(nm.length>room&&w.length>1){w.shift();nm=w.join(' ')}if(nm.length>room)nm=nm.slice(0,Math.max(0,room));
   return `${s.code} ${nm} ${t}`.replace(/\s+/g,' ').trim();
@@ -133,7 +137,7 @@ let C=null;
 const inCls=()=>D.students.filter(s=>s.cls.includes(C.id)&&s.active!==false).sort((a,b)=>{const ln=x=>x.name.trim().split(/\s+/).pop();return ln(a).localeCompare(ln(b),'vi')||a.name.localeCompare(b.name,'vi')});
 const cname=c=>c.name||c.id;
 const T=()=>ST.teacher||'cô',Tc=()=>T()[0].toUpperCase()+T().slice(1);
-function head(){$('#center').textContent=C?cname(C):`${ST.center||'Lớp Văn'} · ${ST.teacher||''}`;$('#sub').textContent=C?`Kính gửi các bác phụ huynh · học phí tính đến ${dmy(ST.cutoff)}`:'Kính gửi các bác phụ huynh';}
+function head(){$('#center').textContent=C?cname(C):`${ST.center||'Lớp Văn'} · ${ST.teacher||''}`;$('#sub').textContent=C?`Kính gửi các bác phụ huynh · học phí ${ymLabel(billYm(C)).toLowerCase()}`:'Kính gửi các bác phụ huynh';}
 
 function render(){
   C=cls(String(params.get('lop')||'').toUpperCase());head();
@@ -152,8 +156,8 @@ function render(){
   const multi=s.cls.length>1,extra=st.owed.reduce((a,o)=>a+o.left,0)-st.due;
   const bill=`<div class="bill"><div class="mute" style="font-size:13px;margin-bottom:4px">Số tiền trên gồm</div>${st.owed.map(o=>`<div class="bm"><div class="bh"><span>${ymLabel(o.ym)}</span><span>${vnd(o.left)}</span></div>
     ${Object.values(o.by).map(g=>`<div class="bl"><span>${multi?'Lớp '+esc(g.cls)+': ':''}${g.n} buổi × ${vnd(g.f)}</span><span>${vnd(g.n*g.f)}</span></div>`).join('')}
-    ${o.cov?`<div class="bl ok"><span>Đã đóng trước</span><span>−${vnd(o.cov)}</span></div>`:''}</div>`).join('')}
-    ${extra>0?`<div class="bl ok"><span>Tiền đóng dư kỳ trước</span><span>−${vnd(extra)}</span></div>`:''}<div class="bt"><span>Tổng cần đóng</span><span>${vnd(st.due)}</span></div></div>`;
+    ${o.cov?`<div class="bl ok"><span>Đã đóng</span><span>−${vnd(o.cov)}</span></div>`:''}</div>`).join('')}
+    ${extra>0?`<div class="bl ok"><span>Tiền đóng dư</span><span>−${vnd(extra)}</span></div>`:''}<div class="bt"><span>Tổng cần đóng</span><span>${vnd(st.due)}</span></div></div>`;
   document.body.classList.add('paying');
   const bk=APPS.find(a=>a.id===myBank());
   const detail=`<details class="more"><summary>Chi tiết số buổi học và tài khoản nhận</summary>${pay?bill:''}
@@ -163,10 +167,10 @@ function render(){
     <span>Số tiền</span><strong>${vnd(Math.max(0,st.due))}</strong><button class="btn sm ghost" data-act="copy" data-v="${Math.round(Math.max(0,st.due))}">Copy</button>
     <span>Nội dung</span><strong>${esc(info)}</strong><button class="btn sm ghost" data-act="copy" data-v="${esc(info)}">Copy</button></div>
     ${st.months.map(m=>`<div class="month"><h3><span>${ymLabel(m.ym)}</span><span>${m.n} buổi · ${vnd(m.amt)}</span></h3>
-    <div style="margin:6px 0">${m.items.map(i=>`<span class="chip ${i.st}">${dm(i.x.date)}${i.st==='off'?' · nghỉ':''}</span>`).join('')}</div>
+    <div style="margin:6px 0">${m.items.map(i=>`<span class="chip ${i.st}">${dm(i.x.date)}${i.st==='off'?' · '+esc((i.x.note||'nghỉ').toLowerCase()):i.st==='abs'?' · vắng':''}</span>`).join('')}</div>
     ${m.pays.map(p=>`<div class="mute" style="font-size:14px">Đã đóng ${dmy(p.date)}: <b style="color:var(--ok)">${vnd(p.amount)}</b></div>`).join('')}
-    <div style="text-align:right;font-size:14px">Còn nợ cộng dồn: <b style="color:${m.run>0?'var(--red)':'var(--ok)'}">${vnd(m.run)}</b></div></div>`).join('')}
-    <p class="mute" style="font-size:13px;margin:8px 0 0"><span class="chip ok">có học</span><span class="chip abs">vắng</span><span class="chip off">cô nghỉ</span> Chỉ buổi có học mới tính tiền.</p></details>`;
+    <div style="text-align:right;font-size:14px">${m.run>0?'Còn thiếu':m.run<0?'Thừa':'Đã đóng đủ'}${m.run?`: <b style="color:${m.run>0?'var(--red)':'var(--ok)'}">${vnd(Math.abs(m.run))}</b>`:''}</div></div>`).join('')}
+    <p class="mute" style="font-size:13px;margin:8px 0 0"><span class="chip ok">có học</span><span class="chip abs">vắng</span><span class="chip off">lớp nghỉ</span> Chỉ buổi có học mới tính tiền.</p></details>`;
   $('#app').innerHTML=`<div class="paybar"><button class="link" data-act="back">← Chọn lại tên con</button><button class="link" data-act="classes">Lớp khác</button></div>
   <div class="card pcard">
     <div class="pwho">Học phí của <strong>${esc(s.name)}</strong></div>
@@ -177,7 +181,7 @@ function render(){
       <div class="prow"><button class="link" data-act="pickbank">${bk?'Đổi ngân hàng':'Chọn app'}</button><button class="link" data-act="img">Lưu ảnh QR</button><button class="link" data-act="copy" data-v="${esc(info)}">Copy nội dung</button></div>`
     :`<p class="phint">Các bác mở app ngân hàng trên điện thoại, bấm <b>Quét QR</b> và quét mã này. Số tiền và nội dung tự điền.</p>`}`
     :!st.months.length?`<div class="pamt" style="color:var(--mute);font-size:26px;line-height:1.25">Chưa có số buổi học</div><p class="psum">${esc(Tc())} đang cập nhật số buổi học của con. Khi có số tiền, ${esc(T())} sẽ báo các bác trong nhóm Zalo ạ.</p>`
-    :`<div class="pamt" style="color:var(--ok)">${st.due<0?'Thừa '+vnd(-st.due):'Đã đóng đủ'}</div><p class="psum">${esc(Tc())} cảm ơn các bác ạ!</p>`}
+    :!st.charged&&!st.paid?`<div class="pamt" style="color:var(--mute);font-size:26px;line-height:1.25">Không có học phí</div><p class="psum">${ymLabel(st.yms[0]||billYm(C))} con không có buổi học nào phải đóng ạ.</p>`:`<div class="pamt" style="color:var(--ok)">${st.due<0?'Thừa '+vnd(-st.due):'Đã đóng đủ'}</div><p class="psum">${esc(Tc())} cảm ơn các bác ạ!</p>`}
   </div>${st.months.length?detail:''}`;
   scrollTo(0,0);
 }

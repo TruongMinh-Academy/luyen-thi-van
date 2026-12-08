@@ -9,7 +9,8 @@
   "prefix": "TM",
   "parentLink": "",
   "cutoff": "2026-11-30",
-  "bankCode": "tcb"
+  "bankCode": "tcb",
+  "billYm": "2026-11"
  },
  "classes": [
   {
@@ -23,7 +24,8 @@
      "e": "16:20"
     }
    ],
-   "note": ""
+   "note": "",
+   "billYm": "2026-11"
   },
   {
    "id": "12DGNLT2",
@@ -36,7 +38,8 @@
      "e": "20:00"
     }
    ],
-   "note": ""
+   "note": "",
+   "billYm": "2026-11"
   },
   {
    "id": "11T3",
@@ -49,7 +52,8 @@
      "e": "11:10"
     }
    ],
-   "note": ""
+   "note": "",
+   "billYm": "2026-11"
   },
   {
    "id": "10T3",
@@ -62,7 +66,8 @@
      "e": "20:00"
     }
    ],
-   "note": ""
+   "note": "",
+   "billYm": "2026-11"
   },
   {
    "id": "12DGNLT3",
@@ -75,7 +80,8 @@
      "e": "22:00"
     }
    ],
-   "note": ""
+   "note": "",
+   "billYm": "2026-11"
   },
   {
    "id": "11T4",
@@ -88,7 +94,8 @@
      "e": "11:00"
     }
    ],
-   "note": ""
+   "note": "",
+   "billYm": "2026-11"
   },
   {
    "id": "12T4C",
@@ -101,7 +108,8 @@
      "e": "16:30"
     }
    ],
-   "note": ""
+   "note": "",
+   "billYm": "2026-11"
   },
   {
    "id": "12T4T",
@@ -114,7 +122,8 @@
      "e": "19:45"
     }
    ],
-   "note": ""
+   "note": "",
+   "billYm": "2026-11"
   },
   {
    "id": "9T5",
@@ -127,7 +136,8 @@
      "e": "20:15"
     }
    ],
-   "note": ""
+   "note": "",
+   "billYm": "2026-11"
   },
   {
    "id": "11T6",
@@ -140,7 +150,8 @@
      "e": "10:30"
     }
    ],
-   "note": ""
+   "note": "",
+   "billYm": "2026-11"
   },
   {
    "id": "12DGNLT7",
@@ -153,7 +164,8 @@
      "e": "10:30"
     }
    ],
-   "note": ""
+   "note": "",
+   "billYm": "2026-11"
   },
   {
    "id": "11T7",
@@ -166,7 +178,8 @@
      "e": "17:00"
     }
    ],
-   "note": ""
+   "note": "",
+   "billYm": "2026-11"
   },
   {
    "id": "THU",
@@ -184,7 +197,8 @@
      "e": "20:30"
     }
    ],
-   "hide": true
+   "hide": true,
+   "billYm": "2026-11"
   }
  ],
  "students": [
@@ -1812,1072 +1826,6 @@
    "fee": null
   },
   {
-   "id": "s090111T3",
-   "cls": "11T3",
-   "date": "2026-09-01",
-   "s": "09:20",
-   "e": "11:10",
-   "off": true,
-   "absent": [],
-   "fee": null,
-   "note": "Nghỉ lễ Quốc khánh"
-  },
-  {
-   "id": "s090110T3",
-   "cls": "10T3",
-   "date": "2026-09-01",
-   "s": "18:00",
-   "e": "20:00",
-   "off": true,
-   "absent": [],
-   "fee": null,
-   "note": "Nghỉ lễ Quốc khánh"
-  },
-  {
-   "id": "s090112DGNLT3",
-   "cls": "12DGNLT3",
-   "date": "2026-09-01",
-   "s": "20:00",
-   "e": "22:00",
-   "off": true,
-   "absent": [],
-   "fee": null,
-   "note": "Nghỉ lễ Quốc khánh"
-  },
-  {
-   "id": "s090211T4",
-   "cls": "11T4",
-   "date": "2026-09-02",
-   "s": "09:00",
-   "e": "11:00",
-   "off": true,
-   "absent": [],
-   "fee": null,
-   "note": "Nghỉ lễ Quốc khánh"
-  },
-  {
-   "id": "s090212T4C",
-   "cls": "12T4C",
-   "date": "2026-09-02",
-   "s": "14:30",
-   "e": "16:30",
-   "off": true,
-   "absent": [],
-   "fee": null,
-   "note": "Nghỉ lễ Quốc khánh"
-  },
-  {
-   "id": "s090212T4T",
-   "cls": "12T4T",
-   "date": "2026-09-02",
-   "s": "17:45",
-   "e": "19:45",
-   "off": true,
-   "absent": [],
-   "fee": null,
-   "note": "Nghỉ lễ Quốc khánh"
-  },
-  {
-   "id": "s09039T5",
-   "cls": "9T5",
-   "date": "2026-09-03",
-   "s": "18:15",
-   "e": "20:15",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s090411T6",
-   "cls": "11T6",
-   "date": "2026-09-04",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s090512DGNLT7",
-   "cls": "12DGNLT7",
-   "date": "2026-09-05",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s090511T7",
-   "cls": "11T7",
-   "date": "2026-09-05",
-   "s": "15:00",
-   "e": "17:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s090712T2",
-   "cls": "12T2",
-   "date": "2026-09-07",
-   "s": "14:20",
-   "e": "16:20",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s090712DGNLT2",
-   "cls": "12DGNLT2",
-   "date": "2026-09-07",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s090811T3",
-   "cls": "11T3",
-   "date": "2026-09-08",
-   "s": "09:20",
-   "e": "11:10",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s090810T3",
-   "cls": "10T3",
-   "date": "2026-09-08",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s090812DGNLT3",
-   "cls": "12DGNLT3",
-   "date": "2026-09-08",
-   "s": "20:00",
-   "e": "22:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s090911T4",
-   "cls": "11T4",
-   "date": "2026-09-09",
-   "s": "09:00",
-   "e": "11:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s090912T4C",
-   "cls": "12T4C",
-   "date": "2026-09-09",
-   "s": "14:30",
-   "e": "16:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s090912T4T",
-   "cls": "12T4T",
-   "date": "2026-09-09",
-   "s": "17:45",
-   "e": "19:45",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s09109T5",
-   "cls": "9T5",
-   "date": "2026-09-10",
-   "s": "18:15",
-   "e": "20:15",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s091111T6",
-   "cls": "11T6",
-   "date": "2026-09-11",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s091212DGNLT7",
-   "cls": "12DGNLT7",
-   "date": "2026-09-12",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s091211T7",
-   "cls": "11T7",
-   "date": "2026-09-12",
-   "s": "15:00",
-   "e": "17:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s091412T2",
-   "cls": "12T2",
-   "date": "2026-09-14",
-   "s": "14:20",
-   "e": "16:20",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s091412DGNLT2",
-   "cls": "12DGNLT2",
-   "date": "2026-09-14",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s091511T3",
-   "cls": "11T3",
-   "date": "2026-09-15",
-   "s": "09:20",
-   "e": "11:10",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s091510T3",
-   "cls": "10T3",
-   "date": "2026-09-15",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s091512DGNLT3",
-   "cls": "12DGNLT3",
-   "date": "2026-09-15",
-   "s": "20:00",
-   "e": "22:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s091611T4",
-   "cls": "11T4",
-   "date": "2026-09-16",
-   "s": "09:00",
-   "e": "11:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s091612T4C",
-   "cls": "12T4C",
-   "date": "2026-09-16",
-   "s": "14:30",
-   "e": "16:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s091612T4T",
-   "cls": "12T4T",
-   "date": "2026-09-16",
-   "s": "17:45",
-   "e": "19:45",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s09179T5",
-   "cls": "9T5",
-   "date": "2026-09-17",
-   "s": "18:15",
-   "e": "20:15",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s091811T6",
-   "cls": "11T6",
-   "date": "2026-09-18",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s091912DGNLT7",
-   "cls": "12DGNLT7",
-   "date": "2026-09-19",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s091911T7",
-   "cls": "11T7",
-   "date": "2026-09-19",
-   "s": "15:00",
-   "e": "17:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092112T2",
-   "cls": "12T2",
-   "date": "2026-09-21",
-   "s": "14:20",
-   "e": "16:20",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092112DGNLT2",
-   "cls": "12DGNLT2",
-   "date": "2026-09-21",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092211T3",
-   "cls": "11T3",
-   "date": "2026-09-22",
-   "s": "09:20",
-   "e": "11:10",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092210T3",
-   "cls": "10T3",
-   "date": "2026-09-22",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092212DGNLT3",
-   "cls": "12DGNLT3",
-   "date": "2026-09-22",
-   "s": "20:00",
-   "e": "22:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092311T4",
-   "cls": "11T4",
-   "date": "2026-09-23",
-   "s": "09:00",
-   "e": "11:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092312T4C",
-   "cls": "12T4C",
-   "date": "2026-09-23",
-   "s": "14:30",
-   "e": "16:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092312T4T",
-   "cls": "12T4T",
-   "date": "2026-09-23",
-   "s": "17:45",
-   "e": "19:45",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s09249T5",
-   "cls": "9T5",
-   "date": "2026-09-24",
-   "s": "18:15",
-   "e": "20:15",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092511T6",
-   "cls": "11T6",
-   "date": "2026-09-25",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092612DGNLT7",
-   "cls": "12DGNLT7",
-   "date": "2026-09-26",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092611T7",
-   "cls": "11T7",
-   "date": "2026-09-26",
-   "s": "15:00",
-   "e": "17:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092812T2",
-   "cls": "12T2",
-   "date": "2026-09-28",
-   "s": "14:20",
-   "e": "16:20",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092812DGNLT2",
-   "cls": "12DGNLT2",
-   "date": "2026-09-28",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092911T3",
-   "cls": "11T3",
-   "date": "2026-09-29",
-   "s": "09:20",
-   "e": "11:10",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092910T3",
-   "cls": "10T3",
-   "date": "2026-09-29",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s092912DGNLT3",
-   "cls": "12DGNLT3",
-   "date": "2026-09-29",
-   "s": "20:00",
-   "e": "22:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s093011T4",
-   "cls": "11T4",
-   "date": "2026-09-30",
-   "s": "09:00",
-   "e": "11:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s093012T4C",
-   "cls": "12T4C",
-   "date": "2026-09-30",
-   "s": "14:30",
-   "e": "16:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s093012T4T",
-   "cls": "12T4T",
-   "date": "2026-09-30",
-   "s": "17:45",
-   "e": "19:45",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s10019T5",
-   "cls": "9T5",
-   "date": "2026-10-01",
-   "s": "18:15",
-   "e": "20:15",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s100211T6",
-   "cls": "11T6",
-   "date": "2026-10-02",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s100312DGNLT7",
-   "cls": "12DGNLT7",
-   "date": "2026-10-03",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s100311T7",
-   "cls": "11T7",
-   "date": "2026-10-03",
-   "s": "15:00",
-   "e": "17:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s100512T2",
-   "cls": "12T2",
-   "date": "2026-10-05",
-   "s": "14:20",
-   "e": "16:20",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s100512DGNLT2",
-   "cls": "12DGNLT2",
-   "date": "2026-10-05",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s100611T3",
-   "cls": "11T3",
-   "date": "2026-10-06",
-   "s": "09:20",
-   "e": "11:10",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s100610T3",
-   "cls": "10T3",
-   "date": "2026-10-06",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s100612DGNLT3",
-   "cls": "12DGNLT3",
-   "date": "2026-10-06",
-   "s": "20:00",
-   "e": "22:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s100711T4",
-   "cls": "11T4",
-   "date": "2026-10-07",
-   "s": "09:00",
-   "e": "11:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s100712T4C",
-   "cls": "12T4C",
-   "date": "2026-10-07",
-   "s": "14:30",
-   "e": "16:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s100712T4T",
-   "cls": "12T4T",
-   "date": "2026-10-07",
-   "s": "17:45",
-   "e": "19:45",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s10089T5",
-   "cls": "9T5",
-   "date": "2026-10-08",
-   "s": "18:15",
-   "e": "20:15",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s100911T6",
-   "cls": "11T6",
-   "date": "2026-10-09",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s101012DGNLT7",
-   "cls": "12DGNLT7",
-   "date": "2026-10-10",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s101011T7",
-   "cls": "11T7",
-   "date": "2026-10-10",
-   "s": "15:00",
-   "e": "17:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s101212T2",
-   "cls": "12T2",
-   "date": "2026-10-12",
-   "s": "14:20",
-   "e": "16:20",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s101212DGNLT2",
-   "cls": "12DGNLT2",
-   "date": "2026-10-12",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s101311T3",
-   "cls": "11T3",
-   "date": "2026-10-13",
-   "s": "09:20",
-   "e": "11:10",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s101310T3",
-   "cls": "10T3",
-   "date": "2026-10-13",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s101312DGNLT3",
-   "cls": "12DGNLT3",
-   "date": "2026-10-13",
-   "s": "20:00",
-   "e": "22:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s101411T4",
-   "cls": "11T4",
-   "date": "2026-10-14",
-   "s": "09:00",
-   "e": "11:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s101412T4C",
-   "cls": "12T4C",
-   "date": "2026-10-14",
-   "s": "14:30",
-   "e": "16:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s101412T4T",
-   "cls": "12T4T",
-   "date": "2026-10-14",
-   "s": "17:45",
-   "e": "19:45",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s10159T5",
-   "cls": "9T5",
-   "date": "2026-10-15",
-   "s": "18:15",
-   "e": "20:15",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s101611T6",
-   "cls": "11T6",
-   "date": "2026-10-16",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s101712DGNLT7",
-   "cls": "12DGNLT7",
-   "date": "2026-10-17",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s101711T7",
-   "cls": "11T7",
-   "date": "2026-10-17",
-   "s": "15:00",
-   "e": "17:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s101912T2",
-   "cls": "12T2",
-   "date": "2026-10-19",
-   "s": "14:20",
-   "e": "16:20",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s101912DGNLT2",
-   "cls": "12DGNLT2",
-   "date": "2026-10-19",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102011T3",
-   "cls": "11T3",
-   "date": "2026-10-20",
-   "s": "09:20",
-   "e": "11:10",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102010T3",
-   "cls": "10T3",
-   "date": "2026-10-20",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102012DGNLT3",
-   "cls": "12DGNLT3",
-   "date": "2026-10-20",
-   "s": "20:00",
-   "e": "22:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102111T4",
-   "cls": "11T4",
-   "date": "2026-10-21",
-   "s": "09:00",
-   "e": "11:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102112T4C",
-   "cls": "12T4C",
-   "date": "2026-10-21",
-   "s": "14:30",
-   "e": "16:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102112T4T",
-   "cls": "12T4T",
-   "date": "2026-10-21",
-   "s": "17:45",
-   "e": "19:45",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s10229T5",
-   "cls": "9T5",
-   "date": "2026-10-22",
-   "s": "18:15",
-   "e": "20:15",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102311T6",
-   "cls": "11T6",
-   "date": "2026-10-23",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102412DGNLT7",
-   "cls": "12DGNLT7",
-   "date": "2026-10-24",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102411T7",
-   "cls": "11T7",
-   "date": "2026-10-24",
-   "s": "15:00",
-   "e": "17:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102612T2",
-   "cls": "12T2",
-   "date": "2026-10-26",
-   "s": "14:20",
-   "e": "16:20",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102612DGNLT2",
-   "cls": "12DGNLT2",
-   "date": "2026-10-26",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102711T3",
-   "cls": "11T3",
-   "date": "2026-10-27",
-   "s": "09:20",
-   "e": "11:10",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102710T3",
-   "cls": "10T3",
-   "date": "2026-10-27",
-   "s": "18:00",
-   "e": "20:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102712DGNLT3",
-   "cls": "12DGNLT3",
-   "date": "2026-10-27",
-   "s": "20:00",
-   "e": "22:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102811T4",
-   "cls": "11T4",
-   "date": "2026-10-28",
-   "s": "09:00",
-   "e": "11:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102812T4C",
-   "cls": "12T4C",
-   "date": "2026-10-28",
-   "s": "14:30",
-   "e": "16:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s102812T4T",
-   "cls": "12T4T",
-   "date": "2026-10-28",
-   "s": "17:45",
-   "e": "19:45",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s10299T5",
-   "cls": "9T5",
-   "date": "2026-10-29",
-   "s": "18:15",
-   "e": "20:15",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s103011T6",
-   "cls": "11T6",
-   "date": "2026-10-30",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s103112DGNLT7",
-   "cls": "12DGNLT7",
-   "date": "2026-10-31",
-   "s": "08:30",
-   "e": "10:30",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
-   "id": "s103111T7",
-   "cls": "11T7",
-   "date": "2026-10-31",
-   "s": "15:00",
-   "e": "17:00",
-   "off": false,
-   "absent": [],
-   "fee": null
-  },
-  {
    "id": "s110212T2",
    "cls": "12T2",
    "date": "2026-11-02",
@@ -3380,1143 +2328,322 @@
  ],
  "payments": [
   {
-   "id": "pm9epxbc",
-   "sid": "h002",
-   "date": "2026-10-05",
-   "amount": 1190000,
-   "note": "Học phí T9 · sao kê: Hai Yen chuyen khoan nhanh qua Zalo",
-   "src": "saoke"
-  },
-  {
-   "id": "p5udnvb8",
-   "sid": "h002",
-   "date": "2026-11-09",
-   "amount": 1190000,
-   "note": "Học phí T10 · sao kê: Hai Yen chuyen khoan nhanh qua Zalo",
-   "src": "saoke"
-  },
-  {
-   "id": "ptgbcqqc",
-   "sid": "h002",
-   "date": "2026-12-02",
-   "amount": 850000,
-   "note": "Học phí T11 · sao kê: Hai Yen chuyen khoan nhanh qua Zalo",
-   "src": "saoke"
-  },
-  {
-   "id": "phcuqb5v",
-   "sid": "h003",
-   "date": "2026-10-13",
-   "amount": 1190000,
-   "note": "Học phí T9 · sao kê: PH Bui Khanh Chi nop hp T9",
-   "src": "saoke"
-  },
-  {
-   "id": "pd9hxxv9",
-   "sid": "h003",
-   "date": "2026-11-13",
-   "amount": 1190000,
-   "note": "Học phí T10 · sao kê: Con Bui Khanh Chi nop hp T10",
-   "src": "saoke"
-  },
-  {
-   "id": "pbvvpbhb",
-   "sid": "h004",
-   "date": "2026-10-16",
-   "amount": 1360000,
-   "note": "Học phí T9 · sao kê: Do Thi Dieu Linh chuyen khoan tien hoc mon van thang 8 va 9",
-   "src": "saoke"
-  },
-  {
-   "id": "pu6ekqeu",
-   "sid": "h004",
-   "date": "2026-11-06",
-   "amount": 1530000,
-   "note": "Học phí T10 · sao kê: Do Thi Dieu Linh chuyen khoan nop t ien hoc mon van",
-   "src": "saoke"
-  },
-  {
-   "id": "pdvku5yf",
-   "sid": "h005",
-   "date": "2026-10-10",
-   "amount": 1190000,
-   "note": "Học phí T9 · sao kê: con Do Thuy Lam dong tien hoc van",
-   "src": "saoke"
-  },
-  {
-   "id": "pdvvxgnd",
-   "sid": "h005",
-   "date": "2026-11-17",
-   "amount": 1530000,
-   "note": "Học phí T10 · sao kê: con Do Thuy Lam nop tien hoc van",
-   "src": "saoke"
-  },
-  {
-   "id": "puzcvbwg",
-   "sid": "h006",
-   "date": "2026-10-07",
-   "amount": 3400000,
-   "note": "Học phí T9 · sao kê: 12D5 Tran Ha Anh ck tien hoc Van",
-   "src": "saoke"
-  },
-  {
-   "id": "psyuq3mr",
-   "sid": "h007",
-   "date": "2026-10-15",
-   "amount": 680000,
-   "note": "Học phí T9 · sao kê: con TRINH HOANG NGAN dong hoc phi",
-   "src": "saoke"
-  },
-  {
-   "id": "pv8rnkh4",
-   "sid": "h008",
-   "date": "2026-10-15",
-   "amount": 2040000,
-   "note": "Học phí T9 · sao kê: MBVCB.16542564781.6288BFTVGLCBYU4A. PH con Hoang Anh ck.CT tu 992275596 6 LE THI THUY HAO toi 24121",
-   "src": "saoke"
-  },
-  {
-   "id": "pfz3hcvk",
-   "sid": "h009",
-   "date": "2026-10-17",
-   "amount": 1190000,
-   "note": "Học phí T9 · sao kê: con quang anh dong hoc 7 buoi van h sa aaaa",
-   "src": "saoke"
-  },
-  {
-   "id": "pts7m2rk",
-   "sid": "h010",
-   "date": "2026-10-12",
-   "amount": 1190000,
-   "note": "Học phí T9 · sao kê: con Cong Thao Anh ck",
-   "src": "saoke"
-  },
-  {
-   "id": "pwcdtqf3",
-   "sid": "h012",
-   "date": "2026-10-06",
-   "amount": 510000,
-   "note": "Học phí T9 · sao kê: TT Khoi Nguyen nop HP T9.2026",
-   "src": "saoke"
-  },
-  {
-   "id": "pme8sqb9",
-   "sid": "h012",
-   "date": "2026-11-10",
-   "amount": 1190000,
-   "note": "Học phí T10 · sao kê: TT Khoi Nguyen nop HP T10.2026",
-   "src": "saoke"
-  },
-  {
-   "id": "pyc3uv47",
-   "sid": "h013",
-   "date": "2026-10-15",
-   "amount": 907000,
-   "note": "Học phí T9 · sao kê: nguyen hoang tung. tien hoc 3 thang",
-   "src": "saoke"
-  },
-  {
-   "id": "p5mmznws",
-   "sid": "h016",
-   "date": "2026-11-06",
-   "amount": 850000,
-   "note": "Học phí T10 · sao kê: hs Dao Duy Ck hoc phi",
-   "src": "saoke"
-  },
-  {
-   "id": "pv4rc5c9",
-   "sid": "h017",
-   "date": "2026-11-06",
-   "amount": 680000,
-   "note": "Học phí T10 · sao kê: Khanh Linh chuyen khoan nhanh qua Z alo",
-   "src": "saoke"
-  },
-  {
-   "id": "pjszycb2",
-   "sid": "h018",
-   "date": "2026-11-11",
-   "amount": 850000,
-   "note": "Học phí T10 · sao kê: MBVCB.16975451982.6314BFTVGLF57D1Y. con minh anh ck Hp.CT tu 0991000039 606 NGUYEN THI VIET toi 24",
-   "src": "saoke"
-  },
-  {
-   "id": "pzkxvy5r",
-   "sid": "h022",
-   "date": "2026-10-06",
-   "amount": 850000,
-   "note": "Học phí T9 · sao kê: Thao Nguyen 12A4 nop HP T89",
-   "src": "saoke"
-  },
-  {
-   "id": "pkzp7yna",
+   "id": "pr6u683r",
    "sid": "h022",
    "date": "2026-12-03",
-   "amount": 1615000,
-   "note": "Học phí T10 · sao kê: Thao Nguyen nop HP T1011",
-   "src": "saoke"
-  },
-  {
-   "id": "p9rnfwds",
-   "sid": "h022",
-   "date": "2026-12-03",
+   "ym": "2026-11",
    "amount": 935000,
-   "note": "Học phí T11 · sao kê: Thao Nguyen nop HP T1011",
+   "note": "Sao kê: Thao Nguyen nop HP T1011",
    "src": "saoke"
   },
   {
-   "id": "pbg3ke2h",
-   "sid": "h024",
-   "date": "2026-09-30",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: V1102 Nguyen Bao Chau",
-   "src": "saoke"
-  },
-  {
-   "id": "ppp86scf",
-   "sid": "h024",
-   "date": "2026-11-03",
-   "amount": 900000,
-   "note": "Học phí T10 · sao kê: V1102 Nguyen Bao Chau",
-   "src": "saoke"
-  },
-  {
-   "id": "prpuj7e5",
-   "sid": "h024",
-   "date": "2026-11-30",
-   "amount": 720000,
-   "note": "Học phí T11 · sao kê: V1102 Nguyen Bao Chau",
-   "src": "saoke"
-  },
-  {
-   "id": "pq6ujzqn",
-   "sid": "h027",
-   "date": "2026-10-03",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: QR - Dieu Linh 11D3 ck tien phu dao  van t9",
-   "src": "saoke"
-  },
-  {
-   "id": "py7p9hec",
-   "sid": "h027",
-   "date": "2026-11-04",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: QR - Dieu Linh11D3 tien hoc t10 26",
-   "src": "saoke"
-  },
-  {
-   "id": "pfehyhas",
+   "id": "prt6vgf4",
    "sid": "h027",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: QR - Dieu Linh 11D3 ck tien hoc phu  dao Van",
+   "note": "Sao kê: QR - Dieu Linh 11D3 ck tien hoc phu  dao Van",
    "src": "saoke"
   },
   {
-   "id": "p5vfjkae",
-   "sid": "h028",
-   "date": "2026-11-10",
-   "amount": 800000,
-   "note": "Học phí T10 · sao kê: MBVCB.16974412308.6314BFTVGLF59N2C. v1104 hoang an khanh.CT tu 00110017 11988 CAO LAN HUONG toi 24",
-   "src": "saoke"
-  },
-  {
-   "id": "pqunwvm9",
-   "sid": "h030",
-   "date": "2026-11-30",
-   "amount": 720000,
-   "note": "Học phí T11 · sao kê: Phuong Chi chuyen khoan nhanh qua Z alo",
-   "src": "saoke"
-  },
-  {
-   "id": "pez6t9wx",
-   "sid": "h031",
-   "date": "2026-10-01",
-   "amount": 540000,
-   "note": "Học phí T9 · sao kê: QR - Nguyen ha phuong anh 1104",
-   "src": "saoke"
-  },
-  {
-   "id": "py2br763",
-   "sid": "h031",
-   "date": "2026-11-04",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: QR - Nguyen ha phuong anh 1104",
-   "src": "saoke"
-  },
-  {
-   "id": "p96y4upp",
+   "id": "ptsxw4fd",
    "sid": "h031",
    "date": "2026-12-02",
+   "ym": "2026-11",
    "amount": 540000,
-   "note": "Học phí T11 · sao kê: QR - v1103 nguyen ha phuong anh",
+   "note": "Sao kê: QR - v1103 nguyen ha phuong anh",
    "src": "saoke"
   },
   {
-   "id": "pppdsxpb",
-   "sid": "h033",
-   "date": "2026-10-01",
-   "amount": 180000,
-   "note": "Học phí T9 · sao kê: Con Mai Quang Huy ck",
-   "src": "saoke"
-  },
-  {
-   "id": "pgcgrfdm",
-   "sid": "h033",
-   "date": "2026-11-10",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: Mai Quang Huy ck tien hoc thang 10",
-   "src": "saoke"
-  },
-  {
-   "id": "pwbdaveu",
+   "id": "prkecu47",
    "sid": "h033",
    "date": "2026-12-02",
+   "ym": "2026-11",
    "amount": 540000,
-   "note": "Học phí T11 · sao kê: V1103 Mai Quang Huy",
+   "note": "Sao kê: V1103 Mai Quang Huy",
    "src": "saoke"
   },
   {
-   "id": "pd9nwac6",
-   "sid": "h034",
-   "date": "2026-10-01",
-   "amount": 540000,
-   "note": "Học phí T9 · sao kê: V1104 NM Quan Quan",
-   "src": "saoke"
-  },
-  {
-   "id": "pgwpexj9",
-   "sid": "h036",
-   "date": "2026-11-20",
-   "amount": 900000,
-   "note": "Học phí T10 · sao kê: 157868780369-0968357633-DO THUY DUONG chuyen tien qua MoMo",
-   "src": "saoke"
-  },
-  {
-   "id": "pnwnsdd6",
+   "id": "pzxbwp9r",
    "sid": "h037",
    "date": "2026-12-03",
-   "amount": 2380000,
-   "note": "Học phí T11 · sao kê: Nguyen Bao Nhi 10D7",
-   "src": "saoke"
-  },
-  {
-   "id": "psrsskce",
-   "sid": "h042",
-   "date": "2026-12-04",
-   "amount": 480000,
-   "note": "Học phí T9 · sao kê: QR - NGUYEN NGOC OANH Chuyen tien hp t91011",
-   "src": "saoke"
-  },
-  {
-   "id": "pd2m2js5",
-   "sid": "h042",
-   "date": "2026-12-04",
-   "amount": 480000,
-   "note": "Học phí T10 · sao kê: QR - NGUYEN NGOC OANH Chuyen tien hp t91011",
-   "src": "saoke"
-  },
-  {
-   "id": "pzftag99",
-   "sid": "h042",
-   "date": "2026-12-04",
-   "amount": 480000,
-   "note": "Học phí T11 · sao kê: QR - NGUYEN NGOC OANH Chuyen tien hp t91011",
-   "src": "saoke"
-  },
-  {
-   "id": "ptnezu8a",
-   "sid": "h050",
-   "date": "2026-09-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T9 · sao kê: Le Gia Bao Anh V1101",
+   "note": "Sao kê: Nguyen Bao Nhi 10D7",
    "src": "saoke"
   },
   {
-   "id": "p3tkx6cz",
-   "sid": "h050",
-   "date": "2026-11-03",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: V1101 Le Gia Bao Anh",
-   "src": "saoke"
-  },
-  {
-   "id": "p6jtn8fn",
+   "id": "px2wxfwa",
    "sid": "h050",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: V1101 Le Gia Bao Anh",
+   "note": "Sao kê: V1101 Le Gia Bao Anh",
    "src": "saoke"
   },
   {
-   "id": "p3huu3tm",
-   "sid": "h052",
-   "date": "2026-09-30",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: V1101 Nghiem Chau Giang",
-   "src": "saoke"
-  },
-  {
-   "id": "pxhw4436",
-   "sid": "h052",
-   "date": "2026-11-03",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: V1101 Nghiem Chau Giang",
-   "src": "saoke"
-  },
-  {
-   "id": "pg4h5p24",
+   "id": "p5tcbbg7",
    "sid": "h052",
    "date": "2026-12-01",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: V1101 Nghiem Chau Giang",
+   "note": "Sao kê: V1101 Nghiem Chau Giang",
    "src": "saoke"
   },
   {
-   "id": "phgtsn2a",
-   "sid": "h053",
-   "date": "2026-10-01",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: V1101 nguyen dieu anh",
-   "src": "saoke"
-  },
-  {
-   "id": "pa4jsjgz",
-   "sid": "h053",
-   "date": "2026-11-03",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: V1101 Nguyen Dieu anh",
-   "src": "saoke"
-  },
-  {
-   "id": "pw9nr482",
+   "id": "phwa3rmr",
    "sid": "h053",
    "date": "2026-12-01",
+   "ym": "2026-11",
    "amount": 540000,
-   "note": "Học phí T11 · sao kê: V1101 nguyen dieu anh",
+   "note": "Sao kê: V1101 nguyen dieu anh",
    "src": "saoke"
   },
   {
-   "id": "pn9nchdh",
-   "sid": "h054",
-   "date": "2026-09-30",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: V1101 Dao Ngoc Anh",
-   "src": "saoke"
-  },
-  {
-   "id": "psgmgsw7",
-   "sid": "h054",
-   "date": "2026-11-03",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: V1101 Dao Ngoc Anh",
-   "src": "saoke"
-  },
-  {
-   "id": "pw5as8xn",
+   "id": "pv5gthxk",
    "sid": "h054",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: V1101 Dao Ngoc Anh",
+   "note": "Sao kê: V1101 Dao Ngoc Anh",
    "src": "saoke"
   },
   {
-   "id": "p4xc5yd8",
-   "sid": "h055",
-   "date": "2026-11-14",
-   "amount": 540000,
-   "note": "Học phí T9 · sao kê: MBVCB.17033754950.6318BFTVGLJRQ2N8. Hoang Thuy Nhi Hp T8,9.CT tu 105866 0639 NGUYEN NGOC THUY toi 2",
-   "src": "saoke"
-  },
-  {
-   "id": "pp4z3gs7",
-   "sid": "h055",
-   "date": "2026-11-12",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: MBVCB.16994355059.6316BFTVGLJA3YA7. V1101 Hoang Thuy Nhi.CT tu 10586606 39 NGUYEN NGOC THUY toi 24",
-   "src": "saoke"
-  },
-  {
-   "id": "pfq4xmc4",
+   "id": "psaycrxj",
    "sid": "h055",
    "date": "2026-12-01",
+   "ym": "2026-11",
    "amount": 180000,
-   "note": "Học phí T11 · sao kê: MBVCB.17313348201.6335BFTVGLZJUR5N. V1101 Hoang Thuy Nhi.CT tu 10586606 39 NGUYEN NGOC THUY toi 24",
+   "note": "Sao kê: MBVCB.17313348201.6335BFTVGLZJUR5N. V1101 Hoang Thuy Nhi.CT tu 10586606 39 NGUYEN NGOC THUY toi 241219",
    "src": "saoke"
   },
   {
-   "id": "p92prp29",
-   "sid": "h057",
-   "date": "2026-10-01",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: v1101 con Hoang Ha An",
-   "src": "saoke"
-  },
-  {
-   "id": "pc2ffeae",
-   "sid": "h057",
-   "date": "2026-11-04",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: V1101 con Hoang Ha An",
-   "src": "saoke"
-  },
-  {
-   "id": "pv7r4xew",
+   "id": "pqu85czj",
    "sid": "h057",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: V1101 - Hoang Ha An",
+   "note": "Sao kê: V1101 - Hoang Ha An",
    "src": "saoke"
   },
   {
-   "id": "p5wsy8ne",
-   "sid": "h058",
-   "date": "2026-10-01",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: v1101 nguyen do khanh ngoc",
-   "src": "saoke"
-  },
-  {
-   "id": "puueaa42",
-   "sid": "h058",
-   "date": "2026-11-04",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: nguyen do khanh ngoc",
-   "src": "saoke"
-  },
-  {
-   "id": "pxdt28eq",
+   "id": "pm3htkac",
    "sid": "h058",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 180000,
-   "note": "Học phí T11 · sao kê: nguyen do khanh ngoc v1101",
+   "note": "Sao kê: nguyen do khanh ngoc v1101",
    "src": "saoke"
   },
   {
-   "id": "p6g56gaj",
-   "sid": "h059",
-   "date": "2026-09-30",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: V1101 Hoang Minh Hanh",
-   "src": "saoke"
-  },
-  {
-   "id": "pgkth3vm",
-   "sid": "h059",
-   "date": "2026-11-03",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: V1101 Hoang Minh Hanh",
-   "src": "saoke"
-  },
-  {
-   "id": "pjuq5eb8",
+   "id": "pv3dpd6k",
    "sid": "h059",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: V1101 Hoang Minh Hanh",
+   "note": "Sao kê: V1101 Hoang Minh Hanh",
    "src": "saoke"
   },
   {
-   "id": "p2n7ryv5",
-   "sid": "h060",
-   "date": "2026-10-01",
-   "amount": 540000,
-   "note": "Học phí T9 · sao kê: v1101 con tran ngoc bich gui co a",
-   "src": "saoke"
-  },
-  {
-   "id": "p7tq587t",
-   "sid": "h060",
-   "date": "2026-11-03",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: V1101 tran ngoc Bich nop hp t10",
-   "src": "saoke"
-  },
-  {
-   "id": "peuetta6",
+   "id": "ppc9a6ya",
    "sid": "h060",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: V1101 con tran ngoc Bich gui co hp t11",
+   "note": "Sao kê: V1101 con tran ngoc Bich gui co hp t11",
    "src": "saoke"
   },
   {
-   "id": "pr3fwa34",
-   "sid": "h061",
-   "date": "2026-10-01",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: van 1101 pham ngoc phuong vy",
-   "src": "saoke"
-  },
-  {
-   "id": "pefesw2d",
-   "sid": "h061",
-   "date": "2026-11-04",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: V1101 pham ngoc phuong vy t10",
-   "src": "saoke"
-  },
-  {
-   "id": "pubmyttu",
-   "sid": "h062",
-   "date": "2026-09-30",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: V1101 BUI TUONG VY",
-   "src": "saoke"
-  },
-  {
-   "id": "ps43d7ub",
-   "sid": "h062",
-   "date": "2026-11-03",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: V1101 BUI TUONG VY",
-   "src": "saoke"
-  },
-  {
-   "id": "phgjb3dt",
+   "id": "pgg88bsp",
    "sid": "h062",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: V1101 BUI TUONG VY",
+   "note": "Sao kê: V1101 BUI TUONG VY",
    "src": "saoke"
   },
   {
-   "id": "prua378c",
-   "sid": "h063",
-   "date": "2026-09-30",
-   "amount": 540000,
-   "note": "Học phí T9 · sao kê: Techcombank;2412198900;11D3- xuan diep ck a",
-   "src": "saoke"
-  },
-  {
-   "id": "prmwtwtg",
-   "sid": "h063",
-   "date": "2026-11-03",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: Techcombank;2412198900;11D3 - nguyen xuan diep ck a",
-   "src": "saoke"
-  },
-  {
-   "id": "pzjrtu4s",
+   "id": "pzpqcvxg",
    "sid": "h063",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: Techcombank;2412198900;V1101- nguyen xuan diep ck  a",
+   "note": "Sao kê: Techcombank;2412198900;V1101- nguyen xuan diep ck  a",
    "src": "saoke"
   },
   {
-   "id": "pt9hzt77",
-   "sid": "h065",
-   "date": "2026-09-30",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: V1101 Ngo Lan Phuong nop HP thang 9",
-   "src": "saoke"
-  },
-  {
-   "id": "p98j8u79",
-   "sid": "h065",
-   "date": "2026-11-03",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: V1101 Ngo Lan Phuong HPthang10",
-   "src": "saoke"
-  },
-  {
-   "id": "pg5reqdp",
+   "id": "p3yjmckm",
    "sid": "h065",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: V1101 Ngo Lan Phuong nop HPthang 11",
+   "note": "Sao kê: V1101 Ngo Lan Phuong nop HPthang 11",
    "src": "saoke"
   },
   {
-   "id": "prmcyhqc",
-   "sid": "h066",
-   "date": "2026-10-12",
-   "amount": 2210000,
-   "note": "Học phí T9 · sao kê: Con Tra My gui co tien hoc them Van",
-   "src": "saoke"
-  },
-  {
-   "id": "pgyk4d73",
+   "id": "pa9q38de",
    "sid": "h066",
    "date": "2026-12-04",
+   "ym": "2026-11",
    "amount": 680000,
-   "note": "Học phí T11 · sao kê: Con Tra My gui co tien hoc Van",
+   "note": "Sao kê: Con Tra My gui co tien hoc Van",
    "src": "saoke"
   },
   {
-   "id": "pe9zxyne",
-   "sid": "h067",
-   "date": "2026-10-01",
-   "amount": 450000,
-   "note": "Học phí T9 · sao kê: QR - V1101 TranVietDung",
-   "src": "saoke"
-  },
-  {
-   "id": "pj7e9rh2",
-   "sid": "h067",
-   "date": "2026-11-04",
-   "amount": 600000,
-   "note": "Học phí T10 · sao kê: V1101 TranVietDung thang 10",
-   "src": "saoke"
-  },
-  {
-   "id": "p9dp7sfy",
+   "id": "phzdabr4",
    "sid": "h067",
    "date": "2026-12-01",
+   "ym": "2026-11",
    "amount": 600000,
-   "note": "Học phí T11 · sao kê: QR - V1101 TranvietDung",
+   "note": "Sao kê: QR - V1101 TranvietDung",
    "src": "saoke"
   },
   {
-   "id": "p5hfzqtp",
-   "sid": "h071",
-   "date": "2026-10-09",
-   "amount": 680000,
-   "note": "Học phí T9 · sao kê: Con Nguyen Mai Lan ck Van T9",
-   "src": "saoke"
-  },
-  {
-   "id": "pmqgnmc2",
-   "sid": "h071",
-   "date": "2026-11-13",
-   "amount": 680000,
-   "note": "Học phí T10 · sao kê: lan nhi 12D2",
-   "src": "saoke"
-  },
-  {
-   "id": "pnamurrz",
-   "sid": "h073",
-   "date": "2026-11-11",
-   "amount": 510000,
-   "note": "Học phí T10 · sao kê: con Khanh Ngoc",
-   "src": "saoke"
-  },
-  {
-   "id": "papmtwkt",
-   "sid": "h074",
-   "date": "2026-11-10",
-   "amount": 680000,
-   "note": "Học phí T10 · sao kê: HS BUI VU HONG QUAN CK VAN THANG 10",
-   "src": "saoke"
-  },
-  {
-   "id": "p9cd84h7",
+   "id": "psfyugrt",
    "sid": "h074",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 680000,
-   "note": "Học phí T11 · sao kê: HS BUI VU HONG QUAN CK VAN THANG 11",
+   "note": "Sao kê: HS BUI VU HONG QUAN CK VAN THANG 11",
    "src": "saoke"
   },
   {
-   "id": "pdcjjb73",
-   "sid": "h075",
-   "date": "2026-11-05",
-   "amount": 680000,
-   "note": "Học phí T10 · sao kê: con Tram Anh gui hoc phi th10",
-   "src": "saoke"
-  },
-  {
-   "id": "pfj3e5q6",
+   "id": "pg23eqxp",
    "sid": "h075",
    "date": "2026-12-03",
+   "ym": "2026-11",
    "amount": 680000,
-   "note": "Học phí T11 · sao kê: con Tram Anh dong hoc phi thang 11",
+   "note": "Sao kê: con Tram Anh dong hoc phi thang 11",
    "src": "saoke"
   },
   {
-   "id": "p8y59jpe",
-   "sid": "h076",
-   "date": "2026-11-09",
-   "amount": 510000,
-   "note": "Học phí T10 · sao kê: MBVCB.16929210710.6312BFTVGLFSTKBT. con hai binh gii tien hoc.CT tu 191 4359717 DAO THI BICH LIEN ",
-   "src": "saoke"
-  },
-  {
-   "id": "pu8tvszm",
+   "id": "pdpqgaj6",
    "sid": "h076",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 510000,
-   "note": "Học phí T11 · sao kê: MBVCB.17298507831.6334BFTVGLZM7PEC. co nhai binh gui tien hoc t112026.C T tu 1914359717 DAO THI BI",
+   "note": "Sao kê: MBVCB.17298507831.6334BFTVGLZM7PEC. co nhai binh gui tien hoc t112026.C T tu 1914359717 DAO THI BICH L",
    "src": "saoke"
   },
   {
-   "id": "pcjb4zfq",
-   "sid": "h077",
-   "date": "2026-11-11",
-   "amount": 510000,
-   "note": "Học phí T10 · sao kê: nguyen duc hai vu",
-   "src": "saoke"
-  },
-  {
-   "id": "p7cj9axc",
-   "sid": "h078",
-   "date": "2026-10-05",
-   "amount": 1530000,
-   "note": "Học phí T9 · sao kê: QR - Tien hoc Phuc An",
-   "src": "saoke"
-  },
-  {
-   "id": "p4jcw6hc",
-   "sid": "h081",
-   "date": "2026-11-12",
-   "amount": 680000,
-   "note": "Học phí T10 · sao kê: Nguyen Nhat Mai",
-   "src": "saoke"
-  },
-  {
-   "id": "pj6dramu",
-   "sid": "h082",
-   "date": "2026-10-10",
-   "amount": 2210000,
-   "note": "Học phí T9 · sao kê: Con Bui quynh anh dong hp van",
-   "src": "saoke"
-  },
-  {
-   "id": "pq88jweb",
-   "sid": "h082",
-   "date": "2026-11-09",
-   "amount": 510000,
-   "note": "Học phí T10 · sao kê: Con BUI QUYNH ANH dong tien pd van",
-   "src": "saoke"
-  },
-  {
-   "id": "ptzh9dfj",
+   "id": "p4vk7agf",
    "sid": "h082",
    "date": "2026-12-02",
+   "ym": "2026-11",
    "amount": 680000,
-   "note": "Học phí T11 · sao kê: Con Bui Quynh Anh dong hp van t11",
+   "note": "Sao kê: Con Bui Quynh Anh dong hp van t11",
    "src": "saoke"
   },
   {
-   "id": "pbfg8kxk",
-   "sid": "h088",
-   "date": "2026-12-04",
-   "amount": 1800000,
-   "note": "Học phí chuyển gộp · sao kê: TRUONG THI HIEN chuyen tien hp N Diep",
-   "src": "saoke"
-  },
-  {
-   "id": "pt3gkrty",
-   "sid": "h092",
-   "date": "2026-10-01",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: V1102 nguyen hoanh anh tu",
-   "src": "saoke"
-  },
-  {
-   "id": "pfjn4ajb",
-   "sid": "h092",
-   "date": "2026-11-04",
-   "amount": 720000,
-   "note": "Học phí T10 · sao kê: v1102 nguyen hoanh anh tu",
-   "src": "saoke"
-  },
-  {
-   "id": "paa2tugt",
+   "id": "pp6wxvdb",
    "sid": "h092",
    "date": "2026-12-03",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: v1102 nguyen hoanh anh tu",
+   "note": "Sao kê: v1102 nguyen hoanh anh tu",
    "src": "saoke"
   },
   {
-   "id": "psh8rdy5",
-   "sid": "h093",
-   "date": "2026-09-30",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: MBVCB.16304511526.6273BFTVGL1KUW8X. con Nguyen Thi Hien Anh a.CT tu 001 1000681492 NGUYEN THI PHUON",
-   "src": "saoke"
-  },
-  {
-   "id": "pxqysu57",
-   "sid": "h093",
-   "date": "2026-11-03",
-   "amount": 900000,
-   "note": "Học phí T10 · sao kê: MBVCB.16855719268.6307BFTVGLFBCALM. con Hien Anh gui a.CT tu 0011000681 492 NGUYEN THI PHUONG toi ",
-   "src": "saoke"
-  },
-  {
-   "id": "pptkzghm",
+   "id": "pegrja3w",
    "sid": "h093",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: MBVCB.17297650170.6334BFTVGLZM9IKW. con Hien Anh gui a.CT tu 0011000681 492 NGUYEN THI PHUONG toi ",
+   "note": "Sao kê: MBVCB.17297650170.6334BFTVGLZM9IKW. con Hien Anh gui a.CT tu 0011000681 492 NGUYEN THI PHUONG toi 2412",
    "src": "saoke"
   },
   {
-   "id": "pg57z2xe",
-   "sid": "h094",
-   "date": "2026-09-30",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: v1102 Dang Nguyen Bao Chau",
-   "src": "saoke"
-  },
-  {
-   "id": "ppnb5eac",
-   "sid": "h094",
-   "date": "2026-11-11",
-   "amount": 900000,
-   "note": "Học phí T10 · sao kê: V1102 Dang Nguyen Bao Chau",
-   "src": "saoke"
-  },
-  {
-   "id": "px27jqfb",
-   "sid": "h095",
-   "date": "2026-09-30",
-   "amount": 540000,
-   "note": "Học phí T9 · sao kê: NGUYEN THI PHUONG ANH Chuyen tien V 1102 Nguyen Bao Ngan T9",
-   "src": "saoke"
-  },
-  {
-   "id": "pcy5p6ty",
-   "sid": "h095",
-   "date": "2026-11-05",
-   "amount": 900000,
-   "note": "Học phí T10 · sao kê: NGUYEN THI PHUONG ANH Chuyen tien h oc V1102 Nguyen Bao Ngan",
-   "src": "saoke"
-  },
-  {
-   "id": "pkwhzkbr",
+   "id": "pm5kpccc",
    "sid": "h095",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: CK tien hoc Nguyen Bao Ngan V1102",
+   "note": "Sao kê: CK tien hoc Nguyen Bao Ngan V1102",
    "src": "saoke"
   },
   {
-   "id": "pffjrajn",
-   "sid": "h096",
-   "date": "2026-10-26",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: V1102 Nguyen Huy Phong",
-   "src": "saoke"
-  },
-  {
-   "id": "p9mumhb9",
-   "sid": "h096",
-   "date": "2026-11-03",
-   "amount": 900000,
-   "note": "Học phí T10 · sao kê: V1102 Nguyen Huy Phong",
-   "src": "saoke"
-  },
-  {
-   "id": "p7kgnfam",
+   "id": "pgvxhawn",
    "sid": "h096",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: V1102 Nguyen Huy Phong",
+   "note": "Sao kê: V1102 Nguyen Huy Phong",
    "src": "saoke"
   },
   {
-   "id": "ppcsjtxg",
-   "sid": "h101",
-   "date": "2026-10-02",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: Nguyen quang anh hp t9",
-   "src": "saoke"
-  },
-  {
-   "id": "pht3acj5",
-   "sid": "h101",
-   "date": "2026-11-05",
-   "amount": 900000,
-   "note": "Học phí T10 · sao kê: DO THI THU HOAI v1102 Nguyen Quang Anh",
-   "src": "saoke"
-  },
-  {
-   "id": "pcepvbpa",
+   "id": "pnwre9vs",
    "sid": "h101",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: V1102 Nguyen Quang Anh t11",
+   "note": "Sao kê: V1102 Nguyen Quang Anh t11",
    "src": "saoke"
   },
   {
-   "id": "pkkxhcv9",
-   "sid": "h102",
-   "date": "2026-09-30",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: V1102 Song Dan",
-   "src": "saoke"
-  },
-  {
-   "id": "pt63ey7z",
-   "sid": "h102",
-   "date": "2026-11-03",
-   "amount": 900000,
-   "note": "Học phí T10 · sao kê: V1102 S.Dan",
-   "src": "saoke"
-  },
-  {
-   "id": "p47wp3m2",
+   "id": "p5ve6pfx",
    "sid": "h102",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: V1102 Song Dan",
+   "note": "Sao kê: V1102 Song Dan",
    "src": "saoke"
   },
   {
-   "id": "psek2wxe",
-   "sid": "h103",
-   "date": "2026-10-01",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: Tran The Phong 11D3 CLB Van T9",
-   "src": "saoke"
-  },
-  {
-   "id": "pb55z7tx",
-   "sid": "h103",
-   "date": "2026-11-03",
-   "amount": 900000,
-   "note": "Học phí T10 · sao kê: The Phong hoc phi Van 11D3",
-   "src": "saoke"
-  },
-  {
-   "id": "pq2z4te8",
+   "id": "pek8h5wh",
    "sid": "h103",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: V1102 Tran The PHong",
+   "note": "Sao kê: V1102 Tran The PHong",
    "src": "saoke"
   },
   {
-   "id": "pt3tv554",
-   "sid": "h104",
-   "date": "2026-10-02",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: V1102 con Thuy Tien",
-   "src": "saoke"
-  },
-  {
-   "id": "pa5yv47z",
-   "sid": "h104",
-   "date": "2026-11-05",
-   "amount": 900000,
-   "note": "Học phí T10 · sao kê: V1102 con Thuy Tien",
-   "src": "saoke"
-  },
-  {
-   "id": "py9zxhca",
-   "sid": "h105",
-   "date": "2026-09-30",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: V1102 Nguyen Tuong Linh",
-   "src": "saoke"
-  },
-  {
-   "id": "pbexn9dp",
-   "sid": "h106",
-   "date": "2026-09-30",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: V1102 Vu Khanh Ngoc",
-   "src": "saoke"
-  },
-  {
-   "id": "p5rubxax",
-   "sid": "h106",
-   "date": "2026-11-05",
-   "amount": 900000,
-   "note": "Học phí T10 · sao kê: V1102 Vu Khanh Ngoc",
-   "src": "saoke"
-  },
-  {
-   "id": "puyhsjar",
+   "id": "p2gf2x9u",
    "sid": "h106",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: V1102 Vu Khanh Ngoc",
+   "note": "Sao kê: V1102 Vu Khanh Ngoc",
    "src": "saoke"
   },
   {
-   "id": "p4c28t7u",
-   "sid": "h107",
-   "date": "2026-10-01",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: V1102-NGO KHANH AN-011026-08:49:17 6274ASCB02W7C8L2",
-   "src": "saoke"
-  },
-  {
-   "id": "pcytc22s",
-   "sid": "h107",
-   "date": "2026-11-05",
-   "amount": 900000,
-   "note": "Học phí T10 · sao kê: V1102 NGO KHANH AN-051126-16:40:21 6309ASCB02KN6LVH",
-   "src": "saoke"
-  },
-  {
-   "id": "pj4c6jh2",
-   "sid": "h111",
-   "date": "2026-09-30",
-   "amount": 720000,
-   "note": "Học phí T9 · sao kê: MBVCB.16304805690.6273BFTVGL1KEUUN. V1102 Doan Chung Nhat Linh.CT tu 00 11003990972 CHUNG THI THU V",
-   "src": "saoke"
-  },
-  {
-   "id": "p3gh2xrs",
-   "sid": "h111",
-   "date": "2026-11-05",
-   "amount": 900000,
-   "note": "Học phí T10 · sao kê: MBVCB.16877810473.6309BFTVGLFFV26V. Con Nhat Linh nop HP.CT tu 00110039 90972 CHUNG THI THU VIEN t",
-   "src": "saoke"
-  },
-  {
-   "id": "p6pcs8yk",
+   "id": "pgy9p7sw",
    "sid": "h111",
    "date": "2026-12-02",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: QR - Vienchungthu chuyen khoan nhan h qua Zalo",
+   "note": "Sao kê: QR - Vienchungthu chuyen khoan nhan h qua Zalo",
    "src": "saoke"
   },
   {
-   "id": "p3bwxxgc",
-   "sid": "h112",
-   "date": "2026-11-03",
-   "amount": 1440000,
-   "note": "Học phí T10 · sao kê: MBVCB.16856110564.6307BFTVGLFBJQMI. V1102 Phan Phuong Linh.CT tu 045100 0323964 HO THI MINH PHUONG",
-   "src": "saoke"
-  },
-  {
-   "id": "pwemjx2z",
+   "id": "pcqbddbt",
    "sid": "h112",
    "date": "2026-11-30",
+   "ym": "2026-11",
    "amount": 720000,
-   "note": "Học phí T11 · sao kê: V1102 Phan Phuong Linh",
+   "note": "Sao kê: V1102 Phan Phuong Linh",
    "src": "saoke"
   },
   {
-   "id": "pkwveasb",
-   "sid": "h113",
-   "date": "2026-10-13",
-   "amount": 510000,
-   "note": "Học phí T9 · sao kê: con Do Ly Anh Khoa dong tien hoc Va n Thang 9",
-   "src": "saoke"
-  },
-  {
-   "id": "psjydzgy",
-   "sid": "h113",
-   "date": "2026-11-19",
-   "amount": 850000,
-   "note": "Học phí T10 · sao kê: con DO LY ANH KHOA dong tien van hs a Thang 10 nam 2026",
-   "src": "saoke"
-  },
-  {
-   "id": "pskztkrr",
-   "sid": "h117",
-   "date": "2026-11-06",
-   "amount": 680000,
-   "note": "Học phí T10 · sao kê: Bao Huy van Hsa",
-   "src": "saoke"
-  },
-  {
-   "id": "pr3d7ugk",
+   "id": "p9jh2zpj",
    "sid": "h121",
    "date": "2026-11-28",
-   "amount": 1260000,
-   "note": "Học phí T11 · sao kê: Nguyen Minh Khanh",
+   "ym": "2026-11",
+   "amount": 720000,
+   "note": "Sao kê: Nguyen Minh Khanh",
+   "src": "saoke"
+  },
+  {
+   "id": "pq57wskt",
+   "sid": "h042",
+   "date": "2026-12-04",
+   "ym": "2026-11",
+   "amount": 480000,
+   "note": "Sao kê: QR - NGUYEN NGOC OANH Chuyen tien hp t91011",
    "src": "saoke"
   }
  ],
  "demo": false,
- "rev": 2,
+ "rev": 3,
  "updated": "08/12/2026"
 }
