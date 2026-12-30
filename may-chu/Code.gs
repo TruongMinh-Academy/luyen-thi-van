@@ -2,6 +2,20 @@
    Sổ nằm ở tab "So" của Google Sheet chứa script này: mỗi dòng một mục (bảng, khoá, giá trị JSON, phiên bản).
    App chỉ gửi phần thay đổi. Trang phụ huynh chỉ xem được đúng một lớp.
    Khoá bí mật nằm ở Thuộc tính tập lệnh, không nằm trong tệp này. */
+/* ═════════ CÀI ĐẶT: chọn hàm caiDat rồi bấm Chạy. Chạy lại nhiều lần không mất dữ liệu. ═════════ */
+function caiDat() {
+  var ss = SpreadsheetApp.getActive(), dau = {}; dau[TAB.so] = ['bang', 'khoa', 'gia_tri', 'phien_ban', 'luc', 'nguoi']; dau[TAB.nguoi] = ['email', 'ten', 'vai', 'ngay_them']; dau[TAB.may] = ['id', 'email', 'dia_chi', 'luc']; dau[TAB.mail] = ['id', 'luc', 'ket_qua']; dau[TAB.phi] = ['Tháng']; dau[TAB.tien] = ['Ngày'];
+  Object.keys(dau).forEach(function (t) { var s = ss.getSheetByName(t) || ss.insertSheet(t); if (!s.getLastRow()) s.getRange(1, 1, 1, dau[t].length).setValues([dau[t]]); if (t === TAB.so) s.getRange(1, 1, s.getMaxRows(), 3).setNumberFormat('@'); s.setFrozenRows(1); });
+  var em = Session.getEffectiveUser().getEmail().toLowerCase(); if (em && !nguoi_(em)) tab_(TAB.nguoi).appendRow([em, em.split('@')[0], 'admin', new Date()]);
+  if (!bi_('KHOA_PHIEN')) dat_('KHOA_PHIEN', Utilities.getUuid() + Utilities.getUuid());
+  if (!bi_('KHOA_BAO')) khoaBao_();
+  if (!bi_('VAPID_BI')) { var d = EC.mod(BigInt('0x' + bamHex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Utilities.getUuid()))), EC.N), q = EC.nhan(d); dat_('VAPID_BI', hex_(d)); dat_('VAPID_CONG', b64_(byte_('04' + hex_(q[0]) + hex_(q[1])))); }
+  if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'moiPhut'; })) ScriptApp.newTrigger('moiPhut').timeBased().everyMinutes(1).create();
+  var mail = 'không dùng'; if (typeof Gmail !== 'undefined') mail = 'thấy ' + ((Gmail.Users.Messages.list('me', { q: 'from:' + (bi_('MAIL_TU') || 'techcombank.com.vn') + ' newer_than:30d', maxResults: 50 }).messages || []).length) + ' email ngân hàng trong 30 ngày';
+  if (new Date().getTimezoneOffset() !== -420) Logger.log('CẦN ĐỔI MÚI GIỜ: vào Cài đặt dự án, mục Múi giờ, chọn (GMT+07:00) Hồ Chí Minh rồi chạy lại caiDat.');
+  Logger.log('ĐÃ CÀI XONG. Người quản lý: ' + em + '. Đọc email: ' + mail + '.');
+}
+
 var TAB = { so: 'So', nguoi: 'NguoiDung', may: 'May', mail: 'Email', phi: 'Học phí', tien: 'Tiền về' };
 function doGet() { return ra_({ ok: true, app: 'Lop Van' }); }
 function doPost(e) { if (e.parameter && e.parameter.bao) return ra_(nhanBao_(e.parameter.bao, e.postData && e.postData.contents)); var p = {}; try { p = JSON.parse(e.postData.contents); } catch (x) { /* sai dạng */ } return ra_(xuLy_(p)); }
@@ -231,19 +245,6 @@ function b64_(x) { return Utilities.base64EncodeWebSafe(x).replace(/=+$/, ''); }
 function bam_(s) { return b64_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s))).slice(0, 24); }
 function bam16_(s) { return bamHex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s))).slice(0, 12); }
 
-/* ═════════ CÀI ĐẶT: chọn hàm caiDat rồi bấm Chạy. Chạy lại nhiều lần không mất dữ liệu. ═════════ */
-function caiDat() {
-  var ss = SpreadsheetApp.getActive(), dau = {}; dau[TAB.so] = ['bang', 'khoa', 'gia_tri', 'phien_ban', 'luc', 'nguoi']; dau[TAB.nguoi] = ['email', 'ten', 'vai', 'ngay_them']; dau[TAB.may] = ['id', 'email', 'dia_chi', 'luc']; dau[TAB.mail] = ['id', 'luc', 'ket_qua']; dau[TAB.phi] = ['Tháng']; dau[TAB.tien] = ['Ngày'];
-  Object.keys(dau).forEach(function (t) { var s = ss.getSheetByName(t) || ss.insertSheet(t); if (!s.getLastRow()) s.getRange(1, 1, 1, dau[t].length).setValues([dau[t]]); if (t === TAB.so) s.getRange(1, 1, s.getMaxRows(), 3).setNumberFormat('@'); s.setFrozenRows(1); });
-  var em = Session.getEffectiveUser().getEmail().toLowerCase(); if (em && !nguoi_(em)) tab_(TAB.nguoi).appendRow([em, em.split('@')[0], 'admin', new Date()]);
-  if (!bi_('KHOA_PHIEN')) dat_('KHOA_PHIEN', Utilities.getUuid() + Utilities.getUuid());
-  if (!bi_('KHOA_BAO')) khoaBao_();
-  if (!bi_('VAPID_BI')) { var d = EC.mod(BigInt('0x' + bamHex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Utilities.getUuid()))), EC.N), q = EC.nhan(d); dat_('VAPID_BI', hex_(d)); dat_('VAPID_CONG', b64_(byte_('04' + hex_(q[0]) + hex_(q[1])))); }
-  if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'moiPhut'; })) ScriptApp.newTrigger('moiPhut').timeBased().everyMinutes(1).create();
-  var mail = 'không dùng'; if (typeof Gmail !== 'undefined') mail = 'thấy ' + ((Gmail.Users.Messages.list('me', { q: 'from:' + (bi_('MAIL_TU') || 'techcombank.com.vn') + ' newer_than:30d', maxResults: 50 }).messages || []).length) + ' email ngân hàng trong 30 ngày';
-  if (new Date().getTimezoneOffset() !== -420) Logger.log('CẦN ĐỔI MÚI GIỜ: vào Cài đặt dự án, mục Múi giờ, chọn (GMT+07:00) Hồ Chí Minh rồi chạy lại caiDat.');
-  Logger.log('ĐÃ CÀI XONG. Người quản lý: ' + em + '. Đọc email: ' + mail + '.');
-}
 /* Xem app đọc 10 thư ngân hàng gần nhất ra sao (kết quả ở Nhật ký thực thi, không ghi vào sổ). */
 function thuDocEmail() {
   if (typeof Gmail === 'undefined') return Logger.log('Chưa bật dịch vụ Gmail.');
