@@ -10,7 +10,7 @@
 `cau-hinh.js` để trống `mayChu` ⇒ app của cô lưu trên máy đang dùng, trang phụ huynh đọc `data.json`. App không tự ghi nhận chuyển khoản.
 
 ## Nối máy chủ
-1. Tạo Google Sheet mới ▸ Tiện ích mở rộng ▸ Apps Script. Dán `may-chu/Code.gs`; bật hiện `appsscript.json` trong Cài đặt dự án rồi dán `may-chu/appsscript.json`.
+1. Tạo Google Sheet mới bằng Gmail riêng (sổ có tên học sinh) ▸ Tiện ích mở rộng ▸ Apps Script. Xoá mã có sẵn, dán `may-chu/Code.gs`, lưu. `appsscript.json` không bắt buộc: `caiDat` tự báo nếu múi giờ dự án chưa phải GMT+7.
 2. Chọn hàm `caiDat` ▸ Chạy ▸ cấp quyền. Nhật ký phải ghi "ĐÃ CÀI XONG".
 3. Triển khai ▸ Tùy chọn triển khai mới ▸ Ứng dụng web ▸ Thực thi: Tôi, Quyền truy cập: Bất kỳ ai. Chép địa chỉ `/exec` vào `cau-hinh.js`.
 4. Đăng nhập app trên đúng máy cô vẫn điểm danh, bấm **Đưa sổ lên mạng**.

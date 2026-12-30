@@ -241,6 +241,7 @@ function caiDat() {
   if (!bi_('VAPID_BI')) { var d = EC.mod(BigInt('0x' + bamHex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Utilities.getUuid()))), EC.N), q = EC.nhan(d); dat_('VAPID_BI', hex_(d)); dat_('VAPID_CONG', b64_(byte_('04' + hex_(q[0]) + hex_(q[1])))); }
   if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'moiPhut'; })) ScriptApp.newTrigger('moiPhut').timeBased().everyMinutes(1).create();
   var mail = 'không dùng'; if (typeof Gmail !== 'undefined') mail = 'thấy ' + ((Gmail.Users.Messages.list('me', { q: 'from:' + (bi_('MAIL_TU') || 'techcombank.com.vn') + ' newer_than:30d', maxResults: 50 }).messages || []).length) + ' email ngân hàng trong 30 ngày';
+  if (new Date().getTimezoneOffset() !== -420) Logger.log('CẦN ĐỔI MÚI GIỜ: vào Cài đặt dự án, mục Múi giờ, chọn (GMT+07:00) Hồ Chí Minh rồi chạy lại caiDat.');
   Logger.log('ĐÃ CÀI XONG. Người quản lý: ' + em + '. Đọc email: ' + mail + '.');
 }
 /* Xem app đọc 10 thư ngân hàng gần nhất ra sao (kết quả ở Nhật ký thực thi, không ghi vào sổ). */
