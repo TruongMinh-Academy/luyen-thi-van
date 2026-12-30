@@ -1,7 +1,7 @@
 {
- "name": "Lớp Văn cô Thảo · Quản lý học phí",
+ "name": "Lớp Văn cô Thảo, quản lý học phí",
  "short_name": "Lớp Văn",
- "description": "Điểm danh, lịch học, học phí các lớp Văn cô Thảo – Trường Minh Academy",
+ "description": "Điểm danh, lịch học, học phí các lớp Văn cô Thảo, Trường Minh Academy",
  "start_url": "quan-ly.html",
  "scope": "./",
  "display": "standalone",

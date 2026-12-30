@@ -1,9 +1,29 @@
-# Học phí · Lớp Văn cô Thảo (Trường Minh Academy)
+# Lớp Văn cô Thảo (Trường Minh Academy)
 
-- **Trang phụ huynh**: `index.html`. Link gửi nhóm Zalo của từng lớp là `…/?lop=MÃ_LỚP`. Phụ huynh bấm tên con và thấy số buổi đã học, số tiền cần đóng (cộng dồn tháng chưa đóng), mã VietQR Techcombank có điền sẵn số tiền và nội dung (mã học sinh, tên con, tháng).
-- **Trang quản lý**: `quan-ly.html`. Dùng để quản lý lớp, lịch học, điểm danh, công nợ, đối soát chuyển khoản và copy tin nhắn Zalo.
-- **Dữ liệu**: `data.json`. Bản này là **dữ liệu ảo** (tên học sinh giả), sinh bằng `python3 tools/tao-du-lieu-ao.py`.
+- **App của cô**: `quan-ly.html` (`so.js` lưu sổ và đồng bộ, `quan-ly.js` màn hình và thao tác).
+- **Trang phụ huynh**: `index.html` + `phu-huynh.js`. Mỗi lớp một link cố định `?lop=12T4`; chọn con xong địa chỉ thành `?lop=12T4&con=TM045`, lưu ra màn hình chính là mở đúng trang của con.
+- **Phép tính dùng chung**: `chung.js` (buổi trong tháng, học phí, nội dung chuyển khoản, mã VietQR, so sánh hai bản sổ). Máy chủ dùng đúng tệp này.
+- **Máy chủ**: Google Apps Script, mã ở `may-chu/nguon.js`. Sửa `nguon.js` hoặc `chung.js` ⇒ chạy `node tools/dung-may-chu.mjs` để ghép lại `may-chu/Code.gs`.
+- `du-lieu-cu.js` chuyển dữ liệu app cũ sang dạng mới. `demo/` là bản duyệt giao diện, tên học sinh giả.
 
-Bản hiện tại: trang quản lý lưu thay đổi trong trình duyệt. Muốn cập nhật trang phụ huynh thì bấm **Cài đặt → Tải file data.json**, rồi tải file đó lên kho thay file cũ. Bản sau sẽ nối Google Sheets để tự cập nhật.
+## Chưa nối máy chủ
+`cau-hinh.js` để trống `mayChu` ⇒ app của cô lưu trên máy đang dùng, trang phụ huynh đọc `data.json`. App không tự ghi nhận chuyển khoản.
 
-Bật trang web: Settings → Pages → Branch `main`, thư mục `/ (root)` → Save.
+## Nối máy chủ
+Làm bằng chính Gmail nhận email báo có của ngân hàng.
+1. Tạo Google Sheet mới ▸ Tiện ích mở rộng ▸ Apps Script. Dán `may-chu/Code.gs`; bật hiện `appsscript.json` trong Cài đặt dự án rồi dán `may-chu/appsscript.json`.
+2. Chọn hàm `caiDat` ▸ Chạy ▸ cấp quyền. Nhật ký phải ghi "ĐÃ CÀI XONG".
+3. Chạy `thuDocEmail` để xem app đọc 10 email ngân hàng gần nhất ra sao (chưa ghi vào sổ).
+4. Triển khai ▸ Tùy chọn triển khai mới ▸ Ứng dụng web ▸ Thực thi: Tôi, Quyền truy cập: Bất kỳ ai. Chép địa chỉ `/exec` vào `cau-hinh.js`.
+5. Đăng nhập app trên đúng máy cô vẫn điểm danh, bấm **Đưa sổ lên mạng**.
+6. Gỡ `data.json` khỏi kho (kho công khai). Lịch sử git vẫn giữ bản cũ.
+
+Email gửi từ địa chỉ khác `techcombank.com.vn` ⇒ đặt thuộc tính tập lệnh `MAIL_TU`. Khoá phiên và khoá thông báo do `caiDat` tự tạo trong Thuộc tính tập lệnh, không nằm trong kho.
+
+## Quy tắc
+- Học phí tháng = học phí mỗi buổi × (buổi theo lịch − buổi lớp nghỉ − buổi em nghỉ). Đổi lịch, đổi học phí có ngày áp dụng, tháng cũ giữ nguyên. Đóng bù tính theo học phí của tháng đó.
+- Trang phụ huynh hiện tháng cô gửi tin gần nhất. Mặc định số buổi cao nhất còn phải đóng, chỉ giảm được; đóng bù mặc định 0.
+- Lời với phụ huynh nhẹ nhàng, lễ độ. Không viết "Cô sẽ xem lại", không so số buổi các bác chọn với sổ, không nhắc lỗi, không giục, không dùng chữ "nợ". Tin Zalo không nhắc đóng bù. Chênh lệch chỉ hiện ở mục "Cần xem" của cô.
+- Câu chữ mới phải qua ChatGPT soát. Từ thống nhất: link, QR, app, chép, đóng bù, thôi học, tiền về, cần xem, báo nghỉ, Thu học phí.
+- Khoản tiền vào không liên quan học phí thì không ghi vào sổ; nhật ký email không lưu số dư.
+- Đổi tệp `.js`, `.css` ⇒ tăng `?v=` ở `index.html`, `quan-ly.html`.
