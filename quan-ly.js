@@ -311,9 +311,14 @@ const daGui = id => { const td = JSON.parse(JSON.stringify(S)); S.gui[V.ym + '|'
 const bangPhi = k => { const d = [['Lớp', 'Mã', 'Học sinh', 'Tháng', 'Buổi theo lịch', 'Lớp nghỉ', 'Em nghỉ', 'Buổi tính tiền', 'Học phí/buổi', 'Phải đóng', 'Đã đóng', 'Còn lại']];
   for (const c of k ? [lop(k)] : lopMo()) for (const { x, k: n } of tongLop(c, V.ym).em) d.push([maLop(c), x.ma, x.ten, V.ym.slice(5) + '/' + V.ym.slice(0, 4), n.b.length, n.b.filter(b => b.tt === 'nghi').length, n.vang.length, n.n, n.phi, n.n * n.phi, Math.min(n.da, n.n) * n.phi, n.con * n.phi]); return d; };
 // đọc sao kê dán vào: mỗi khoản là một dòng (hoặc một tin nhắn) có số tiền vào và nội dung
+// chép từ màn Biến động số dư của app Techcombank: mỗi khoản nhiều dòng (tài khoản, số tiền GD, số dư, nội dung) ⇒ gom thành một dòng, chỉ lấy tiền vào
+function gomKhoan(t) {
+  const k = khongDau(t); if (!/So tien GD/i.test(k)) return t;
+  return k.split(/(?=Tai khoan \d{6,})/i).flatMap(o => o.split(/(?=So tien GD)/i)).map(o => o.match(/So tien GD:?\s*\+\s*([\d.,]+\d)(?:\s*VND)?\s*(?:So du:?\s*[\d.,]+(?:\s*VND)?)?\s*([\s\S]*)/i)).filter(Boolean).map(m => `+${m[1]} ${m[2].replace(/Sao chep/gi, ' ').replace(/\s+/g, ' ').trim()}`).join('\n');
+}
 function docSaoKe(t) {
-  return t.split(/\n+/).map(x => x.trim()).filter(Boolean).map(d => {
-    const k = khongDau(d).toUpperCase(), i = k.search(/TM ?\d{3,4}/), nd = i < 0 ? d : k.slice(i), so = [...(i < 0 ? d : d.slice(0, i)).matchAll(/([+-])?\s*(\d{1,3}(?:[.,]\d{3})+|\d{5,8})(?![\d/])/g)].map(m => ({ dau: m[1], v: +m[2].replace(/\D/g, '') })), s = so.find(x => x.dau === '+') || so.find(x => x.dau !== '-' && x.v >= 10000);
+  return gomKhoan(t).split(/\n+/).map(x => x.trim()).filter(Boolean).map(d => {
+    const k = khongDau(d).toUpperCase(), i = k.search(/TM ?\d{3,4}/), nd = i < 0 ? d : k.slice(i), so = [...(i < 0 ? d : d.slice(0, i)).matchAll(/(?:^|[^\d.,/])([+-])?\s*(\d{1,3}(?:[.,]\d{3})+|\d{5,8})(?![\d/])/g)].map(m => ({ dau: m[1], v: +m[2].replace(/\D/g, '') })), s = so.find(x => x.dau === '+') || so.find(x => x.dau !== '-' && x.v >= 10000);
     if (!s || !s.v) return null; const n = d.match(/(\d{1,2})[/-](\d{1,2})[/-](\d{4})/), ngay = n ? `${n[3]}-${haiSo(n[2])}-${haiSo(n[1])}` : HOM_NAY, x = docNoiDung(S, d, HOM_NAY);
     return { nd, tien: s.v, trung: !!x && S.thu.some(p => p.hs === x.hs && p.tien === s.v && p.kieu === 'ck' && Math.abs(ngayD(p.ngay) - ngayD(ngay)) < 2.6e8), p: taoKhoan(S, { id: 'p' + uid(), ngay, gio: (d.match(/\b(\d{1,2}:\d{2})\b/) || [''])[0], tien: s.v, nd, luc: 0 }) };
   }).filter(Boolean);

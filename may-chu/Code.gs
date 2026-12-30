@@ -125,7 +125,8 @@ function ghi_(td, ai) { // gọi trong khoa_
 
 /* ---------- email báo có ---------- */
 // chỉ tìm thư của ngân hàng; khoản không liên quan học phí thì bỏ qua, không ghi vào sổ
-var TU_KHOA = /\bTM ?\d{3}|HOC ?PHI|\bHP\b|\bHOC\b|\bVAN\b|\bLOP\b|\bTIEN HOC/;
+// không dò riêng chữ VAN: trùng tên đệm (NGUYEN VAN A chuyen tien), sẽ ghi nhầm khoản riêng của gia đình vào sổ
+var TU_KHOA = /\bTM ?\d{3}|HOC ?PHI|\bHP\b|\bHOC\b|\b(?:MON|TIEN|PHI) VAN\b|\bLOP\b/;
 function chuThu_(m) {
   var html = '', chu = ''; (function di(p) { if (!p) return; if (p.body && p.body.data) { var t = Utilities.newBlob(typeof p.body.data === 'string' ? Utilities.base64DecodeWebSafe(p.body.data) : p.body.data).getDataAsString('UTF-8'); if (p.mimeType === 'text/html') html += t; else if (p.mimeType === 'text/plain') chu += t; } (p.parts || []).forEach(di); })(m.payload);
   return (chu.trim() || html).replace(/<(style|script)[\s\S]*?<\/\1>/gi, ' ').replace(/<br\s*\/?>|<\/(p|div|tr|td|th|li|h\d)>/gi, '\n').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&#(\d+);/g, function (a, n) { return String.fromCharCode(n); }).replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n[ \n]*/g, '\n').trim();
@@ -165,7 +166,8 @@ function tienVe_(S, r, id, g, td, tin) { // thêm khoản vào td, tin; trả v�
 function khoaBao_() { dat_('KHOA_BAO', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 40)); }
 function nhanBao_(khoa, chu) {
   var dung = bi_('KHOA_BAO'); if (!dung || bam_(khoa) !== bam_(dung)) return { ok: false, code: 'AUTH' };
-  chu = String(chu || '').slice(0, 2000).trim(); var k = khongDau(chu).toUpperCase(), c = CacheService.getScriptCache(), g = new Date(), kq = 'Không phải tiền về';
+  chu = String(chu || '').slice(0, 2000).trim(); try { if (/[ÃÄÆá][\u0080-\u00bf]/.test(chu)) chu = decodeURIComponent(escape(chu)); } catch (x) { /* giữ nguyên */ } // máy gửi không ghi kiểu chữ thì tiếng Việt bị vỡ
+  var k = khongDau(chu).toUpperCase(), c = CacheService.getScriptCache(), g = new Date(), kq = 'Không phải tiền về';
   return khoa_(function () {
     dat_('BAO_LUC', Date.now()); var r = docThu_(chu); if (r && !/TM ?\d{3}/.test(k) && !/SO DU|NOI DUNG|\bND\b|\bTK\b|TAI KHOAN ?[:\d*X]/.test(k)) r = null; if (!r) return { ok: true, kq: kq }; // tin khuyến mại, tiền ra: không ghi lại gì
     var s = tab_(TAB.mail), n = s.getLastRow() - 1, id = 'd' + bam16_(chu), roi = 'Đã nhận trước đó';
