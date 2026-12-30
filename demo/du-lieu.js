@@ -78,7 +78,7 @@ const phiCua = (S, x, id) => x.phi[id] || lopCua(S, id).phi;
 function buoiThang(S, id, ym) {
   const c = lopCua(S, id), r = [];
   for (let d = ngayD(ym + '-01'); ngayS(d).startsWith(ym); d.setDate(d.getDate() + 1))
-    for (const l of c.lich) if (l.d === d.getDay()) r.push({ ngay: ngayS(d), s: l.s, e: l.e });
+    for (const l of c.lich) if (l.d === d.getDay() && (!c.tu || ngayS(d) >= c.tu)) r.push({ ngay: ngayS(d), s: l.s, e: l.e });
   for (const b of S.bu) if (b.lop === id && b.ngay.startsWith(ym)) r.push({ ngay: b.ngay, s: b.s, e: b.e, bu: true });
   for (const b of r) b.nghi = S.nghiLop[id + '|' + b.ngay] || '';
   return r.sort((a, b) => (a.ngay + a.s).localeCompare(b.ngay + b.s));
@@ -103,7 +103,7 @@ function noiDung(x, id, muc) {
 function docNoiDung(S, t) {
   t = khongDau(t).toUpperCase();
   const ma = (t.match(/TM\s?(\d{3,4})/) || [])[1], x = ma && S.hs.find(x => x.ma === 'TM' + ma), lop = S.lop.find(c => new RegExp(`\\b${c.id}\\b`).test(t));
-  const muc = [...t.matchAll(/T(\d{1,2})B(\d{1,2})/g)].map(m => { const th = +m[1], y = +THANG.slice(0, 4) - (th > +THANG.slice(5) ? 1 : 0); return { ym: `${y}-${haiSo(th)}`, n: +m[2] }; });
+  const muc = [...t.matchAll(/T(\d{1,2})B(\d{1,2})/g)].map(m => { const th = +m[1], l = th - THANG.slice(5), y = +THANG.slice(0, 4) + (l > 3 ? -1 : l < -8 ? 1 : 0); return { ym: `${y}-${haiSo(th)}`, n: +m[2] }; });
   return x && lop && muc.length ? { hs: x.id, lop: lop.id, muc } : null;
 }
 
@@ -115,8 +115,8 @@ function vietQR(tien, nd) {
   const p = tlv('00', '01') + tlv('01', '12') + tlv('38', m) + tlv('53', '704') + tlv('54', String(Math.round(tien))) + tlv('58', 'VN') + tlv('62', tlv('08', nd)) + '6304';
   return p + crc16(p);
 }
-function qrSvg(t) {
+function qrSvg(t, nhan = 'Mã QR chuyển khoản') {
   const q = qrcode(0, 'M'); q.addData(t); q.make(); const n = q.getModuleCount(); let d = '';
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
-  return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" role="img" aria-label="Mã QR chuyển khoản"><path fill="#fff" d="M-2-2h${n + 4}v${n + 4}h-${n + 4}z"/><path d="${d}" fill="#0b1533"/></svg>`;
+  return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" role="img" aria-label="${nhan}"><path fill="#fff" d="M-2-2h${n + 4}v${n + 4}h-${n + 4}z"/><path d="${d}" fill="#0b1533"/></svg>`;
 }
