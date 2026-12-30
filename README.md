@@ -10,20 +10,29 @@
 `cau-hinh.js` để trống `mayChu` ⇒ app của cô lưu trên máy đang dùng, trang phụ huynh đọc `data.json`. App không tự ghi nhận chuyển khoản.
 
 ## Nối máy chủ
-Làm bằng chính Gmail nhận email báo có của ngân hàng.
 1. Tạo Google Sheet mới ▸ Tiện ích mở rộng ▸ Apps Script. Dán `may-chu/Code.gs`; bật hiện `appsscript.json` trong Cài đặt dự án rồi dán `may-chu/appsscript.json`.
 2. Chọn hàm `caiDat` ▸ Chạy ▸ cấp quyền. Nhật ký phải ghi "ĐÃ CÀI XONG".
-3. Chạy `thuDocEmail` để xem app đọc 10 email ngân hàng gần nhất ra sao (chưa ghi vào sổ).
-4. Triển khai ▸ Tùy chọn triển khai mới ▸ Ứng dụng web ▸ Thực thi: Tôi, Quyền truy cập: Bất kỳ ai. Chép địa chỉ `/exec` vào `cau-hinh.js`.
-5. Đăng nhập app trên đúng máy cô vẫn điểm danh, bấm **Đưa sổ lên mạng**.
+3. Triển khai ▸ Tùy chọn triển khai mới ▸ Ứng dụng web ▸ Thực thi: Tôi, Quyền truy cập: Bất kỳ ai. Chép địa chỉ `/exec` vào `cau-hinh.js`.
+4. Đăng nhập app trên đúng máy cô vẫn điểm danh, bấm **Đưa sổ lên mạng**.
+5. Nối điện thoại báo tiền về (mục dưới).
 6. Gỡ `data.json` khỏi kho (kho công khai). Lịch sử git vẫn giữ bản cũ.
 
-Email gửi từ địa chỉ khác `techcombank.com.vn` ⇒ đặt thuộc tính tập lệnh `MAIL_TU`. Khoá phiên và khoá thông báo do `caiDat` tự tạo trong Thuộc tính tập lệnh, không nằm trong kho.
+Khoá phiên, khoá thông báo, khoá nhận tiền về do `caiDat` tự tạo trong Thuộc tính tập lệnh, không nằm trong kho.
+
+## Nối điện thoại báo tiền về
+App Techcombank không có kênh Email trong mục Thông báo biến động số dư (ảnh người dùng gửi 30/12/2026), nên điện thoại đang nhận thông báo của app Techcombank tự chuyển tiếp nguyên văn về máy chủ.
+- Địa chỉ nhận: `<địa chỉ /exec>?bao=<KHOA_BAO>`, kiểu POST, thân `text/plain` gồm tiêu đề và nội dung thông báo. Lấy ở Cài đặt ▸ Báo tiền về từ điện thoại ▸ Cách nối (chỉ người quản lý thấy). Khoá này chỉ gửi vào được, không xem được sổ; lộ thì bấm Đổi địa chỉ.
+- Android: MacroDroid, khi có thông báo của Techcombank Mobile thì gửi HTTP POST với thân `{not_title}` xuống dòng `{notification}`. Chỉ cho quyền đọc thông báo; Techcombank chặn đăng nhập khi có app được cấp quyền trợ năng.
+- Máy chủ chỉ ghi tiền vào có mã học sinh hoặc chữ học phí, bỏ thông báo gửi lặp, không lưu số dư.
+- Bộ đọc mới thử với mẫu tự soạn, cần chỉnh theo thông báo thật.
+- Điện thoại mất mạng lúc báo thì khoản đó không tới: dùng Dán sao kê, app tự bỏ khoản đã có.
+
+Nếu ngân hàng gửi được email: thêm lại dịch vụ Gmail và quyền `gmail.readonly` vào `appsscript.json`, chạy `caiDat`, rồi `thuDocEmail` để xem app đọc ra sao; địa chỉ gửi khác `techcombank.com.vn` thì đặt thuộc tính `MAIL_TU`. Điện thoại đã báo thì máy chủ thôi đọc email (xoá thuộc tính `BAO_LUC` để đọc lại).
 
 ## Quy tắc
 - Học phí tháng = học phí mỗi buổi × (buổi theo lịch − buổi lớp nghỉ − buổi em nghỉ). Đổi lịch, đổi học phí có ngày áp dụng, tháng cũ giữ nguyên. Đóng bù tính theo học phí của tháng đó.
 - Trang phụ huynh hiện tháng cô gửi tin gần nhất. Mặc định số buổi cao nhất còn phải đóng, chỉ giảm được; đóng bù mặc định 0.
 - Lời với phụ huynh nhẹ nhàng, lễ độ. Không viết "Cô sẽ xem lại", không so số buổi các bác chọn với sổ, không nhắc lỗi, không giục, không dùng chữ "nợ". Tin Zalo không nhắc đóng bù. Chênh lệch chỉ hiện ở mục "Cần xem" của cô.
 - Câu chữ mới phải qua ChatGPT soát. Từ thống nhất: link, QR, app, chép, đóng bù, thôi học, tiền về, cần xem, báo nghỉ, Thu học phí.
-- Khoản tiền vào không liên quan học phí thì không ghi vào sổ; nhật ký email không lưu số dư.
+- Khoản tiền vào không liên quan học phí thì không ghi vào sổ; nhật ký không lưu số dư.
 - Đổi tệp `.js`, `.css` ⇒ tăng `?v=` ở `index.html`, `quan-ly.html`.

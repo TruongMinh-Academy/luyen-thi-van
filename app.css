@@ -131,3 +131,4 @@ html,body{height:100dvh}.app{height:100dvh}.tn{padding-bottom:env(safe-area-inse
 .ngan>h2+p.mo{padding-right:52px}
 .nhs.haichu{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}#P .nd+.nut{margin-top:12px}
 #P .pm.giua .nut.nho{margin-top:14px}.so tbody tr th:has(.xoa)>button:first-child{padding-right:44px}
+.odan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:1px solid var(--ke);border-radius:12px;padding:12px;margin:12px 0}.odan b{font-size:14px}.odan code{grid-row:2;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap;color:var(--phu)}.odan .nut{grid-row:1/3;grid-column:2}.hainut{display:flex;gap:10px;margin-top:16px}.hainut .nut{flex:1}

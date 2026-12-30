@@ -4,7 +4,7 @@
    Khoá bí mật nằm ở Thuộc tính tập lệnh, không nằm trong tệp này. */
 var TAB = { so: 'So', nguoi: 'NguoiDung', may: 'May', mail: 'Email', phi: 'Học phí', tien: 'Tiền về' };
 function doGet() { return ra_({ ok: true, app: 'Lop Van' }); }
-function doPost(e) { var p = {}; try { p = JSON.parse(e.postData.contents); } catch (x) { /* sai dạng */ } return ra_(xuLy_(p)); }
+function doPost(e) { if (e.parameter && e.parameter.bao) return ra_(nhanBao_(e.parameter.bao, e.postData && e.postData.contents)); var p = {}; try { p = JSON.parse(e.postData.contents); } catch (x) { /* sai dạng */ } return ra_(xuLy_(p)); }
 function ra_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function xuLy_(p) {
   try {
@@ -70,8 +70,9 @@ var RIENG = {
     var id = p.dk ? bam_(p.dk.endpoint) : p.hoi ? bam_(p.hoi) : '';
     if (p.dk) { if (!/^https:\/\/[\w.-]+\.(googleapis\.com|push\.apple\.com|mozilla\.com|windows\.com)\//.test(p.dk.endpoint)) return { ok: false, code: 'MAY' }; boMay_(id); tab_(TAB.may).appendRow([id, u.email, p.dk.endpoint, Date.now()]); }
     if (p.bo) boMay_(bam_(p.bo));
+    if (p.doiBao && u.vai === 'admin') khoaBao_();
     if (p.thu) { var n = tin_([{ id: 'thu', t: 'Lớp Văn cô Thảo', n: 'Thông báo đã hoạt động.', d: '' }], u.email); return { ok: n > 0 }; }
-    return { ok: true, may: id, khoa: bi_('VAPID_CONG'), baoMay: !!id && may_().some(function (m) { return m.id === id; }), mail: +bi_('MAIL_LUC') || 0 };
+    return { ok: true, may: id, khoa: bi_('VAPID_CONG'), baoMay: !!id && may_().some(function (m) { return m.id === id; }), mail: +bi_('MAIL_LUC') || 0, bao: +bi_('BAO_LUC') || 0, khoaBao: u.vai === 'admin' ? bi_('KHOA_BAO') || '' : '' };
   },
   tinMoi: function (p) { // máy vừa nhận tín hiệu, hỏi nội dung thông báo
     var c = CacheService.getScriptCache(), k = 'x_' + String(p.may).slice(0, 30), sau = +(c.get(k) || 0), ds = JSON.parse(bi_('TIN') || '[]').filter(function (t) { return t.luc > sau && t.luc > Date.now() - 36e5 && (!t.cho || t.cho === ai_(p.tk).email); });
@@ -117,13 +118,13 @@ function chuThu_(m) {
 }
 function docThu_(chu) { // ⇒ { tien, nd } khi là tiền vào, null khi không phải
   var k = khongDau(chu).toUpperCase(), so = '(\\d{1,3}(?:[.,]\\d{3})+|\\d{4,9})(?:[.,]00)?(?![.,\\d])', m = k.match(new RegExp('\\+ ?(?:VND ?)?' + so)), tien = 0;
-  if (!m && /GHI CO|BAO CO|TIEN VAO|NHAN DUOC|NHAN TIEN|DUOC CONG|CREDIT|RECEIVED/.test(k) && !/GHI NO|TIEN RA|CHUYEN THANH CONG|DEBIT/.test(k)) m = k.match(new RegExp('(?:SO TIEN|AMOUNT|PHAT SINH|GIAO DICH|PS|VND)[^\\d+\\-\\n]{0,30}\\n?[^\\d\\-\\n]{0,10}' + so));
+  if (!m && /GHI CO|BAO CO|TIEN VAO|NHAN DUOC|NHAN TIEN|(?:VUA|DA) NHAN|DUOC CONG|CREDIT|RECEIVED/.test(k) && !/GHI NO|TIEN RA|CHUYEN THANH CONG|DEBIT/.test(k)) m = k.match(new RegExp('(?:NHAN|SO TIEN|AMOUNT|PHAT SINH|GIAO DICH|PS|VND)[^\\d+\\-\\n]{0,30}\\n?[^\\d\\-\\n]{0,10}' + so));
   if (m) tien = +m[1].replace(/\D/g, ''); if (!tien) return null;
   var n = k.match(/(?:NOI DUNG(?: GIAO DICH| CHUYEN KHOAN| THANH TOAN)?|DIEN GIAI|DESCRIPTION|DETAILS?|REMARKS?|\bND)\b[ :.\n]*([^\n]+)/), t = k.match(/TM ?\d{3,4}[^\n]*/);
   return { tien: tien, nd: (t ? t[0] : n ? n[1] : '').trim().slice(0, 120) };
 }
 function quetMail_(ep) { // true = có khoản mới. Phụ huynh đang chờ cũng gọi, tối đa 10 giây một lần
-  var c = CacheService.getScriptCache(); if (!ep && c.get('quet')) return false; c.put('quet', '1', 10); if (typeof Gmail === 'undefined') return false;
+  var c = CacheService.getScriptCache(); if (!ep && c.get('quet')) return false; c.put('quet', '1', 10); if (typeof Gmail === 'undefined' || bi_('BAO_LUC')) return false; // điện thoại đã báo thì thôi đọc email, tránh ghi hai lần
   var l = LockService.getScriptLock(); if (!l.tryLock(ep ? 20000 : 500)) return false;
   try {
     var ds = Gmail.Users.Messages.list('me', { q: 'from:' + (bi_('MAIL_TU') || 'techcombank.com.vn') + ' newer_than:3d', maxResults: 30 }).messages || []; dat_('MAIL_LUC', Date.now());
@@ -133,14 +134,33 @@ function quetMail_(ep) { // true = có khoản mới. Phụ huynh đang chờ c�
     moi.forEach(function (m) {
       var t = Gmail.Users.Messages.get('me', m.id, { format: 'full' }), h = {}, g = new Date(+t.internalDate), r, kq = 'Không phải tiền về'; (t.payload.headers || []).forEach(function (x) { h[x.name.toLowerCase()] = x.value; });
       var that = !h['authentication-results'] || /(dkim|spf)=pass/i.test(h['authentication-results']); // thư giả mạo ngân hàng thì không ghi
-      if (!that) kq = 'Email không xác thực'; else if ((r = docThu_(chuThu_(t)))) {
-        if (!docNoiDung(S, r.nd, ngayS(g)) && !TU_KHOA.test(r.nd)) kq = 'Khoản khác, không ghi vào sổ';
-        else { kq = 'Đã ghi'; taoKhoan(S, { id: 'g' + m.id, ngay: ngayS(g), gio: haiSo(g.getHours()) + ':' + haiSo(g.getMinutes()), tien: r.tien, nd: r.nd, luc: Date.now() }).forEach(function (p) { S.thu.push(p); td.push({ b: 'thu', k: p.id, v: p }); }); tin.push(tinTien_(S, S.thu[S.thu.length - 1], r.tien)); }
-      }
+      if (!that) kq = 'Email không xác thực'; else if ((r = docThu_(chuThu_(t)))) kq = tienVe_(S, r, 'g' + m.id, g, td, tin);
       s.appendRow([m.id, g, kq]);
     });
     if (td.length) { ghi_(td, 'email'); tin_(tin); } return td.length > 0;
   } finally { l.releaseLock(); }
+}
+function tienVe_(S, r, id, g, td, tin) { // thêm khoản vào td, tin; trả về dòng nhật ký
+  if (!docNoiDung(S, r.nd, ngayS(g)) && !TU_KHOA.test(r.nd)) return 'Khoản khác, không ghi vào sổ';
+  taoKhoan(S, { id: id, ngay: ngayS(g), gio: haiSo(g.getHours()) + ':' + haiSo(g.getMinutes()), tien: r.tien, nd: r.nd, luc: Date.now() }).forEach(function (p) { S.thu.push(p); td.push({ b: 'thu', k: p.id, v: p }); });
+  tin.push(tinTien_(S, S.thu[S.thu.length - 1], r.tien)); return 'Đã ghi';
+}
+
+/* ---------- điện thoại chuyển tiếp thông báo của app ngân hàng ---------- */
+// địa chỉ nhận: <địa chỉ máy chủ>?bao=<khoá>, thân là nguyên văn thông báo. Khoá này chỉ gửi vào được, không xem được sổ
+function khoaBao_() { dat_('KHOA_BAO', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 40)); }
+function nhanBao_(khoa, chu) {
+  var dung = bi_('KHOA_BAO'); if (!dung || bam_(khoa) !== bam_(dung)) return { ok: false, code: 'AUTH' };
+  chu = String(chu || '').slice(0, 2000).trim(); var k = khongDau(chu).toUpperCase(), c = CacheService.getScriptCache(), g = new Date(), kq = 'Không phải tiền về';
+  return khoa_(function () {
+    dat_('BAO_LUC', Date.now()); var r = docThu_(chu); if (r && !/TM ?\d{3}/.test(k) && !/SO DU|NOI DUNG|\bND\b|\bTK\b|TAI KHOAN ?[:\d*X]/.test(k)) r = null; if (!r) return { ok: true, kq: kq }; // tin khuyến mại, tiền ra: không ghi lại gì
+    var s = tab_(TAB.mail), n = s.getLastRow() - 1, id = 'd' + bam16_(chu), roi = 'Đã nhận trước đó';
+    if (/SO DU|BALANCE|\d{1,2}:\d{2}/.test(k)) { if (n > 0 && s.getRange(Math.max(2, n - 498), 1, Math.min(n, 500), 1).getValues().some(function (x) { return x[0] === id; })) return { ok: true, kq: roi }; }
+    else { if (c.get(id)) return { ok: true, kq: roi }; c.put(id, '1', 600); id += Date.now().toString(36); } // không có số dư hay giờ để phân biệt: chỉ coi là lặp trong 10 phút
+    if (!r.nd) r.nd = (k.split('\n').filter(function (d) { return d.trim() && !/SO DU|SO TIEN|TAI KHOAN|BIEN DONG|\bTK\b|\+/.test(d); }).pop() || '').trim().slice(0, 120); // nội dung không có nhãn đứng trước
+    var td = [], tin = []; kq = tienVe_(so_(), r, id, g, td, tin); if (td.length) { ghi_(td, 'dien thoai'); tin_(tin); }
+    s.appendRow([id, g, kq]); return { ok: true, kq: kq };
+  });
 }
 function tinTien_(S, p, tien) {
   var x = S.hs.filter(function (h) { return h.id === p.hs; })[0], c = lopCua(S, p.lop);
@@ -217,12 +237,14 @@ function caiDat() {
   Object.keys(dau).forEach(function (t) { var s = ss.getSheetByName(t) || ss.insertSheet(t); if (!s.getLastRow()) s.getRange(1, 1, 1, dau[t].length).setValues([dau[t]]); if (t === TAB.so) s.getRange(1, 1, s.getMaxRows(), 3).setNumberFormat('@'); s.setFrozenRows(1); });
   var em = Session.getEffectiveUser().getEmail().toLowerCase(); if (em && !nguoi_(em)) tab_(TAB.nguoi).appendRow([em, em.split('@')[0], 'admin', new Date()]);
   if (!bi_('KHOA_PHIEN')) dat_('KHOA_PHIEN', Utilities.getUuid() + Utilities.getUuid());
+  if (!bi_('KHOA_BAO')) khoaBao_();
   if (!bi_('VAPID_BI')) { var d = EC.mod(BigInt('0x' + bamHex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Utilities.getUuid()))), EC.N), q = EC.nhan(d); dat_('VAPID_BI', hex_(d)); dat_('VAPID_CONG', b64_(byte_('04' + hex_(q[0]) + hex_(q[1])))); }
   if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'moiPhut'; })) ScriptApp.newTrigger('moiPhut').timeBased().everyMinutes(1).create();
-  var mail = 'chưa bật dịch vụ Gmail'; if (typeof Gmail !== 'undefined') mail = 'thấy ' + ((Gmail.Users.Messages.list('me', { q: 'from:' + (bi_('MAIL_TU') || 'techcombank.com.vn') + ' newer_than:30d', maxResults: 50 }).messages || []).length) + ' email ngân hàng trong 30 ngày';
+  var mail = 'không dùng'; if (typeof Gmail !== 'undefined') mail = 'thấy ' + ((Gmail.Users.Messages.list('me', { q: 'from:' + (bi_('MAIL_TU') || 'techcombank.com.vn') + ' newer_than:30d', maxResults: 50 }).messages || []).length) + ' email ngân hàng trong 30 ngày';
   Logger.log('ĐÃ CÀI XONG. Người quản lý: ' + em + '. Đọc email: ' + mail + '.');
 }
 /* Xem app đọc 10 thư ngân hàng gần nhất ra sao (kết quả ở Nhật ký thực thi, không ghi vào sổ). */
 function thuDocEmail() {
+  if (typeof Gmail === 'undefined') return Logger.log('Chưa bật dịch vụ Gmail.');
   (Gmail.Users.Messages.list('me', { q: 'from:' + (bi_('MAIL_TU') || 'techcombank.com.vn') + ' newer_than:60d', maxResults: 10 }).messages || []).forEach(function (m) { var r = docThu_(chuThu_(Gmail.Users.Messages.get('me', m.id, { format: 'full' }))); Logger.log(r ? 'Tiền về ' + tienChu(r.tien) + ' | ' + r.nd : 'Không phải tiền về'); });
 }
