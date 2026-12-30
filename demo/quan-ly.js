@@ -36,10 +36,10 @@ function tongLop(c, ym) {
   const phai = em.reduce((a, e) => a + e.k.n * e.k.phi, 0), thu = em.reduce((a, e) => a + Math.min(e.k.da, e.k.n) * e.k.phi, 0);
   return { em, phai, thu, du: em.filter(e => e.k.n && !e.k.con).length, buoi: buoiThang(S, c.id, ym) };
 }
-const tinNhan = (id, ym) => { // câu chữ do ChatGPT viết theo ý người dùng: nhẹ nhàng, nhờ các bác quét QR lớp rồi chọn tên con
+const tinNhan = (id, ym) => { // lời của người dùng (30/12/2026) + ChatGPT: nhờ các bác quét QR lớp rồi chọn tên con
   const c = lop(id), b = buoiThang(S, id, ym), hoc = b.filter(x => !x.nghi), nghi = b.filter(x => x.nghi);
   const [chao, x, nho] = XUNG[S.xung || 'co'], X = hoa(x);
-  return `${chao}\n\n${hoa(tenLop(c))}\nHọc phí ${thangChu(ym)}\n${hoc.length} buổi × ${vnd(c.phi)}/buổi\nHọc đủ ${hoc.length} buổi: ${vnd(hoc.length * c.phi)}${nghi.length ? `\nNgày ${nghi.map(b => ngayGon(b.ngay)).join(', ')} lớp nghỉ, ${x} không tính học phí ${nghi.length > 1 ? 'các buổi' : 'buổi'} đó.` : ''}\n\n${nho} các bác quét mã QR của lớp hoặc bấm vào link dưới đây, rồi chọn tên con để lấy mã QR chuyển khoản riêng của con.\n${linkLop(id)}\n\n${X} đã trừ học phí những buổi con nghỉ rồi ạ.\nBác nào muốn đóng bù tháng trước có thể thêm số buổi ngay trên trang.\n\n${X} cảm ơn các bác ạ!`;
+  return `${chao}\n\n${X} xin gửi lại các bác thông tin học phí của lớp trong tháng ${+ym.slice(5)} ạ:\n${hoa(tenLop(c))}\nHọc phí ${thangChu(ym)}\n${hoc.length} buổi × ${vnd(c.phi)}/buổi\nHọc đủ ${hoc.length} buổi: ${vnd(hoc.length * c.phi)}${nghi.length ? `\nNgày ${nghi.map(b => ngayGon(b.ngay)).join(', ')} lớp nghỉ, ${x} không tính học phí ${nghi.length > 1 ? 'các buổi' : 'buổi'} đó.` : ''}\n\nLớp mình tháng này học ${hoc.length} buổi. Các bác trao đổi lại với con, nếu có buổi nào con nghỉ thì các bác trừ giúp ${x} ạ.\n\n${nho} các bác quét mã QR của lớp hoặc bấm vào link dưới đây, rồi chọn tên con để lấy mã QR chuyển khoản riêng của con.\n${linkLop(id)}\n\nBác nào muốn đóng bù tháng trước có thể thêm số buổi ngay trên trang.\n\n${X} Thảo cảm ơn các bác nhiều!`;
 };
 const XUNG = { co: ['Cô Thảo xin chào các bác ạ!', 'cô', 'Cô nhờ'], em: ['Em Thảo kính chào các bác ạ!', 'em', 'Em xin nhờ'] };
 const linkLop = id => `truongminh-academy.github.io/luyen-thi-van/?lop=${id}`;

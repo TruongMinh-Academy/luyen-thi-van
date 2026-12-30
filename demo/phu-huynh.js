@@ -20,10 +20,10 @@ const MAN = {
     const { x, k, tong, tien } = tinhPH(), nghi = k.b.filter(b => b.tt === 'nghi').length, cu = [-1, -2].map(i => congThang(H.ym, i)).filter(ym => !lop(H.lop).tu || ym >= lop(H.lop).tu.slice(0, 7)), t = +H.ym.slice(5);
     return dauPH(esc(x.ten), 've') + `<div class="pm"><div class="tong"><span>Tổng học phí</span><b class="tienlon">${vnd(tien)}</b></div>
       <h2>Số buổi đóng tháng ${t}</h2>
-      ${k.con ? `${buocSo('n', H.n, k.con)}<p class="giai">${H.n} buổi × ${vnd(k.phi)}/buổi</p>` : k.da ? `<div class="daxong">${IC.xong}<b>Các bác đã đóng đủ học phí cho ${k.da} buổi ạ.</b></div>` : ''}
+      ${k.con ? `${buocSo('n', H.n, k.con)}<p class="giai">${H.n} buổi × ${vnd(k.phi)}/buổi</p>${k.vang.length ? `<p class="giai">Con nghỉ ${k.vang.length} buổi, cô Thảo đã trừ sẵn.</p>` : ''}` : k.da ? `<div class="daxong">${IC.xong}<b>Các bác đã đóng đủ học phí cho ${k.da} buổi ạ.</b></div>` : ''}
       ${Object.entries(H.bu).filter(([, n]) => n).map(([ym, n]) => `<p class="giai">Đóng bù tháng ${+ym.slice(5)}: ${n} buổi, ${vnd(n * k.phi)}</p>`).join('')}
       <div class="dongbu"><button data-p="molich" aria-expanded="${H.moLich}"><span>Lịch học tháng ${t}</span>${IC.phai}</button>${H.moLich ? `<section><div class="lichcon">${k.b.map(b => `<span class="${b.tt}"><small>${THU[thuCua(b.ngay)]}</small>${ngayGon(b.ngay)}${b.tt === 'co' ? '' : `<em>${b.tt === 'vang' ? 'con nghỉ' : 'lớp nghỉ'}</em>`}</span>`).join('')}</div>
-        ${k.vang.length ? `<p>Con nghỉ ${k.vang.length} buổi, cô Thảo đã trừ sẵn.</p>` : ''}${nghi ? `<p>Lớp nghỉ ${nghi} buổi, cô Thảo không tính học phí.</p>` : ''}${k.con && k.da ? `<p>Các bác đã đóng học phí cho ${k.da} buổi trước đó.</p>` : ''}</section>` : ''}</div>
+        ${nghi ? `<p>Lớp nghỉ ${nghi} buổi, cô Thảo không tính học phí.</p>` : ''}${k.con && k.da ? `<p>Các bác đã đóng học phí cho ${k.da} buổi trước đó.</p>` : ''}</section>` : ''}</div>
       ${cu.length ? `<div class="dongbu lien"><button data-p="mobu" aria-expanded="${H.moBu}"><span>Đóng bù các tháng trước</span>${IC.phai}</button>${H.moBu ? cu.map(ym => { const c = soBuoi(S, x, H.lop, ym).con; return `<div><span>${hoa(thangChu(ym))}</span>${c ? buocSo('bu', H.bu[ym] || 0, c, ym) : '<b class="xanh">Đã đóng đủ</b>'}</div>`; }).join('') : ''}</div>` : ''}</div>
     <footer class="pf">${!tong && !k.con ? '' : `<button class="nut to" data-p="ck" ${tong ? '' : 'disabled'}>Chuyển khoản</button>`}</footer>`;
   },
