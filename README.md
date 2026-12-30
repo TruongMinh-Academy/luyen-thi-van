@@ -4,10 +4,10 @@
 - **Trang phụ huynh**: `index.html` + `phu-huynh.js`. Mỗi lớp một link cố định `?lop=12T4`; chọn con xong địa chỉ thành `?lop=12T4&con=TM045`, lưu ra màn hình chính là mở đúng trang của con.
 - **Phép tính dùng chung**: `chung.js` (buổi trong tháng, học phí, nội dung chuyển khoản, mã VietQR, so sánh hai bản sổ). Máy chủ dùng đúng tệp này.
 - **Máy chủ**: Google Apps Script, mã ở `may-chu/nguon.js`. Sửa `nguon.js` hoặc `chung.js` ⇒ chạy `node tools/dung-may-chu.mjs` để ghép lại `may-chu/Code.gs`.
-- `du-lieu-cu.js` chuyển dữ liệu app cũ sang dạng mới. `demo/` là bản duyệt giao diện, tên học sinh giả.
+- `du-lieu-cu.js` chuyển dữ liệu app cũ sang dạng mới.
 
-## Chưa nối máy chủ
-`cau-hinh.js` để trống `mayChu` ⇒ app của cô lưu trên máy đang dùng, trang phụ huynh đọc `data.json`. App không tự ghi nhận chuyển khoản.
+## Trạng thái
+Máy chủ đã triển khai và nối vào `cau-hinh.js` (30/12/2026). Sổ trên mạng còn trống thì trang phụ huynh vẫn đọc `data.json`; đưa sổ lên xong thì đọc từ sổ. `mayChu` để trống ⇒ app của cô lưu trên máy đang dùng, không tự ghi nhận chuyển khoản. Sửa máy chủ: dán lại `may-chu/Code.gs`, Quản lý tuỳ chọn triển khai ▸ bút chì ▸ Phiên bản mới để giữ nguyên địa chỉ.
 
 ## Nối máy chủ
 1. Tạo Google Sheet mới bằng Gmail riêng (sổ có tên học sinh) ▸ Tiện ích mở rộng ▸ Apps Script. Xoá mã có sẵn, dán `may-chu/Code.gs`, lưu. `appsscript.json` không bắt buộc: `caiDat` tự báo nếu múi giờ dự án chưa phải GMT+7.

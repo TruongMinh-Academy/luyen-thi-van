@@ -19,11 +19,12 @@ let Q = {}; const docLink = () => { const p = new URLSearchParams(location.searc
 const duongDan = (lop, con, ds) => location.pathname + '?lop=' + encodeURIComponent(lop) + (con ? '&con=' + con : '') + (ds ? '&ds=1' : '') + (Q.xem ? '&xem=' + Q.xem : '');
 const di = u => { history.pushState(null, '', u); batDau(); };
 
+let NOI = !!MC; // máy chủ có lớp này thì mới chờ báo tiền về
 async function layTrang() {
   if (Q.xem) { const k = JSON.parse(localStorage.getItem('lopvan2') || 'null'); return k && trangLop(k.S, Q.lop, ngayS(new Date()), Q.xem); } // cô xem trước ngay trên máy cô
-  if (MC) { const r = await (await fetch(MC, { method: 'POST', body: JSON.stringify({ viec: 'trang', lop: Q.lop }) })).json(); if (!r.ok && r.code !== 'LOP') throw 0; return r.ok ? r.trang : null; }
+  if (MC) { const r = await (await fetch(MC, { method: 'POST', body: JSON.stringify({ viec: 'trang', lop: Q.lop }) })).json(); if (!r.ok && r.code !== 'LOP') throw 0; NOI = r.ok; if (r.ok) return r.trang; } // sổ trên mạng chưa có lớp này: đọc bản cũ nếu còn
   if (!window.chuyenSoCu) await new Promise((ok, loi) => { const s = document.createElement('script'); s.src = 'du-lieu-cu.js?v=1'; s.onload = ok; s.onerror = loi; document.head.append(s); });
-  const d = await (await fetch('data.json?t=' + Date.now())).json(), nay = ngayS(new Date()); return trangLop(chuyenSoCu(d, nay), Q.lop, nay);
+  const f = await fetch('data.json?t=' + Date.now()); if (MC && f.status === 404) return null; const nay = ngayS(new Date()); return trangLop(chuyenSoCu(await f.json(), nay), Q.lop, nay);
 }
 async function batDau() {
   docLink(); Object.assign(H, { buoc: 'tai', con: null, bu: {}, moBu: false, moLich: false, q: '', cach: false, loi: '', anh: '', sua: false, L: null }); clearTimeout(henHoi);
@@ -100,11 +101,11 @@ async function anhCon() {
 }
 /* ---------- chờ tiền về ---------- */
 let henHoi, lanHoi = 0;
-function hoiTien(ms) { clearTimeout(henHoi); if (!MC || Q.xem || lanHoi > 90) return; henHoi = setTimeout(async () => {
+function hoiTien(ms) { clearTimeout(henHoi); if (!NOI || Q.xem || lanHoi > 90) return; henHoi = setTimeout(async () => {
   if (document.visibilityState !== 'visible' || !['qr', 'cho'].includes(H.buoc)) return; lanHoi++; const c = H.con;
   try { const r = await (await fetch(MC, { method: 'POST', body: JSON.stringify({ viec: 'hoi', lop: Q.lop, con: c, sau: H.L.luc }) })).json(); if (r.ok && r.khoan && c === H.con) { H.bien = r.khoan; H.buoc = 'xong'; veP(); layTrang().then(L => { if (L) { M.dem = { [Q.lop]: L }; nho(); } }).catch(() => {}); return; } } catch (e) { /* thử lại */ }
   hoiTien(H.buoc === 'cho' ? 6000 : 12000); }, ms); }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') return; if (H.daMo && H.buoc === 'qr' && MC && !Q.xem) { H.daMo = 0; H.buoc = 'cho'; veP(); } if (['qr', 'cho'].includes(H.buoc)) hoiTien(1500); else if (H.L && Date.now() - (H.moLuc || 0) > 6e4 && H.buoc !== 'xong') { H.moLuc = Date.now(); layTrang().then(L => { if (L) nhanTrang(L); }).catch(() => {}); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') return; if (H.daMo && H.buoc === 'qr' && NOI && !Q.xem) { H.daMo = 0; H.buoc = 'cho'; veP(); } if (['qr', 'cho'].includes(H.buoc)) hoiTien(1500); else if (H.L && Date.now() - (H.moLuc || 0) > 6e4 && H.buoc !== 'xong') { H.moLuc = Date.now(); layTrang().then(L => { if (L) nhanTrang(L); }).catch(() => {}); } });
 
 const B = {
   chon: k => { const L = H.L, e = L.em.find(e => e.ma === k); if (!Q.xem) nhoCon(L, e); di(duongDan(Q.lop, k)); }, ve: () => di(duongDan(Q.lop, '', 1)), moc: k => { const [l, m] = k.split('|'); di(duongDan(l, m)); }, lopkhac: k => di(duongDan(k, H.con)),
