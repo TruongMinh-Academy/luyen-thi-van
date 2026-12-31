@@ -397,12 +397,14 @@ function apDung(S, td) {
 /* ---------- phần trang phụ huynh được xem: đúng một lớp, tháng đang thu và hai tháng trước ---------- */
 const thangThu = (c, nay) => c.thu || (c.tu && c.tu.slice(0, 7) > nay.slice(0, 7) ? c.tu : nay).slice(0, 7);
 // một lớp, chỉ có học sinh của lớp đó (khac để trống: bản trang cũ còn lưu trong máy vẫn đọc mục này)
-function trangLop(S, k, nay, thang) {
+function trangLop(S, k, nay, thang, rieng) {
   const c = timLop(S, k); if (!c || c.dong) return null;
   const ym = thang || thangThu(c, nay), b = buoiThang(S, c.id, ym), cu = [-1, -2].map(i => congThang(ym, i)).filter(t => !c.tu || t >= c.tu.slice(0, 7));
   const em = trongLop(S, c.id).concat(S.hs.filter(x => x.lop.includes(c.id) && (x.thoi || {})[c.id] && [ym, ...cu].some(t => soBuoi(S, x, c.id, t).con)).sort(theoTen)).map(x => {
     const g = soBuoi(S, x, c.id, ym), tt = b.map(d => { const y = g.b.find(z => z.ngay === d.ngay && z.s === d.s); return y ? y.tt[0] : '-'; }).join(''); // c có học, v con nghỉ, n lớp nghỉ, - chưa vào lớp
     return { ma: x.ma, ten: x.ten, n: g.n, da: g.da, con: g.con, phi: g.phi, tt, cu: cu.map(t => { const o = soBuoi(S, x, c.id, t); return [t, o.con, o.phi]; }), khac: [] };
   });
-  return { lop: { id: c.id, vt: maLop(c), ten: c.ten, lich: c.lich }, ym, b: b.map(d => d.ngay), em, tk: S.cd.tk || {} };
+  const r = { lop: { id: c.id, vt: maLop(c), ten: c.ten, lich: c.lich }, ym, b: b.map(d => d.ngay), em, tk: S.cd.tk || {} }, g = !rieng && (c.gop || {})[ym];
+  if (g) r.gop = trangLop(S, k, nay, g, 1); // lớp thu gộp hai tháng (c.gop = { tháng thu: tháng gộp vào }): kèm trang của tháng gộp vào
+  return r;
 }

@@ -3,7 +3,7 @@
 const $ = (s, r = document) => r.querySelector(s), P = $('#P'), MC = (window.CAU_HINH || {}).mayChu || '', vnd = tienChu;
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const THU = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], THU_CHU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-const ngayGon = s => +s.slice(8) + '/' + +s.slice(5, 7), thangChu = ym => `tháng ${+ym.slice(5)}/${ym.slice(0, 4)}`;
+const ngayGon = s => +s.slice(8) + '/' + +s.slice(5, 7), thangChu = ym => `tháng ${+ym.slice(5)}/${ym.slice(0, 4)}`, hoa = s => s[0].toUpperCase() + s.slice(1);
 const ve = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC = { trai: ve('<path d="M15 5l-7 7 7 7"/>'), phai: ve('<path d="M9 5l7 7-7 7"/>'), tim: ve('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'), xong: ve('<path d="M5 12l5 5L20 7"/>') };
 // tuDien = 1: app được ghi nhận tự điền số tiền + nội dung (dl.vietqr.io). App nào cũng lưu ảnh QR trước, vì nhiều app đăng nhập xong là quên mất thông tin
@@ -36,7 +36,14 @@ async function batDau() {
   if (k !== Q.lop + Q.k + Q.con) return; if (!L) { if (!Q.xem) { M.dem = {}; nho(); } H.L = null; H.loi = 'lop'; H.buoc = 'tai'; return veP(); }
   if (!Q.xem) { M.dem = { [Q.lop + '-' + Q.k]: L }; nho(); } nhanTrang(L);
 }
+// lớp thu gộp hai tháng: cộng số buổi của tháng gộp vào từng em, một lần
+function gopThang(L) {
+  const G = L.gop; if (!G) return; delete L.gop; L.gopYm = G.ym; L.b = [...G.b, ...L.b];
+  for (const e of L.em) { const g = G.em.find(x => x.ma === e.ma) || { tt: '-'.repeat(G.b.length), n: 0, da: 0, con: 0, phi: e.phi }; e.tach = [G.ym, g.con, g.phi]; e.tt = g.tt + e.tt; e.n += g.n; e.da += g.da; e.con += g.con; e.cu = e.cu.filter(([ym]) => ym !== G.ym); }
+}
+const cacThang = (L, nam) => L.gopYm ? `tháng ${+L.gopYm.slice(5)} và tháng ${+L.ym.slice(5)}` : nam ? thangChu(L.ym) : `tháng ${+L.ym.slice(5)}`;
 function nhanTrang(L) {
+  gopThang(L);
   H.L = L; const cua = M.con.filter(c => c.lop === L.lop.vt && L.em.some(e => e.ma === c.ma)), ma = Q.con || (cua.length === 1 && !Q.ds ? cua[0].ma : ''), e = ma && L.em.find(e => e.ma === ma);
   if (!e) { if (H.buoc === 'tai') H.buoc = 'ten'; return veP(); }
   if (!H.con) { H.con = e.ma; H.n = e.con; H.buoc = 'buoi'; if (!Q.xem) { nhoCon(L, e); if (!Q.con) history.replaceState(null, '', duongDan(Q.lop, e.ma)); } }
@@ -47,7 +54,7 @@ function nhoCon(L, e) { M.con = [{ lop: L.lop.vt, k: Q.k, ma: e.ma, ten: e.ten, 
 
 const emNay = () => H.L.em.find(e => e.ma === H.con);
 function tinh() {
-  const x = emNay(), muc = [{ ym: H.L.ym, n: H.n, phi: x.phi }, ...x.cu.map(([ym, , phi]) => ({ ym, n: H.bu[ym] || 0, phi }))].filter(m => m.n);
+  const x = emNay(), [gy, gn, gp] = x.tach || ['', 0, 0], g = Math.min(H.n, gn), muc = [{ ym: H.L.ym, n: H.n - g, phi: x.phi }, { ym: gy, n: g, phi: gp }, ...x.cu.map(([ym, , phi]) => ({ ym, n: H.bu[ym] || 0, phi }))].filter(m => m.n);
   return { x, muc, tong: muc.reduce((a, m) => a + m.n, 0), tien: muc.reduce((a, m) => a + m.n * m.phi, 0), nd: noiDung(x.ma, x.ten, H.L.lop.vt, muc) };
 }
 function qrSvg(t) { const q = qrcode(0, 'M'); q.addData(t); q.make(); const n = q.getModuleCount(); let d = ''; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`; return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" role="img" aria-label="Mã QR chuyển khoản"><path fill="#fff" d="M-2-2h${n + 4}v${n + 4}h-${n + 4}z"/><path d="${d}" fill="#0b1533"/></svg>`; }
@@ -61,14 +68,14 @@ const MAN = {
   tai: () => dau('Học phí', '') + `<div class="pm giua">${H.loi === 'lop' ? '<h1>Link lớp chưa đúng</h1><p>Các bác mở link mới nhất cô gửi trong nhóm Zalo của lớp giúp cô ạ.</p>' : H.loi ? '<h1>Chưa tải được trang</h1><p>Các bác kiểm tra mạng rồi thử lại giúp cô nhé.</p><button class="nut to" data-p="thulai">Thử lại</button>' : '<div class="quay"></div><p>Đang mở trang của lớp</p>'}</div>`,
   nha: () => dau('Học phí', '') + `<div class="pm">${M.con.length ? `<h1>Các bác chọn tên con ạ</h1>${cuaNha()}` : '<div class="giua"><h1>Kính chào các bác</h1><p>Các bác mở link hoặc quét mã QR trong nhóm Zalo của lớp giúp cô nhé.</p></div>'}</div>`,
   ten: () => { const L = H.L, em = L.em.filter(e => khop(e.ten, H.q)), nha = M.con.filter(c => c.lop === L.lop.vt && L.em.some(e => e.ma === c.ma)).map(c => c.ma), xep = [...em.filter(e => nha.includes(e.ma)), ...em.filter(e => !nha.includes(e.ma))];
-    return dau('Lớp Văn cô Thảo', '', esc(L.lop.ten)) + `<div class="pm"><h1>${esc(L.lop.ten)}</h1><p>${lichL()}. Học phí ${thangChu(L.ym)}.</p><p class="moi">Mời các bác chọn tên con ạ.</p><label class="tim">${IC.tim}<input id="phq" type="search" autocomplete="off" placeholder="Tìm tên con" value="${esc(H.q)}" aria-label="Tìm tên con"></label><div class="dsten">${xep.map(e => `<button data-p="chon" data-k="${e.ma}">${esc(e.ten)}${IC.phai}</button>`).join('') || '<p class="trong">Chưa tìm thấy tên con. Các bác nhắn cô Thảo giúp cô nhé.</p>'}</div></div>`; },
+    return dau('Lớp Văn cô Thảo', '', esc(L.lop.ten)) + `<div class="pm"><h1>${esc(L.lop.ten)}</h1><p>${lichL()}. Học phí ${cacThang(L, 1)}.</p><p class="moi">Mời các bác chọn tên con ạ.</p><label class="tim">${IC.tim}<input id="phq" type="search" autocomplete="off" placeholder="Tìm tên con" value="${esc(H.q)}" aria-label="Tìm tên con"></label><div class="dsten">${xep.map(e => `<button data-p="chon" data-k="${e.ma}">${esc(e.ten)}${IC.phai}</button>`).join('') || '<p class="trong">Chưa tìm thấy tên con. Các bác nhắn cô Thảo giúp cô nhé.</p>'}</div></div>`; },
   buoi: () => {
-    const { x, tong, tien } = tinh(), L = H.L, t = +L.ym.slice(5), nghi = [...x.tt].filter(c => c === 'n').length, vang = [...x.tt].filter(c => c === 'v').length;
-    return dau(esc(x.ten), 've', `${esc(L.lop.ten)}, học phí ${thangChu(L.ym)}`) + `<div class="pm">${x.con || tong ? `<div class="tong"><span>Tổng học phí</span><b class="tienlon">${vnd(tien)}</b></div>` : ''}
-      <h2>${x.con ? `Số buổi đóng tháng ${t}` : `Học phí tháng ${t}`}</h2>
-      ${x.con ? `${buocSo('n', H.n, x.con)}<p class="giai">${H.n} buổi × ${vnd(x.phi)}/buổi</p>${vang ? `<p class="giai">Con nghỉ ${vang} buổi, cô Thảo đã trừ sẵn.</p>` : ''}` : x.n ? `<div class="daxong">${IC.xong}<b>${x.phi ? `Các bác đã đóng đủ học phí cho ${x.da} buổi ạ.` : 'Tháng này con không phải đóng học phí ạ.'}</b></div>` : '<p class="giai">Tháng này con không có buổi học nào ạ.</p>'}
+    const { x, tong, tien } = tinh(), L = H.L, t = cacThang(L), nghi = [...x.tt].filter(c => c === 'n').length, vang = [...x.tt].filter(c => c === 'v').length;
+    return dau(esc(x.ten), 've', `${esc(L.lop.ten)}, học phí ${cacThang(L, 1)}`) + `<div class="pm">${x.con || tong ? `<div class="tong"><span>Tổng học phí</span><b class="tienlon">${vnd(tien)}</b></div>` : ''}
+      <h2>${!x.con ? `Học phí ${t}` : x.tach ? `Số buổi đóng gộp<small>${hoa(t)}</small>` : `Số buổi đóng ${t}`}</h2>
+      ${x.con ? `${buocSo('n', H.n, x.con)}${x.tach && x.tach[1] && x.tach[2] !== x.phi ? '' : `<p class="giai">${H.n} buổi × ${vnd(x.phi)}/buổi</p>`}${vang ? `<p class="giai">Con nghỉ ${vang} buổi, cô Thảo đã trừ sẵn.</p>` : ''}` : x.n ? `<div class="daxong">${IC.xong}<b>${x.phi ? `Các bác đã đóng đủ học phí cho ${x.da} buổi ạ.` : 'Tháng này con không phải đóng học phí ạ.'}</b></div>` : '<p class="giai">Tháng này con không có buổi học nào ạ.</p>'}
       ${x.cu.filter(([ym]) => H.bu[ym]).map(([ym, , phi]) => `<p class="giai">Đóng bù tháng ${+ym.slice(5)}: ${H.bu[ym]} buổi, ${vnd(H.bu[ym] * phi)}</p>`).join('')}
-      <div class="dongbu"><button data-p="molich" aria-expanded="${H.moLich}"><span>Lịch học tháng ${t}</span>${IC.phai}</button>${H.moLich ? `<section><div class="lichcon">${L.b.map((n, i) => x.tt[i] === '-' ? '' : `<span class="${{ c: 'co', v: 'vang', n: 'nghi' }[x.tt[i]]}"><small>${THU[ngayD(n).getDay()]}</small>${ngayGon(n)}${x.tt[i] === 'c' ? '' : `<em>${x.tt[i] === 'v' ? 'con nghỉ' : 'lớp nghỉ'}</em>`}</span>`).join('')}</div>
+      <div class="dongbu"><button data-p="molich" aria-expanded="${H.moLich}"><span>${L.gopYm ? `Lịch tháng ${+L.gopYm.slice(5)}, ${+L.ym.slice(5)}` : `Lịch học ${t}`}</span>${IC.phai}</button>${H.moLich ? `<section><div class="lichcon">${L.b.map((n, i) => x.tt[i] === '-' ? '' : `<span class="${{ c: 'co', v: 'vang', n: 'nghi' }[x.tt[i]]}"><small>${THU[ngayD(n).getDay()]}</small>${ngayGon(n)}${x.tt[i] === 'c' ? '' : `<em>${x.tt[i] === 'v' ? 'con nghỉ' : 'lớp nghỉ'}</em>`}</span>`).join('')}</div>
         ${nghi ? `<p>Lớp nghỉ ${nghi} buổi, cô Thảo không tính học phí.</p>` : ''}${x.con && x.da ? `<p>Các bác đã đóng học phí cho ${x.da} buổi trước đó.</p>` : ''}</section>` : ''}</div>
       ${x.cu.length ? `<div class="dongbu lien"><button data-p="mobu" aria-expanded="${H.moBu}"><span>Đóng bù các tháng trước</span>${IC.phai}</button>${H.moBu ? x.cu.map(([ym, c]) => `<div><span>T${thangChu(ym).slice(1)}</span>${c ? buocSo('bu', H.bu[ym] || 0, c, ym) : '<b class="xanh">Đã đóng đủ</b>'}</div>`).join('') : ''}</div>` : ''}
       ${luuTrang()}</div>

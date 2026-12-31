@@ -1,4 +1,4 @@
-/* Phần bổ sung cho Mã.gs. Mỗi lớp chỉ mở được bằng link có chìa khoá riêng; đăng nhập bằng cách chọn tên. */
+/* Phần bổ sung cho Mã.gs. Mỗi lớp chỉ mở được bằng link có chìa khoá riêng; đăng nhập bằng cách chọn tên; lớp thu gộp hai tháng. */
 (function (cu, cuGhi) {
   var EMAIL_CO = '@@CO@@'; // chỉ điền trong Apps Script, không ghi vào kho công khai
   function themTen() { // ghi tên Admin và Cô Thảo vào tab NguoiDung, chỉ một lần
@@ -12,6 +12,7 @@
   }
   function emailVai(v) { var u = dsNguoi_().filter(function (u) { return v === 'admin' ? u.vai === 'admin' : v === 'co' && u.ten === 'Cô Thảo'; })[0]; return u ? u.email : ''; }
   xuLy_ = function (p) {
+    var c;
     try {
       if (/^(dnVai|dnXac|dongBo|nguoi)$/.test(p.viec)) themTen();
       if (p.viec === 'dnVai' || (p.viec === 'dnXac' && p.vai)) {
@@ -20,9 +21,10 @@
         var b = CacheService.getScriptCache(), k = 'v_' + p.vai, n = +(b.get(k) || 0); if (n >= 10) return { ok: false, loi: 'Đã gửi nhiều mã. Thử lại sau vài giờ.' };
         b.put(k, String(n + 1), 21600); return cu({ viec: 'dnGui', email: em });
       }
-      if (p.viec === 'trang' || p.viec === 'hoi') { var c = timLop(so_(), p.lop); if (!c || !c.k || c.k !== String(p.k || '').toUpperCase()) return { ok: false, code: 'LOP' }; }
+      if (p.viec === 'trang' || p.viec === 'hoi') { c = timLop(so_(), p.lop); if (!c || !c.k || c.k !== String(p.k || '').toUpperCase()) return { ok: false, code: 'LOP' }; }
     } catch (x) { return { ok: false, code: 'LOI' }; }
-    var r = cu(p); if (r.trang) r.trang.em.forEach(function (e) { e.khac = []; }); return r;
+    var r = cu(p), g = r.trang && !r.trang.gop && (c.gop || {})[r.trang.ym]; if (g) r.trang.gop = trangLop(so_(), p.lop, r.trang.ym + '-01', g); // lớp thu gộp hai tháng
+    [r.trang, r.trang && r.trang.gop].forEach(function (t) { if (t) t.em.forEach(function (e) { e.khac = []; }); }); return r;
   };
   ghi_ = function (td, ai) { // chìa khoá lớp đã có thì giữ nguyên
     var S; td.forEach(function (t) { if (t.b !== 'lop' || !t.v) return; S = S || so_(); var c = S.lop.filter(function (x) { return x.id === t.k; })[0]; if (c && c.k) t.v.k = c.k; });
