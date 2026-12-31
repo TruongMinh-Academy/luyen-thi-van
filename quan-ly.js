@@ -425,29 +425,59 @@ function nhap(id, v) {
 }
 function luuPhi(id) {
   const c = id.slice(3), x = hs(V.F.id), v = +document.getElementById(id).value.replace(/\D/g, '') || 0, ym = V.ym; if (v === phiCua(S, x, c, ym)) return;
-  ghi(`${x.ten}: ${vnd(v)}/buổi từ tháng ${+ym.slice(5)}`, () => { const den = congThang(ym, -1), g = (x.phiCu || {})[c] || [], cu = giaThang(g, den, (x.phi || {})[c]); x.phiCu = { ...x.phiCu, [c]: [...g.filter(o => o.den < den), { den, phi: cu ?? null }] }; x.phi = { ...x.phi }; if (v === phiLop(lop(c), ym)) delete x.phi[c]; else x.phi[c] = v; }, true);
+  ghi(`${x.ten}: ${vnd(v)}/buổi từ tháng ${+ym.slice(5)}`, () => datPhi(x, c, ym, v), true);
 }
+function datPhi(x, c, ym, v) { const den = congThang(ym, -1), g = (x.phiCu || {})[c] || [], cu = giaThang(g, den, (x.phi || {})[c]); x.phiCu = { ...x.phiCu, [c]: [...g.filter(o => o.den < den), { den, phi: cu ?? null }] }; x.phi = { ...x.phi }; if (v === phiLop(lop(c), ym)) delete x.phi[c]; else x.phi[c] = v; }
 function inLich() {
   const cs = lopMo(), d = TUAN.filter(d => cs.some(c => c.lich.some(l => +l.d === d)));
   $('#in').innerHTML = `<h1>Lịch học Lớp Văn cô Thảo</h1><table><tr>${d.map(x => `<th>${THU_DAI[x]}</th>`).join('')}</tr><tr>${d.map(x => `<td>${cs.flatMap(c => c.lich.filter(l => +l.d === x).map(l => ({ c, l }))).sort((a, b) => a.l.s < b.l.s ? -1 : 1).map(o => `<div><b>${esc(o.c.ten)}</b>${o.l.s} đến ${o.l.e}</div>`).join('')}</td>`).join('')}</tr></table>`; window.print();
 }
 
 /* ---------- đăng nhập ---------- */
+// bấm tên là máy chủ gửi mã về email của người đó. Email nằm ở tab NguoiDung trên máy chủ, không nằm trong app vì kho này công khai
+const VAI = { co: 'Cô Thảo', admin: 'Admin' };
 function veDN() {
-  const o = $('.man', T), F = V.DN || (V.DN = { b: 1 }); if ($('.dn', o) && !F.ve) return; F.ve = 0;
-  o.innerHTML = `<div class="dn"><form data-f="dn"><img src="icons/icon-192.png" alt=""><h1>Lớp Văn cô Thảo</h1>${F.b === 1 ? `<p class="mo">Nhập email để nhận mã đăng nhập.</p><label class="o">Email<input id="dem" type="email" autocomplete="email" required value="${esc(F.email || '')}"></label>` : `<p class="mo">Đã gửi mã gồm 6 chữ số tới ${esc(F.email)}. Nếu chưa thấy, cô xem thêm mục Thư rác.</p><label class="o">Mã đăng nhập<input id="dma" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>`}<p class="loi">${esc(F.loi || '')}</p><button class="nut to" ${F.cho ? 'disabled' : ''}>${F.cho ? 'Đang kiểm tra' : F.b === 1 ? 'Nhận mã' : 'Đăng nhập'}</button>${F.b === 2 ? '<button type="button" class="nut mo to" data-a="dnlai">Dùng email khác</button>' : DA_CAI ? '' : '<button type="button" class="nut mo to" data-a="caiapp">Cài app</button>'}</form></div>`;
-  $(F.b === 1 ? '#dem' : '#dma')?.focus();
+  const o = $('.man', T), F = V.DN || (V.DN = { b: 0 }); if ($('.dn', o) && !F.ve) return; F.ve = 0;
+  const tat = F.cho ? 'disabled' : '', loi = `<p class="loi">${esc(F.loi || '')}</p>`, cai = DA_CAI ? '' : '<button type="button" class="nut mo to" data-a="caiapp">Cài app</button>';
+  o.innerHTML = `<div class="dn"><form data-f="dn"><img src="icons/icon-192.png" alt=""><h1>Lớp Văn cô Thảo</h1>${[
+    () => `<p class="mo">Chọn tên để nhận mã đăng nhập qua email.</p>${loi}${Object.keys(VAI).map(k => `<button type="button" class="nut to" data-a="dnvai" data-k="${k}" ${tat}>${F.cho && F.vai === k ? 'Đang gửi mã' : VAI[k]}</button>`).join('')}<button type="button" class="nut mo to" data-a="dnemail">Dùng email khác</button>${cai}`,
+    () => `<p class="mo">Nhập email để nhận mã đăng nhập.</p><label class="o">Email<input id="dem" type="email" autocomplete="email" required value="${esc(F.email || '')}"></label>${loi}<button class="nut to" ${tat}>${F.cho ? 'Đang gửi mã' : 'Nhận mã'}</button><button type="button" class="nut mo to" data-a="dnlai">Chọn lại tên</button>`,
+    () => `<p class="mo">Đã gửi mã gồm 6 chữ số đến ${F.vai ? 'email của ' + VAI[F.vai] : esc(F.email)}. Nếu chưa thấy, xem mục Thư rác.</p><label class="o">Mã đăng nhập<input id="dma" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>${loi}<button class="nut to" ${tat}>${F.cho ? 'Đang kiểm tra' : 'Đăng nhập'}</button><button type="button" class="nut mo to" data-a="dnlai">Chọn lại tên</button>`][F.b]()}</form></div>`;
+  $(['x', '#dem', '#dma'][F.b])?.focus();
 }
-A.dnlai = () => { V.DN = { b: 1, ve: 1 }; veDN(); };
+A.dnlai = () => { V.DN = { b: 0, ve: 1 }; veDN(); };
+A.dnemail = () => { V.DN = { b: 1, ve: 1 }; veDN(); };
+A.dnvai = k => { V.DN = { b: 0, vai: k }; return dangNhap(); };
 async function dangNhap() {
   const F = V.DN, ma = $('#dma')?.value.trim(); if (F.b === 1) F.email = $('#dem').value.trim().toLowerCase(); Object.assign(F, { cho: 1, loi: '', ve: 1 }); veDN();
-  const r = await goi(F.b === 1 ? 'dnGui' : 'dnXac', { email: F.email, ma }); Object.assign(F, { cho: 0, ve: 1, loi: r.ok ? '' : r.loi || 'Chưa kết nối được mạng. Cô thử lại sau ít phút.' });
-  if (r.ok && F.b === 1) F.b = 2; else if (r.ok) { V.DN = null; K.tk = r.tk; K.ng = r.ng; luuKho(); veT(); await dongBo(); hoiMay(); return veT(); }
+  const ai = F.vai ? { vai: F.vai } : { email: F.email }, r = await goi(F.b === 2 ? 'dnXac' : F.vai ? 'dnVai' : 'dnGui', { ...ai, ma }); if (V.DN !== F) return;
+  if (r.code === 'VIEC') return A.dnemail(); // máy chủ chưa có bản mới: nhập email như trước
+  Object.assign(F, { cho: 0, ve: 1, loi: r.ok ? '' : r.loi || 'Chưa kết nối được mạng. Cô thử lại sau ít phút.' });
+  if (r.ok && F.b < 2) F.b = 2; else if (r.ok) { V.DN = null; K.tk = r.tk; K.ng = r.ng; luuKho(); veT(); await dongBo(); hoiMay(); veT(); return hienSua(); }
   veDN();
 }
 const hoiMay = async () => { if (!MC || !K.tk) return; const s = 'serviceWorker' in navigator && 'PushManager' in window ? await navigator.serviceWorker.getRegistration().then(w => w && w.pushManager.getSubscription()).catch(() => null) : null, r = await goi('may', { hoi: s && s.endpoint }); if (r.ok) { V.may = r; catPhien(); if (V.muc === 'cai') veT(); } };
 // bộ nhận thông báo chạy cả khi app đóng, không đọc được localStorage, nên cất phiên sang kho riêng
 const catPhien = () => { if ('caches' in window && V.may && V.may.baoMay) caches.open('lop-van-phien').then(c => c.put('phien', new Response(JSON.stringify({ mayChu: new URL(MC, location.href).href, tk: K.tk, may: V.may.may })))).catch(() => {}); };
+
+/* ---------- link cập nhật sổ: quan-ly.html#sua=<danh sách thay đổi>, gửi riêng cho cô, không nằm trong kho ---------- */
+// mỗi việc: ['ten', mã, tên mới] ['them', lớp, tên, từ ngày] ['bot', mã, lớp, từ ngày] ['phi', mã, lớp, tháng, tiền] ['vang', mã, lớp, ngày] ['nghi', lớp, tháng, lý do, ngày nếu biết]
+// chỉ sửa được học sinh và buổi học; việc nào sổ đã có thì bỏ qua, nên mở lại link nhiều lần không ghi thừa
+const docSua = c => { try { const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0)))); return Array.isArray(j) && j.every(Array.isArray) ? j : null; } catch (e) { return null; } };
+const VIEC_SUA = {
+  ten: ([ma, ten]) => { const x = S.hs.find(o => o.ma === ma); return x && x.ten !== ten && { t: x.ten, n: `Đổi tên thành ${ten}`, lam: () => { x.ten = ten; } }; },
+  them: ([id, ten, tu]) => lop(id) && !trongLop(S, id).some(x => x.ten.toLowerCase() === ten.toLowerCase()) && { t: ten, n: `Thêm vào lớp ${ma(id)}, học từ ${ngayGon(tu)}`, lam: () => themEm(ten, [id], tu) },
+  bot: ([m, id, tu]) => { const x = trongLop(S, id).find(o => o.ma === m); return x && { t: x.ten, n: `Thôi học lớp ${ma(id)} từ ${ngayGon(tu)}`, lam: () => { x.thoi = { ...x.thoi, [id]: tu }; } }; },
+  phi: ([m, id, ym, v]) => { const x = trongLop(S, id).find(o => o.ma === m); return x && phiCua(S, x, id, ym) !== v && { t: x.ten, n: `Học phí lớp ${ma(id)}: ${vnd(v)}/buổi từ tháng ${+ym.slice(5)}`, lam: () => datPhi(x, id, ym, v) }; },
+  vang: ([m, id, n]) => { const x = trongLop(S, id).find(o => o.ma === m), k = x && `${x.id}|${id}|${n}`; return x && !S.vang[k] && { t: x.ten, n: `Nghỉ buổi ${ngayGon(n)}, lớp ${ma(id)}`, lam: () => { S.vang[k] = 1; } }; },
+  nghi: ([id, ym, ly, n], i) => { const b = lop(id) ? buoiThang(S, id, ym) : [], co = b.filter(o => !o.nghi); if (!co.length || (n ? !co.some(o => o.ngay === n) : co.length < b.length)) return null;
+    const c = n || (V.F.chon || {})[i]; return { t: `Lớp ${ma(id)} nghỉ 1 buổi trong tháng ${+ym.slice(5)}`, n: n ? `Ngày ${ngayGon(n)}` : 'Chọn ngày lớp nghỉ', chon: n ? null : co.map(o => o.ngay), c, thieu: !c && ma(id), lam: () => { S.nghiLop[`${id}|${c}`] = ly; } }; }
+};
+const viecSua = () => (V.sua || []).map(([v, ...p], i) => { const o = VIEC_SUA[v] && VIEC_SUA[v](p, i); return o && { ...o, i }; }).filter(Boolean);
+NGAN.sua = () => { const d = viecSua(); return `<h2>Cập nhật sổ</h2>${d.length ? `<p class="mo">Xem lại các thay đổi rồi bấm Cập nhật sổ.</p><div class="dsem">${d.map(o => `<div class="hangem"><div class="tenhs"><b>${esc(o.t)}</b><span>${esc(o.n)}</span>${o.chon ? `<div class="chon">${o.chon.map(n => `<button class="em${o.c === n ? ' c' : ''}" data-a="chonsua" data-k="${o.i}|${n}" aria-pressed="${o.c === n}">${ngayGon(n)}</button>`).join('')}</div>` : ''}</div></div>`).join('')}</div><button class="nut to" data-a="ghisua">Cập nhật sổ</button>` : '<p class="mo">Sổ đã có đủ các thay đổi này.</p><button class="nut to" data-a="dong">Đóng</button>'}`; };
+A.chonsua = k => { const [i, n] = k.split('|'); V.F.chon = { ...V.F.chon, [i]: n }; veT(); };
+A.ghisua = () => { const d = viecSua(), t = d.find(o => o.thieu); if (t) return bao(`Cô chọn ngày lớp ${t.thieu} nghỉ.`); ghi('Đã cập nhật sổ', () => d.forEach(o => o.lam())); };
+const hienSua = () => { if (V.sua && (!MC || (K.tk && K.ver && !K.rong))) mo('sua', {}); };
 
 /* ---------- có thay đổi từ máy khác, từ email ngân hàng ---------- */
 function khiDoi(td) {
@@ -466,6 +496,6 @@ T.addEventListener('keydown', e => { if (e.key === 'Escape') { if (V.q) { V.q = 
 let CAI = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); CAI = e; }); addEventListener('appinstalled', () => { CAI = null; A.ancai(); });
 const tinhGiac = () => { if (document.visibilityState !== 'visible') return; if (sangNgay()) { V.ngay = HOM_NAY; V.ym = THANG; veT(); } dongBo(); };
 document.addEventListener('visibilitychange', tinhGiac); addEventListener('online', () => dongBo()); setInterval(tinhGiac, 30000);
-const theoDuong = () => { const h = location.hash.slice(1), k = { 'diem-danh': 'dd', 'thu-hoc-phi': 'phi', 'tien-ve': 'tien', 'cai-dat': 'cai' }[h]; if (k) { di(k); history.replaceState(null, '', location.pathname + location.search); } }; addEventListener('hashchange', theoDuong);
+const theoDuong = () => { const h = location.hash.slice(1); if (h.startsWith('sua=')) { history.replaceState(null, '', location.pathname); V.sua = docSua(h.slice(4)); return V.sua ? hienSua() : bao('Link cập nhật bị thiếu ký tự. Cô mở lại link được gửi.'); } const k = { 'diem-danh': 'dd', 'thu-hoc-phi': 'phi', 'tien-ve': 'tien', 'cai-dat': 'cai' }[h]; if (k) { di(k); history.replaceState(null, '', location.pathname + location.search); } }; addEventListener('hashchange', theoDuong);
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'co-tin') dongBo(); }); }
 moSo().then(() => { veT(); theoDuong(); dongBo(); hoiMay(); });

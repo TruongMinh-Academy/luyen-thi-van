@@ -6,7 +6,7 @@
 function caiDat() {
   var ss = SpreadsheetApp.getActive(), dau = {}; dau[TAB.so] = ['bang', 'khoa', 'gia_tri', 'phien_ban', 'luc', 'nguoi']; dau[TAB.nguoi] = ['email', 'ten', 'vai', 'ngay_them']; dau[TAB.may] = ['id', 'email', 'dia_chi', 'luc']; dau[TAB.mail] = ['id', 'luc', 'ket_qua']; dau[TAB.phi] = ['Tháng']; dau[TAB.tien] = ['Ngày'];
   Object.keys(dau).forEach(function (t) { var s = ss.getSheetByName(t) || ss.insertSheet(t); if (!s.getLastRow()) s.getRange(1, 1, 1, dau[t].length).setValues([dau[t]]); if (t === TAB.so) s.getRange(1, 1, s.getMaxRows(), 3).setNumberFormat('@'); s.setFrozenRows(1); });
-  var em = Session.getEffectiveUser().getEmail().toLowerCase(); if (em && !nguoi_(em)) tab_(TAB.nguoi).appendRow([em, em.split('@')[0], 'admin', new Date()]);
+  var em = Session.getEffectiveUser().getEmail().toLowerCase(); if (em && !nguoi_(em)) tab_(TAB.nguoi).appendRow([em, 'Admin', 'admin', new Date()]);
   if (!bi_('KHOA_PHIEN')) dat_('KHOA_PHIEN', Utilities.getUuid() + Utilities.getUuid());
   if (!bi_('KHOA_BAO')) khoaBao_();
   if (!bi_('VAPID_BI')) { var d = EC.mod(BigInt('0x' + bamHex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Utilities.getUuid()))), EC.N), q = EC.nhan(d); dat_('VAPID_BI', hex_(d)); dat_('VAPID_CONG', b64_(byte_('04' + hex_(q[0]) + hex_(q[1])))); }
@@ -51,8 +51,12 @@ var CONG = {
     MailApp.sendEmail({ to: em, name: 'Lớp Văn cô Thảo', subject: 'Mã đăng nhập Lớp Văn: ' + ma, htmlBody: '<p>Mã đăng nhập Lớp Văn của cô:</p><p style="font-size:26px;font-weight:bold;letter-spacing:4px">' + ma + '</p><p>Mã dùng được trong 10 phút.</p>' });
     return { ok: true };
   },
+  dnVai: function (p) { // bấm tên ở màn đăng nhập: gửi mã về email của người đó. Ai cũng bấm được nên giới hạn số lần
+    var em = emailVai_(p.vai), c = CacheService.getScriptCache(), k = 'v_' + p.vai, n = +(c.get(k) || 0); if (!em) return { ok: false, loi: 'Chưa có email của ' + (p.vai === 'admin' ? 'Admin' : 'Cô Thảo') + ' trong app.' };
+    if (n >= 10) return { ok: false, loi: 'Đã gửi nhiều mã. Thử lại sau vài giờ.' }; c.put(k, String(n + 1), 21600); return CONG.dnGui({ email: em });
+  },
   dnXac: function (p) {
-    var em = email_(p.email), c = CacheService.getScriptCache(), h = bam_(em), dung = c.get('m_' + h), n = +(c.get('s_' + h) || 0);
+    var em = p.vai ? emailVai_(p.vai) : email_(p.email), c = CacheService.getScriptCache(), h = bam_(em), dung = c.get('m_' + h), n = +(c.get('s_' + h) || 0);
     if (!dung) return { ok: false, loi: 'Mã đã hết hạn. Cô lấy mã mới nhé.' }; if (n >= 5) return { ok: false, loi: 'Đã nhập sai mã nhiều lần. Cô lấy mã mới nhé.' };
     if (bam_(String(p.ma || '').trim() + em) !== dung) { c.put('s_' + h, String(n + 1), 600); return { ok: false, loi: 'Mã chưa đúng. Cô nhập lại nhé.' }; }
     c.remove('m_' + h); var u = nguoi_(em); if (!u) return { ok: false, loi: 'Email này chưa được thêm vào app.' };
@@ -242,6 +246,7 @@ function kyP256_(t, d) {
 function ai_(tk) { var a = String(tk || '').split('.'); if (a.length !== 2 || ky_(a[0]) !== a[1]) return null; var o; try { o = JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(a[0])).getDataAsString()); } catch (x) { return null; } return o.x > Date.now() ? nguoi_(o.e) : null; }
 function ky_(s) { return b64_(Utilities.computeHmacSha256Signature(s, bi_('KHOA_PHIEN') || Utilities.getUuid())); }
 function dsNguoi_() { return tab_(TAB.nguoi).getDataRange().getValues().slice(1).filter(function (r) { return r[0]; }).map(function (r) { return { email: String(r[0]).toLowerCase(), ten: r[1], vai: r[2] }; }); }
+function emailVai_(v) { var u = dsNguoi_().filter(function (u) { return v === 'admin' ? u.vai === 'admin' : v === 'co' && u.ten === 'Cô Thảo'; })[0]; return u ? u.email : ''; } // thêm người tên "Cô Thảo" trong mục Người dùng là nút Cô Thảo dùng được
 function nguoi_(em) { return dsNguoi_().filter(function (u) { return u.email === em; })[0] || null; }
 function email_(e) { e = String(e || '').trim().toLowerCase(); return /^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/.test(e) ? e : ''; }
 function chu_(s) { return /^[=+\-@]/.test(s) ? "'" + s : s; } // không để chữ người nhập thành công thức
