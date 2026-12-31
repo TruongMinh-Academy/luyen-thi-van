@@ -1,6 +1,6 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Chép mã</title>
 <link rel="stylesheet" href="app.css?v=5"><style>body{padding:28px 20px;max-width:460px;margin:auto;overflow:auto}h1{margin:0 0 6px}.nut{width:100%;min-height:58px;font-size:18px;margin-top:18px}pre{margin-top:22px;padding:14px;background:var(--diu);border-radius:12px;font-size:12px;white-space:pre-wrap;word-break:break-word;user-select:all}</style></head>
-<body><h1>Mã cho máy chủ</h1><p>Bấm Chép mã, rồi dán vào tệp mới trong Apps Script.</p><button class="nut to" id="c" disabled>Chép mã</button><a class="nut vien" href="https://script.google.com/home">Mở Apps Script</a><pre id="m">Đang tải</pre>
+<body><h1>Mã cho máy chủ</h1><p>Bấm Chép mã, rồi dán vào tệp mới trong Apps Script. Không cần xoá chữ có sẵn trong tệp.</p><button class="nut to" id="c" disabled>Chép mã</button><a class="nut vien" href="https://script.google.com/home">Mở Apps Script</a><pre id="m">Đang tải</pre>
 <script>
 const c = document.getElementById('c'), m = document.getElementById('m');
 fetch('may-chu/Sua.gs?t=' + Date.now()).then(r => r.ok ? r.text() : Promise.reject()).then(t => { m.textContent = t; c.disabled = false; }).catch(() => { m.textContent = 'Chưa tải được, mở lại trang giúp tôi.'; });

@@ -4,7 +4,7 @@
 - **Trang phụ huynh**: `index.html` + `phu-huynh.js`. Mỗi lớp một link cố định `?lop=12T4-XXXXXX` (sáu ký tự cuối là chìa khoá riêng của lớp, app tự tạo, chỉ nằm trong sổ; máy chủ chỉ trả danh sách khi chìa khoá đúng); chọn con xong địa chỉ thành `?lop=12T4-XXXXXX&con=TM045`, lưu ra màn hình chính là mở đúng trang của con.
 - **Phép tính dùng chung**: `chung.js` (buổi trong tháng, học phí, nội dung chuyển khoản, mã VietQR, so sánh hai bản sổ). Máy chủ dùng đúng tệp này.
 - **Máy chủ**: Google Apps Script, mã ở `may-chu/nguon.js`. Sửa `nguon.js` hoặc `chung.js` ⇒ chạy `node tools/dung-may-chu.mjs` để ghép lại `may-chu/Code.gs`.
-- `may-chu/Sua.gs`: đoạn vá ngắn cho người dùng dán từ điện thoại (trang `chep-ma.html` có nút chép), để ở tệp riêng sau `Code.gs`. Lần sau dán trọn `Code.gs` mới thì xoá tệp này trong Apps Script; quên xoá cũng không hỏng.
+- `may-chu/Sua.gs`: đoạn vá ngắn cho người dùng dán từ điện thoại (trang `chep-ma.html` có nút chép), để ở tệp riêng sau `Code.gs`. Viết trên MỘT dòng: khung soạn trên điện thoại không chọn, không xoá được, phải chèn bằng khay nhớ tạm của bàn phím, nhiều dòng sẽ bị tự thụt lề. Lần sau dán trọn `Code.gs` mới thì xoá tệp này trong Apps Script; quên xoá cũng không hỏng.
 - `du-lieu-cu.js` chuyển dữ liệu app cũ sang dạng mới.
 
 **Chữ với phụ huynh**: nhẹ nhàng, lễ độ, nhưng mỗi màn hướng dẫn chỉ một chữ "ạ" ở câu mở đầu; các bước viết gọn, không lặp "Các bác" (người dùng góp ý 31/12/2026).
