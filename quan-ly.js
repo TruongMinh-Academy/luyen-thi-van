@@ -82,24 +82,24 @@ const taiTep = (tep, ten) => { const u = URL.createObjectURL(tep), a = document.
 const T = $('#T');
 T.innerHTML = '<header class="tb"></header><nav class="tn" aria-label="Mục chính"></nav><main class="tm"></main><div class="tq" hidden></div><div class="ts"></div><div class="tt" aria-live="polite"></div><div class="man"></div>';
 const giuCho = f => { const a = document.activeElement, id = a && a.id, p = id && a.selectionStart; f(); if (id && document.activeElement !== a) { const b = document.getElementById(id); if (b) { b.focus({ preventScroll: true }); try { b.setSelectionRange(p, p); } catch (e) { /* ô số, ngày */ } } } };
-const chuaXem = () => S.thu.filter(p => p.kieu === 'ck' && p.luc > (K.xem || 0)).length;
+const chuaXem = () => S.thu.filter(p => p.kieu === 'ck' && !p.bo && p.luc > (K.xem || 0)).length;
 function veT() {
   if (!S) return;
   if (MC && !K.tk) { if (!V.mo) veNgan(); return veDN(); } $('.man', T).innerHTML = '';
   giuCho(() => {
-    const can = S.thu.filter(p => canXem(S, p)).length, moi = V.muc === 'tien' ? 0 : chuaXem();
+    const can = S.thu.filter(p => !p.bo && (chuaRo(p) || canXem(S, p))).length, moi = V.muc === 'tien' ? 0 : chuaXem();
     $('.tn', T).innerHTML = `<div class="hieu"><b>Lớp Văn</b><span>cô Thảo</span></div>` + MUC.map(([k, l, i]) => `<button data-a="muc" data-k="${k}" class="${V.muc === k ? 'on' : ''}" ${V.muc === k ? 'aria-current="page"' : ''}>${IC[i]}<span>${l}</span>${k === 'tien' && (moi || can) ? `<i>${moi || can}</i>` : ''}</button>`).join('');
     if (!$('#timhs')) $('.tb', T).innerHTML = `<label class="tim">${IC.tim}<input id="timhs" type="search" autocomplete="off" placeholder="Tìm học sinh để báo nghỉ" aria-label="Tìm học sinh"></label><button class="nut tron" data-a="them" aria-label="Thêm">${IC.cong}<span>Thêm</span></button>`;
     $('.tm', T).innerHTML = { lop: V.lop ? vLop : vTong, dd: vDiemDanh, phi: vPhi, tien: vTien, cai: vCai }[V.muc]();
     veTim(); veNgan();
   });
 }
-const di = (muc, o = {}) => { Object.assign(V, { muc, lop: null, chonEm: null, bot: false, nhieu: 0 }, o); if (muc === 'tien') { K.xem0 = K.xem || Date.now(); K.xem = Date.now(); luuKho(); } V.q = ''; const q = $('#timhs'); if (q) q.value = ''; V.mo = null; veT(); $('.tm', T).scrollTop = 0; };
+const di = (muc, o = {}) => { Object.assign(V, { muc, lop: null, chonEm: null, bot: false, nhieu: 0, ym: muc === 'phi' ? kyThu() : THANG }, o); if (muc === 'tien') { K.xem0 = K.xem || Date.now(); K.xem = Date.now(); luuKho(); } V.q = ''; const q = $('#timhs'); if (q) q.value = ''; V.mo = null; veT(); $('.tm', T).scrollTop = 0; };
 
 /* ---- 1. Tổng quan: mỗi ô vuông là một chỗ ngồi ---- */
 const cho = em => `<span class="cho" role="img" aria-label="${em.filter(e => e.k.n && !e.k.con).length} em đã đóng, ${em.filter(e => e.k.con).length} em chưa đóng">${em.map(e => `<i class="${e.k.n && !e.k.con ? 'du' : e.k.da ? 'nua' : ''}"></i>`).join('')}</span>`;
 function oLop(c) {
-  const t = tongLop(c, THANG), nay = t.buoi.find(b => b.ngay === HOM_NAY);
+  const t = tongLop(c, kyThu()), nay = lopNgay(HOM_NAY).some(x => x.c === c);
   return `<button class="olop" data-a="molop" data-k="${c.id}"><span class="so">${t.si}</span><span class="ten"><b>${esc(c.ten)}</b><small>${c.lich.map(l => (V.nhom === 'khoi' ? THU[l.d] + ' ' : '') + l.s).join(', ')}${nay ? '<em>Hôm nay</em>' : ''}</small></span>${cho(t.em)}<span class="dong">Đã đóng đủ ${t.du}/${t.em.length}</span></button>`;
 }
 // thẻ đầu trang Tổng quan: đưa sổ lên mạng lần đầu, hoặc thêm phần cô đã ghi bằng app cũ trên máy này
@@ -110,13 +110,13 @@ function theSo(si) {
   return `<div class="moi3"><b>Sổ trên mạng còn trống</b>${S.hs.length ? `<span>Máy này có ${si} học sinh, ${lopMo().length} lớp, ${S.thu.length} khoản đã đóng. Cô chỉ bấm nút dưới trên máy vẫn dùng để điểm danh hằng ngày.</span><button class="nut" data-a="dualen">Đưa sổ lên mạng</button>` : '<span>Máy này chưa có sổ. Cô mở app trên máy vẫn dùng để điểm danh hằng ngày rồi đưa sổ lên mạng từ máy đó.</span>'}</div>`;
 }
 function vTong() {
-  const cs = lopMo(), si = new Set(cs.flatMap(c => trongLop(S, c.id).map(x => x.id))).size, t = cs.map(c => tongLop(c, THANG)), phai = t.reduce((a, x) => a + x.phai, 0), thu = t.reduce((a, x) => a + x.thu, 0);
+  const cs = lopMo(), si = new Set(cs.flatMap(c => trongLop(S, c.id).map(x => x.id))).size, ym = kyThu(), t = cs.map(c => tongLop(c, ym)), phai = t.reduce((a, x) => a + x.phai, 0), thu = t.reduce((a, x) => a + x.thu, 0), cho = cong(choRo(ym));
   const nay = lopNgay(HOM_NAY), nhom = V.nhom === 'thu' ? TUAN.map(d => ({ t: THU_DAI[d], nay: d === thuCua(HOM_NAY), c: cs.filter(c => c.lich.some(l => +l.d === d)).sort((a, b) => a.lich[0].s < b.lich[0].s ? -1 : 1) }))
     : [...new Set(cs.map(c => c.khoi))].sort((a, b) => b - a).map(k => ({ t: 'Khối ' + k, c: cs.filter(c => c.khoi === k) }));
   const chua = cs.filter(c => !c.lich.length); if (V.nhom === 'thu' && chua.length) nhom.push({ t: 'Chưa có lịch', c: chua });
   return `${theSo(si)}${theSua()}${DA_CAI || K.anCai ? '' : `<div class="moicai"><img src="icons/icon-192.png" alt="" width="44" height="44"><div><b>Cài app lên điện thoại</b><span>Mở nhanh từ màn hình chính</span></div><button class="nut nho" data-a="caiapp">Cài app</button><button class="xoa" data-a="ancai" aria-label="Ẩn">${IC.x}</button></div>`}
   <div class="dau"><div class="lon"><b>${si}</b><span>học sinh</span></div><div class="lon"><b>${cs.length}</b><span>lớp</span></div>
-    <button class="thuve" data-a="muc" data-k="phi"><span>Học phí tháng ${+THANG.slice(5)}</span><b>${gon(thu)} <small>/ ${gon(phai)}</small></b><span class="thanh"><i style="width:${phai ? thu / phai * 100 : 0}%"></i></span></button></div>
+    <button class="thuve" data-a="muc" data-k="phi"><span>Học phí tháng ${+ym.slice(5)}</span><b>${gon(thu)} <small>/ ${gon(phai)}</small></b>${haiMau(thu, cho, Math.max(phai, thu + cho), `Đã thu <b>${gon(thu)}</b>`, cho ? `Cần xác định <b>${gon(cho)}</b>` : '')}</button></div>
   <div class="hangtd"><h2>Sĩ số từng lớp</h2><div class="chuyen" role="group" aria-label="Cách xếp"><button data-a="nhom" data-k="thu" aria-pressed="${V.nhom === 'thu'}">Theo thứ</button><button data-a="nhom" data-k="khoi" aria-pressed="${V.nhom === 'khoi'}">Theo khối</button></div></div>
   <p class="chugiai"><i class="du"></i> Đã đóng đủ <i class="nua"></i> Đã đóng một phần <i></i> Chưa đóng</p>
   <div class="bang ${V.nhom}">${nhom.filter(n => n.c.length).map(n => `<section class="${n.nay ? 'nay' : ''}"><h3>${n.t}<span>${n.c.reduce((a, c) => a + trongLop(S, c.id).length, 0)} em</span></h3>${n.c.map(oLop).join('')}</section>`).join('') || '<p class="trong">Chưa có lớp nào. Bấm nút + để tạo lớp.</p>'}</div>
@@ -170,10 +170,11 @@ function vLop() {
 
 /* ---- 3. Học phí theo tháng ---- */
 function vPhi() {
-  const cs = lopMo(), t = cs.map(c => ({ c, ...tongLop(c, V.ym) })), phai = t.reduce((a, x) => a + x.phai, 0), thu = t.reduce((a, x) => a + x.thu, 0), gui = cs.filter(c => S.gui[V.ym + '|' + c.id]).length;
+  const cs = lopMo(), t = cs.map(c => ({ c, ...tongLop(c, V.ym) })), phai = t.reduce((a, x) => a + x.phai, 0), thu = t.reduce((a, x) => a + x.thu, 0), gui = cs.filter(c => S.gui[V.ym + '|' + c.id]).length, cho = cong(choRo(V.ym));
   const ch = V.phiLop && t.find(x => x.c.id === V.phiLop), hien = ch || t[0]; if (!hien) return '<h1>Học phí</h1><p class="trong">Chưa có lớp nào. Bấm nút + để tạo lớp.</p>';
   return `<div class="hangtd"><h1>Học phí</h1>${oThang()}<div class="hangnut0"><button class="nut vien nho" data-a="copybang" data-k="">${IC.copy} Chép bảng ${cs.length} lớp</button><button class="nut vien nho" data-a="taibang" data-k="">${IC.tep} Tải tệp Excel</button></div></div>
   <div class="ba"><div><span>Phải thu</span><b>${gon(phai)}</b></div><div><span>Đã thu</span><b class="xanh">${gon(thu)}</b></div><div><span>Chưa thu</span><b class="do">${gon(phai - thu)}</b></div></div>
+  ${cho ? `<button class="thuve rong" data-a="muc" data-k="tien">${haiMau(thu, cho, Math.max(phai, thu + cho), `Đã thu <b>${gon(thu)}</b>`, `Cần xác định <b>${gon(cho)}</b>`)}</button>` : ''}
   <div class="hai ${ch ? 'chon1' : ''}"><div class="ds"><div class="hangtd"><h2>${cs.length} lớp</h2><button class="nut nho" data-a="guizalo" data-k="">${IC.gui} Thu học phí ${gui}/${cs.length}</button></div>
   ${t.map(x => { const n = x.buoi.filter(b => b.nghi).length; return `<button class="hanglop${hien === x ? ' on' : ''}" data-a="philop" data-k="${x.c.id}"><span class="ten"><b>${esc(x.c.ten)} <span class="ma">${maLop(x.c)}</span></b><small>${x.si} em, ${x.buoi.length - n} buổi${n ? `, nghỉ ${n}` : ''}</small></span><span class="tien"><b>${gon(x.thu)}</b> <small>/ ${gon(x.phai)}</small></span><span class="thanh"><i style="width:${x.phai ? x.thu / x.phai * 100 : 0}%"></i></span></button>`; }).join('')}</div>
   <div class="ct">${chiTietPhi(hien)}</div></div>`;
@@ -190,23 +191,70 @@ function chiTietPhi(x) {
 }
 
 /* ---- 4. Tiền về ---- */
+// tài khoản này chỉ nhận học phí nên mọi khoản tiền vào đều ghi. Khoản chưa biết của học sinh nào nằm ở Cần xác định; p.bo = 1 là đã loại, không phải học phí, không tính vào đâu
+const chuaRo = p => !p.bo && (!hs(p.hs) || !lop(p.lop)), cong = ds => ds.reduce((a, p) => a + p.tien, 0);
+// tháng đang thu: đầu tháng sau vẫn là tháng vừa gửi thông báo, cho tới khi cô gửi thông báo tháng mới hoặc qua ngày 20
+const kyThu = () => { const tr = congThang(THANG, -1), co = ym => Object.keys(S.gui).some(k => k.startsWith(ym + '|')); return +HOM_NAY.slice(8) <= 20 && !co(THANG) && co(tr) ? tr : THANG; };
+const choRo = ym => { const t = kyThu(); return S.thu.filter(p => { const m = p.ngay.slice(0, 7); return chuaRo(p) && (m > t ? t : m) === ym; }); };
+const haiMau = (a, b, tong, na, nb) => `<span class="thanh doi">${a ? `<i style="width:${a / tong * 100}%"></i>` : ''}${b ? `<i class="cxd" style="width:${b / tong * 100}%"></i>` : ''}</span>${b || nb ? `<span class="haimau"><span><i></i>${na}</span><span><i class="cxd"></i>${nb}</span></span>` : ''}`;
+// học phí còn phải đóng của một học sinh: mỗi lớp mỗi tháng một mục, lớp thu gộp hai tháng là một mục
+function conDong(x, rieng) {
+  const t0 = kyThu(), ys = rieng ? [rieng] : [...new Set([t0, THANG, congThang(THANG, -1), congThang(THANG, -2)])];
+  return ys.flatMap(ym => x.lop.filter(id => lop(id) && dangMo(lop(id))).map(id => { const c = lop(id); if (Object.values(c.gop || {}).includes(ym)) return null;
+    const g = thangGop(c, ym), muc = (g ? [g, ym] : [ym]).map(y => { const k = soBuoi(S, x, id, y); return { ym: y, n: k.con, phi: k.phi }; }).filter(m => m.n); return muc.length ? { id, ym, muc, n: muc.reduce((a, m) => a + m.n, 0), tien: muc.reduce((a, m) => a + m.n * m.phi, 0) } : null; }).filter(Boolean));
+}
+// các cách ghi một khoản cho học sinh: từng mục, và vài mục cộng lại vừa đúng số tiền; cách vừa đúng số tiền đứng trước
+function cachGhi(x, tien) {
+  const d = conDong(x), t0 = kyThu(), r = d.map(o => [o]), nay = d.filter(o => o.ym === t0); if (nay.length > 1) r.push(nay);
+  for (let i = 0; i < d.length; i++) for (let j = i + 1; j < d.length; j++) { if (d[i].tien + d[j].tien === tien) r.push([d[i], d[j]]); for (let k = j + 1; k < d.length; k++) if (d[i].tien + d[j].tien + d[k].tien === tien) r.push([d[i], d[j], d[k]]); }
+  if (!r.length) r.push(...conDong(x, congThang(t0, 1)).map(o => [o])); // đã đóng đủ: tính cho tháng sau
+  const co = {}; return r.map(ds => ({ x, ds, k: `${x.id}|${ds.map(o => o.id + '~' + o.ym).join('+')}`, tien: cong(ds) })).filter(o => !co[o.k] && (co[o.k] = 1)).sort((a, b) => (b.tien === tien) - (a.tien === tien));
+}
+const dongGhi = (o, nut) => `<div class="hangem"><div class="tenhs"><b>${esc(o.x.ten)}</b>${o.ds.map(d => `<span>${hoa(tenLop(lop(d.id)))}, ${noiVa(d.muc.map(m => 'tháng ' + +m.ym.slice(5)))}: ${d.n} buổi</span>`).join('')}</div><span class="tien"><b>${vnd(o.tien)}</b></span>${nut(o)}</div>`;
+// đoán học sinh từ nội dung chuyển khoản: tên, khối, số tiền, hoặc lần trước cô đã chọn cho nội dung giống vậy. Chỉ gợi ý, cô vẫn là người chọn
+const CHU_CHUNG = /^(CHUYEN|TIEN|KHOAN|CK|HOC|PHI|VAN|THANG|CHO|CON|CHAU|BE|CO|THAO|NOP|DONG|GUI|LOP|EM|ME|BO|PH|TT|THANH|TOAN|NGAY|BUOI|FT|MB|VCB|TCB|BIDV|ACB|VPB|NAP|QUA|DEN|TU|VND|T|D|X)$/;
+const chuNd = t => khongDau(t || '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim(), rieng = t => chuNd(t).replace(/[0-9]+/g, ' ').split(' ').filter(w => w && !CHU_CHUNG.test(w)).join(' ');
+function doanEm(p) {
+  const t = ' ' + chuNd(p.nd) + ' ', lien = t.replace(/ /g, ''), r0 = rieng(p.nd), khoi = [...t.matchAll(/ (?:LOP ?)?(9|1[0-2])(?=[ A-Z])/g)].map(m => +m[1]), hsa = /HSA|DGNL/.test(t);
+  if (t.length < 4) return []; const goc = p.id.split('-')[0], da = new Set(S.thu.filter(q => q !== p && q.hs && q.id.split('-')[0] === goc).map(q => q.hs)); // phần còn lại của khoản đã chia: em đã ghi thì thôi gợi ý
+  return hsMo().filter(x => !da.has(x.id)).map(x => { const w = chuNd(x.ten.replace(/\(.*?\)/g, ' ').replace(/ \d+$/, '')).split(' '), hai = w.slice(-2).join(' '), cs = lopEm(x).map(lop); let d = 0;
+    if (w.length > 1) { if (t.includes(` ${w.join(' ')} `)) d = 3 + w.length; else if (t.includes(` ${hai} `)) d = 4; else if (hai.length > 7 && lien.includes(hai.replace(' ', ''))) d = 3; } else if (t.includes(` ${w[0]} `)) d = 1.5;
+    if (r0.split(' ').length > 1 && S.thu.some(q => q !== p && q.hs === x.id && q.kieu === 'ck' && rieng(q.nd) === r0)) d += 6;
+    if (!d) return null; const c = cachGhi(x, p.tien)[0]; if (!c) return null;
+    if (khoi.length) d += cs.some(c => khoi.includes(+c.khoi)) ? 1 : -2; if (hsa && cs.some(c => /ĐGNL|HSA/i.test(c.ten))) d += 1; if (c.tien === p.tien) d += 1; return { ...c, d }; }).filter(o => o && o.d >= 3).sort((a, b) => b.d - a.d).filter((o, i, a) => o.d >= a[0].d - 2).slice(0, 3);
+}
+// ghi một khoản cho học sinh; nhiều mục thì tách thành nhiều dòng, tổng tiền giữ nguyên
+function ganTien(i, x, ds) {
+  const p = boXem(i); delete p.bo; Object.assign(p, { hs: null, lop: null, muc: [] }); const c = [...conDong(x), ...conDong(x, congThang(kyThu(), 1))], tong = p.tien; let con = tong; const ra = [];
+  for (const [id, ym] of ds) { const o = c.find(o => o.id === id && o.ym === ym); if (!o) continue; let t = 0; const thieu = [], du = []; for (const m of o.muc) { const n = Math.min(m.n, Math.floor(con / (m.phi || 1))); con -= n * m.phi; t += n * m.phi; (n < m.n ? thieu : du).push({ ym: m.ym, n }); }
+    ra.push({ lop: id, muc: [...thieu, ...du].filter((m, j, a) => m.n || a.length === 1 || !j), tien: t, thieu: thieu.length }); }
+  if (!ra.length) { p.xem = 'ai'; return; } ra[0].tien += con;
+  ra.forEach((o, j) => { const q = j ? { ...p, id: `${p.id}-${uid()}` } : p, { thieu, ...r } = o; Object.assign(q, { hs: x.id, ...r }); delete q.xem; if (!j && con) q.xem = 'tien'; else if (thieu) q.xem = 'lech'; if (j) S.thu.push(q); });
+}
+const duTien = p => p.tien - p.muc.reduce((a, m) => a + m.n * phiCua(S, hs(p.hs), p.lop, m.ym), 0);
 const mucChu = p => p.muc.filter(m => m.n).map(m => `tháng ${+m.ym.slice(5)}: ${m.n} buổi`).join(', ') || 'chưa tính buổi nào';
 function theCan(p) {
   const x = hs(p.hs), m = p.muc[0], k = x && lop(p.lop) ? soBuoi(S, x, p.lop, m.ym) : null, t = m ? +m.ym.slice(5) : 0;
-  const dau = `<div class="hangem">${x ? `<button class="tenhs" data-a="hs" data-k="${p.hs}"><b>${esc(x.ten)}</b><span>${ma(p.lop)}, ${mucChu(p)}</span></button>` : `<div class="tenhs"><b>Chưa rõ học sinh</b><span>Nội dung: ${esc(p.nd)}</span></div>`}<span class="tien"><b class="xanh">+${vnd(p.tien)}</b><small>${[p.gio, ngayGon(p.ngay)].filter(Boolean).join(', ')}</small></span></div>`;
+  const dau = `<div class="hangem">${x ? `<button class="tenhs" data-a="hs" data-k="${p.hs}"><b>${esc(x.ten)}</b><span>${ma(p.lop)}, ${mucChu(p)}</span></button>` : `<div class="tenhs"><b class="nd">${esc(p.nd) || 'Không có nội dung'}</b></div>`}<span class="tien"><b class="xanh">+${vnd(p.tien)}</b><small>${[p.gio, ngayGon(p.ngay)].filter(Boolean).join(', ')}</small></span></div>`;
   const nut = (a, l, c = '') => `<button class="nut ${c} nho" data-a="${a}" data-k="${p.id}">${l}</button>`, bang = d => `<dl class="lechbuoi">${d.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
-  const than = !k ? nut('gan', 'Chọn học sinh') + nut('xoakhoan', 'Không phải học phí', 'vien')
-    : p.xem === 'lech' ? bang([['Phụ huynh đóng', k.da + ' buổi'], ['Sổ điểm danh', k.n + ' buổi']]) + `</div><div class="hangnut">` + nut('dongy', `Tính ${k.da} buổi`) + nut('giuso', `Giữ ${k.n} buổi, thiếu ${k.con} buổi`, 'vien')
-      : p.xem === 'tien' ? bang([['Số tiền nhận', vnd(p.tien)], [`Học phí tháng ${t}`, `${k.n} buổi, ${vnd(k.n * k.phi)}`]]) + `</div><div class="hangnut">` + (k.con ? nut('tinhdu', `Tính đủ tháng ${t}`) + nut('giuso', `Tính ${m.n} buổi`, 'vien') : nut('giuso', 'Đã rõ')) + nut('gan', 'Chọn em khác', 'vien')
+  if (!k) { const g = doanEm(p); return `<section>${dau}${g.length ? `<div class="goiyhs"><span>Gợi ý học sinh</span>${g.map(o => dongGhi(o, o => `<button class="nut nho" data-a="gannhanh" data-k="${p.id}|${o.k}">Chọn</button>`)).join('')}</div>` : ''}<div class="hangnut">${nut('gan', g.length ? 'Chọn học sinh khác' : 'Chọn học sinh', g.length ? 'vien' : '')}${nut('loai', 'Không phải học phí', 'mo')}</div></section>`; }
+  const du = duTien(p); if (p.xem === 'tien' && !k.con && du > 0) return `<section>${dau}${bang([['Tiền còn lại', vnd(du)]])}<div class="hangnut">${nut('chiatiep', `Chọn học sinh cho ${vnd(du)}`)}${nut('giuso', `Ghi hết cho ${esc(x.ten)}`, 'vien')}${nut('gan', 'Chọn lại học sinh', 'vien')}</div></section>`;
+  const than = p.xem === 'lech' ? bang([['Phụ huynh đóng', k.da + ' buổi'], ['Sổ điểm danh', k.n + ' buổi']]) + `</div><div class="hangnut">` + nut('dongy', `Tính ${k.da} buổi`) + nut('giuso', `Giữ ${k.n} buổi, thiếu ${k.con} buổi`, 'vien')
+      : p.xem === 'tien' ? bang([['Số tiền nhận', vnd(p.tien)], [`Học phí tháng ${t}`, `${k.n} buổi, ${vnd(k.n * k.phi)}`]]) + `</div><div class="hangnut">` + (k.con ? nut('tinhdu', `Tính đủ tháng ${t}`) + nut('giuso', `Tính ${m.n} buổi`, 'vien') : nut('giuso', 'Đã rõ')) + nut('gan', 'Chọn lại học sinh', 'vien')
         : `<p>Tháng ${t} đã đóng đủ trước khi nhận khoản này.</p></div><div class="hangnut">` + nut('sangthang', `Tính cho tháng ${+congThang(m.ym, 1).slice(5)}`) + nut('giuso', 'Giữ nguyên', 'vien');
   return `<section>${dau}<div class="${k ? '' : 'hangnut'}">${than}</div></section>`;
 }
 function vTien() {
-  const ds = S.thu.filter(p => !canXem(S, p) && hs(p.hs)).sort((a, b) => (b.ngay + b.gio < a.ngay + a.gio ? -1 : 1)), can = S.thu.filter(p => canXem(S, p)).reverse(), nay = ds.filter(p => p.ngay === HOM_NAY), cu = ds.filter(p => p.ngay !== HOM_NAY), hien = cu.slice(0, 25 + V.nhieu * 50);
+  const trong = p => p.ngay.startsWith(V.ym), ro = S.thu.filter(p => !p.bo && !chuaRo(p) && trong(p)), cho = S.thu.filter(p => chuaRo(p) && trong(p)), t1 = cong(ro), t2 = cong(cho);
+  const ds = ro.filter(p => !canXem(S, p)).sort((a, b) => (b.ngay + b.gio < a.ngay + a.gio ? -1 : 1)), moi = S.thu.slice().reverse(), chua = moi.filter(chuaRo), can = moi.filter(p => !p.bo && !chuaRo(p) && canXem(S, p)), bo = moi.filter(p => p.bo).slice(0, 60);
+  const nay = ds.filter(p => p.ngay === HOM_NAY), cu = ds.filter(p => p.ngay !== HOM_NAY), hien = cu.slice(0, 25 + V.nhieu * 50);
   const dong = p => `<div class="hangem${p.luc > (K.xem0 || Infinity) ? ' moive' : ''}"><button class="tenhs" data-a="khoan" data-k="${p.id}"><b>${esc(hs(p.hs).ten)}</b><span>${ma(p.lop)}, ${mucChu(p)}</span></button><span class="tien"><b class="xanh">+${vnd(p.tien)}</b><small>${[p.gio, p.kieu === 'tm' ? 'tiền mặt' : 'chuyển khoản'].filter(Boolean).join(', ')}</small></span></div>`;
-  return `<div class="hangtd"><h1>Tiền về</h1><div class="hangnut0"><button class="nut vien nho" data-a="saoke">Dán sao kê</button><button class="nut vien nho" data-a="ghitay">Ghi tiền mặt</button></div></div><div class="hai2"><div>
-  ${can.length ? `<h2>Cần xem <span class="dem">${can.length}</span></h2><div class="can">${can.map(theCan).join('')}</div>` : '<h2>Cần xem</h2><p class="trong">Không có khoản nào cần xem.</p>'}
-  </div><div><h2>Hôm nay</h2><div class="dsem">${nay.map(dong).join('') || '<p class="trong">Chưa có khoản nào.</p>'}</div>
+  const nhom = (t, ds) => ds.length ? `<h2>${t} <span class="dem">${ds.length}</span></h2><div class="can">${ds.map(theCan).join('')}</div>` : '';
+  return `<div class="hangtd"><h1>Tiền về</h1>${oThang()}<div class="hangnut0"><button class="nut vien nho" data-a="saoke">Dán sao kê</button><button class="nut vien nho" data-a="ghitay">Ghi tiền mặt</button></div></div>
+  <div class="tongve"><b>${vnd(t1 + t2)}</b>${haiMau(t1, t2, t1 + t2, `Đã xác định <b>${vnd(t1)}</b><small>${ro.length} khoản</small>`, `Cần xác định <b>${vnd(t2)}</b><small>${cho.length} khoản</small>`)}</div>
+  <div class="hai2"><div>${nhom('Cần xác định', chua)}${nhom('Cần xem', can)}${chua.length || can.length ? '' : '<h2>Cần xác định</h2><p class="trong">Không có khoản nào.</p>'}
+  ${bo.length ? `<details class="thoi"><summary>Đã loại (${bo.length})</summary>${bo.map(p => `<div class="kq"><div class="tenhs"><b>${vnd(p.tien)}</b><span>${[p.gio, ngayGon(p.ngay)].filter(Boolean).join(', ')}${p.nd ? ', ' + esc(p.nd) : ''}</span></div><button class="nut vien nho" data-a="dualai" data-k="${p.id}">Đưa lại</button></div>`).join('')}</details>` : ''}
+  </div><div>${V.ym === THANG ? `<h2>Hôm nay</h2><div class="dsem">${nay.map(dong).join('') || '<p class="trong">Chưa có khoản nào.</p>'}</div>` : ds.length ? '' : '<p class="trong">Chưa có khoản nào.</p>'}
   ${[...new Set(hien.map(p => p.ngay))].map(n => `<h2>${THU_DAI[thuCua(n)]}, ${ngayGon(n)}</h2><div class="dsem">${hien.filter(p => p.ngay === n).map(dong).join('')}</div>`).join('')}${cu.length > hien.length ? '<button class="chu xem" data-a="xemthem">Xem thêm</button>' : ''}</div></div>`;
 }
 
@@ -266,7 +314,7 @@ const NGAN = {
     <div class="o">Lớp đang học${chipLop(ids, 'doilop')}</div>
     ${ids.map(id => `<button class="nut vien to" data-a="linkrieng" data-k="${x.id}|${id}">${IC.copy} Chép link riêng${ids.length > 1 ? ', lớp ' + ma(id) : ''}</button>`).join('')}
     <h3>Lịch sử đóng học phí</h3><div class="dsem">${ds.map(p => `<div class="hangem"><button class="tenhs" data-a="khoan" data-k="${p.id}"><b>${hoa(mucChu(p))}</b><span>${ma(p.lop)}, ${ngayGon(p.ngay)} ${p.gio}, ${p.kieu === 'tm' ? 'tiền mặt' : 'chuyển khoản'}</span></button><span class="tien"><b class="xanh">${vnd(p.tien)}</b></span></div>`).join('') || '<p class="trong">Chưa có khoản nào.</p>'}</div>`; },
-  khoan: () => { const p = S.thu.find(p => p.id === V.F.id); if (!p) return ''; const x = hs(p.hs); return `<h2>${vnd(p.tien)}</h2><p class="mo">${[p.gio, ngayGon(p.ngay) + '/' + p.ngay.slice(0, 4), p.kieu === 'tm' ? 'tiền mặt' : 'chuyển khoản'].filter(Boolean).join(', ')}</p><dl class="lechbuoi"><dt>Học sinh</dt><dd>${esc(x?.ten || 'Chưa rõ')}</dd><dt>Lớp</dt><dd>${esc(lop(p.lop)?.ten || '')} ${p.lop ? ma(p.lop) : ''}</dd><dt>Số buổi</dt><dd>${hoa(mucChu(p))}</dd></dl>${p.nd ? `<p class="mo">Nội dung: ${esc(p.nd)}</p>` : ''}${x ? `<button class="nut vien to" data-a="hs" data-k="${x.id}">Mở sổ của em</button>` : ''}<button class="nut vien to" data-a="gan" data-k="${p.id}">Đổi em hoặc tháng</button><button class="nut mo to do" data-a="xoakhoan" data-k="${p.id}">Xoá khoản này</button>`; },
+  khoan: () => { const p = S.thu.find(p => p.id === V.F.id); if (!p) return ''; const x = hs(p.hs); return `<h2>${vnd(p.tien)}</h2><p class="mo">${[p.gio, ngayGon(p.ngay) + '/' + p.ngay.slice(0, 4), p.kieu === 'tm' ? 'tiền mặt' : 'chuyển khoản'].filter(Boolean).join(', ')}</p><dl class="lechbuoi"><dt>Học sinh</dt><dd>${esc(x?.ten || 'Chưa rõ')}</dd><dt>Lớp</dt><dd>${esc(lop(p.lop)?.ten || '')} ${p.lop ? ma(p.lop) : ''}</dd><dt>Số buổi</dt><dd>${hoa(mucChu(p))}</dd></dl>${p.nd ? `<p class="mo">Nội dung: ${esc(p.nd)}</p>` : ''}${x ? `<button class="nut vien to" data-a="hs" data-k="${x.id}">Mở sổ của em</button>` : ''}<button class="nut vien to" data-a="gan" data-k="${p.id}">Đổi em hoặc tháng</button>${p.kieu === 'ck' ? `<button class="nut mo to do" data-a="loai" data-k="${p.id}">Không phải học phí</button>` : `<button class="nut mo to do" data-a="xoakhoan" data-k="${p.id}">Xoá khoản này</button>`}`; },
   zalo: () => { const id = V.F.id, c = lop(id), cs = lopMo(), i = cs.indexOf(c), da = cs.filter(c => S.gui[V.ym + '|' + c.id]).length, x = S.cd.xung || 'co', g = c => S.gui[V.ym + '|' + c.id]; veAnh(id);
     return `${V.F.moi ? `<h2>Đã tạo lớp ${ma(id)}</h2><p class="mo">Link, mã QR và tin nhắn đã sẵn sàng.</p>` : `<div class="hangtd"><h2>Thu học phí ${ma(id)}</h2><span class="mo">Đã gửi ${da}/${cs.length}</span></div><div class="chon ngang">${cs.map(c => `<button class="em${c.id === id ? ' c' : ''}${g(c) ? ' g' : ''}" data-a="guizalo" data-k="${c.id}">${maLop(c)}${g(c) ? IC.xong : ''}</button>`).join('')}</div>`}
     <div class="chinhtin">${oThang()}<button class="nut vien nho" data-a="xemph" data-k="${id}">Xem trước</button></div><div class="chinhtin"><div class="chuyen" role="group" aria-label="Cách xưng hô">${[['co', 'Xưng cô'], ['em', 'Xưng em']].map(([k, t]) => `<button data-a="xung" data-k="${k}" aria-pressed="${x === k}">${t}</button>`).join('')}</div>${V.F.moi || cs.length < 2 ? '' : `<button class="nut vien nho" data-a="guizalo" data-k="${cs[(i + 1) % cs.length].id}">Lớp tiếp theo</button>`}</div>
@@ -274,8 +322,11 @@ const NGAN = {
     <div class="daynut"><button class="nut to" data-a="guiqua">${IC.gui} Gửi qua Zalo</button>${V.F.da ? `<p class="mo">${V.F.da}</p>` : ''}
     <div class="ba3"><button class="nut vien" data-a="copytin">Chép tin nhắn</button><button class="nut vien" data-a="luuqr" data-k="${id}">Lưu ảnh QR</button><button class="nut vien" data-a="cheplink" data-k="${id}">Chép link</button></div></div>`; },
   qrlop: () => { const id = V.F.id; veAnh(id); return `<h2>Mã QR lớp ${ma(id)}</h2><div class="chon ngang">${lopMo().map(c => `<button class="em${c.id === id ? ' c' : ''}" data-a="qrlop" data-k="${c.id}">${maLop(c)}</button>`).join('')}</div>${anhQR(id)}<p class="mo">Mã QR và link của lớp không đổi theo tháng. Phụ huynh mở link hoặc quét mã QR, chọn tên con để lấy mã QR chuyển khoản riêng.</p><p class="linklop">${linkGon(id)}</p><div class="doi"><button class="nut to" data-a="luuqr" data-k="${id}">Lưu ảnh QR</button><button class="nut vien to" data-a="cheplink" data-k="${id}">Chép link</button></div>`; },
-  gan: () => { const p = S.thu.find(p => p.id === V.F.id), q = V.F.fgan || ''; return `<h2>${p ? 'Khoản ' + vnd(p.tien) : 'Ghi tiền mặt'}</h2>${p && p.nd ? `<p class="mo">Nội dung: ${esc(p.nd)}</p>` : ''}<label class="o">Học sinh<input id="fgan" data-f="fgan" type="search" autocomplete="off" value="${esc(q)}" placeholder="Gõ tên"></label><div class="dsem">${hsMo().flatMap(x => x.lop.filter(id => lop(id) && dangMo(lop(id))).flatMap(id => [0, -1, -2].map(i => congThang(THANG, i)).map(ym => ({ x, id, ym, k: soBuoi(S, x, id, ym) })))).filter(o => o.k.con && (q ? khop(o.x.ten, q) : p && o.k.con * o.k.phi === p.tien)).slice(0, 12).map(o => `<div class="hangem"><div class="tenhs"><b>${esc(o.x.ten)}</b><span>${ma(o.id)}, tháng ${+o.ym.slice(5)}: ${o.k.con} buổi, ${vnd(o.k.con * o.k.phi)}</span></div><button class="nut nho" data-a="${p ? 'ganxong' : 'tienmat'}" data-k="${o.x.id}|${o.id}|${o.ym}">${p ? 'Chọn' : 'Đã nhận'}</button></div>`).join('') || (q ? '<p class="trong">Không có em nào tên này chưa đóng học phí.</p>' : '')}</div>`; },
-  saoke: () => { const r = V.F.r; return `<h2>Dán sao kê</h2><p class="mo">Chép các dòng tiền về từ sao kê hoặc tin nhắn ngân hàng rồi dán vào đây. App đọc mã học sinh, số buổi và số tiền.</p><label class="o">Nội dung<textarea id="fsk" data-f="fsk" rows="6" placeholder="+850.000 TM070 12T4 T12B5 AN">${esc(V.F.fsk || '')}</textarea></label>${r ? `<div class="kqsk">${r.map(o => `<div class="hangem"><div class="tenhs"><b>${o.trung ? 'Đã có trong sổ' : o.p[0].hs ? esc(hs(o.p[0].hs).ten) : 'Chưa rõ học sinh'}</b><span>${esc(o.nd.slice(0, 60))}</span></div><span class="tien"><b class="${o.trung ? '' : 'xanh'}">${vnd(o.tien)}</b></span></div>`).join('') || '<p class="trong">Chưa đọc được khoản nào.</p>'}</div>` : ''}${r && r.some(o => !o.trung) ? `<button class="nut to" data-a="ghisaoke">Ghi ${r.filter(o => !o.trung).length} khoản</button>` : '<button class="nut to" data-a="docsaoke">Đọc</button>'}`; },
+  gan: () => { const p = S.thu.find(p => p.id === V.F.id), q = V.F.fgan || ''; if (V.F.id && !p) return ''; const tien = p ? p.tien : 0, doan = p && !q ? doanEm(p).map(o => o.x) : [], dung = p && !q ? hsMo().filter(x => !doan.includes(x)).flatMap(x => cachGhi(x, tien).filter(o => o.tien === tien).slice(0, 1)) : [], ds = [...(q ? hsMo().filter(x => khop(x.ten, q)) : doan).flatMap(x => cachGhi(x, tien)), ...(dung.length > 8 ? [] : dung)].slice(0, 20); // nhiều em cùng mức học phí thì không gợi ý theo số tiền
+    return `<h2>${p ? 'Khoản ' + vnd(p.tien) : 'Ghi tiền mặt'}</h2>${p ? `<p class="mo">${[p.gio, ngayGon(p.ngay)].filter(Boolean).join(', ')}</p>${p.nd ? `<p class="ndck">${esc(p.nd)}</p>` : ''}` : ''}<label class="o">Học sinh<input id="fgan" data-f="fgan" type="search" autocomplete="off" value="${esc(q)}" placeholder="Gõ tên"></label><div class="dsem">${ds.map(o => dongGhi(o, o => `<button class="nut nho" data-a="${p ? 'ganxong' : 'nhantm'}" data-k="${o.k}">${p ? 'Chọn' : 'Đã nhận'}</button>`)).join('') || (q ? '<p class="trong">Không tìm thấy học sinh tên này chưa đóng học phí.</p>' : '')}</div>`; },
+  conlai: () => { const p = S.thu.find(p => p.id === V.F.id), x = p && hs(p.hs), du = x ? duTien(p) : 0; if (du <= 0) return ''; const nut = (a, l, c) => `<button class="nut ${c} to" data-a="${a}" data-k="${p.id}">${l}</button>`;
+    return `<h2>Còn lại ${vnd(du)}</h2><dl class="lechbuoi"><dt>Tiền về</dt><dd>${vnd(p.tien)}</dd><dt>${esc(x.ten)}, ${mucChu(p)}</dt><dd>${vnd(p.tien - du)}</dd></dl>${p.nd ? `<p class="ndck">${esc(p.nd)}</p>` : ''}${nut('chiatiep', 'Chọn học sinh cho phần còn lại', '')}${nut('giuso', `Ghi hết cho ${esc(x.ten)}`, 'vien')}${nut('gan', 'Chọn lại học sinh', 'vien')}`; },
+  saoke: () => { const r = V.F.r; return `<h2>Dán sao kê</h2><p class="mo">Chép các dòng tiền về từ sao kê hoặc tin nhắn ngân hàng rồi dán vào đây. App đọc mã học sinh, số buổi và số tiền.</p><label class="o">Nội dung<textarea id="fsk" data-f="fsk" rows="6" placeholder="+850.000 TM070 12T4 T12B5 AN">${esc(V.F.fsk || '')}</textarea></label>${r ? `<div class="kqsk">${r.map(o => `<div class="hangem"><div class="tenhs"><b>${o.trung ? 'Đã có trong sổ' : o.p[0].hs ? esc(hs(o.p[0].hs).ten) : 'Cần xác định'}</b><span>${esc(o.nd.slice(0, 90))}</span></div><span class="tien"><b class="${o.trung ? '' : 'xanh'}">${vnd(o.tien)}</b></span></div>`).join('') || '<p class="trong">Chưa đọc được khoản nào.</p>'}</div>` : ''}${r && r.some(o => !o.trung) ? `<button class="nut to" data-a="ghisaoke">Ghi ${r.filter(o => !o.trung).length} khoản</button>` : '<button class="nut to" data-a="docsaoke">Đọc</button>'}`; },
   suatk: () => `<h2>Tài khoản nhận tiền</h2><p class="mo">Techcombank. Mã QR của phụ huynh dùng tài khoản này.</p><label class="o">Số tài khoản<input id="fso" data-f="fso" inputmode="numeric" value="${esc(V.F.fso)}"></label><label class="o">Tên chủ tài khoản (không dấu)<input id="ftk" data-f="ftk" value="${esc(V.F.ftk)}"></label><button class="nut to" data-a="luutk">Lưu</button>`,
   lopdong: () => `<h2>Lớp đã xoá</h2><div class="dsem">${S.lop.filter(c => c.dong).map(c => `<div class="hangem"><div class="tenhs"><b>${esc(c.ten)}</b><span>${maLop(c)}, xoá ngày ${ngayGon(c.dong)}</span></div><button class="nut vien nho" data-a="molai" data-k="${c.id}">Mở lại</button></div>`).join('')}</div>`,
   banluu: () => `<h2>Bản lưu của sổ</h2><div class="chon2"><button data-a="taisao"><b>Tải bản lưu</b><span>Một tệp lưu tất cả các lớp, học sinh, điểm danh và học phí.</span></button><button data-a="napsao"><b>Khôi phục từ tệp</b><span>Thay toàn bộ sổ bằng bản lưu trong tệp.</span></button></div>`,
@@ -326,11 +377,15 @@ function gomKhoan(t) {
   const k = khongDau(t); if (!/So tien GD/i.test(k)) return t;
   return k.split(/(?=Tai khoan \d{6,})/i).flatMap(o => o.split(/(?=So tien GD)/i)).map(o => o.match(/So tien GD:?\s*\+\s*([\d.,]+\d)(?:\s*VND)?\s*(?:So du:?\s*[\d.,]+(?:\s*VND)?)?\s*([\s\S]*)/i)).filter(Boolean).map(m => `+${m[1]} ${m[2].replace(/Sao chep/gi, ' ').replace(/\s+/g, ' ').trim()}`).join('\n');
 }
+// khoản này sổ đã có chưa: cùng em cùng số tiền, cùng nội dung cùng số tiền, hoặc khoản cô tự ghi (không có nội dung) cho em có tên trong nội dung
+const daCo = (nd, tien, ngay, x) => S.thu.some(p => p.kieu === 'ck' && Math.abs(ngayD(p.ngay) - ngayD(ngay)) < 2.6e8 && (x && p.hs === x.hs && p.tien === tien || giongNd(p, nd, tien) || (!p.nd && p.tien === tien && hs(p.hs) && ` ${chuNd(nd)} `.includes(` ${chuNd(hs(p.hs).ten)} `))));
+const giongNd = (p, nd, tien) => { const a = chuNd(p.nd), b = chuNd(nd), g = p.id.split('-')[0]; return a.length > 5 && (b.includes(a) || (b.length > 5 && a.includes(b))) && cong(S.thu.filter(q => q.id.split('-')[0] === g)) === tien; };
 function docSaoKe(t) {
   return gomKhoan(t).split(/\n+/).map(x => x.trim()).filter(Boolean).map(d => {
-    const k = khongDau(d).toUpperCase(), i = k.search(/TM ?\d{3,4}/), nd = i < 0 ? d : k.slice(i), so = [...(i < 0 ? d : d.slice(0, i)).matchAll(/(?:^|[^\d.,/])([+-])?\s*(\d{1,3}(?:[.,]\d{3})+|\d{5,8})(?![\d/])/g)].map(m => ({ dau: m[1], v: +m[2].replace(/\D/g, '') })), s = so.find(x => x.dau === '+') || so.find(x => x.dau !== '-' && x.v >= 10000);
-    if (!s || !s.v) return null; const n = d.match(/(\d{1,2})[/-](\d{1,2})[/-](\d{4})/), ngay = n ? `${n[3]}-${haiSo(n[2])}-${haiSo(n[1])}` : HOM_NAY, x = docNoiDung(S, d, HOM_NAY);
-    return { nd, tien: s.v, trung: !!x && S.thu.some(p => p.hs === x.hs && p.tien === s.v && p.kieu === 'ck' && Math.abs(ngayD(p.ngay) - ngayD(ngay)) < 2.6e8), p: taoKhoan(S, { id: 'p' + uid(), ngay, gio: (d.match(/\b(\d{1,2}:\d{2})\b/) || [''])[0], tien: s.v, nd, luc: 0 }) };
+    let nd; const k = khongDau(d).toUpperCase(), i = k.search(/TM ?\d{3,4}/), so = [...(i < 0 ? d : d.slice(0, i)).matchAll(/(?:^|[^\d.,/])([+-])?\s*(\d{1,3}(?:[.,]\d{3})+|\d{5,8})(?![\d/])/g)].map(m => ({ dau: m[1], v: +m[2].replace(/\D/g, '') })), s = so.find(x => x.dau === '+') || so.find(x => x.dau !== '-' && x.v >= 10000);
+    nd = k.slice(i); if (!s || !s.v) return null; const n = d.match(/(\d{1,2})[/-](\d{1,2})[/-](\d{4})/), ngay = n ? `${n[3]}-${haiSo(n[2])}-${haiSo(n[1])}` : HOM_NAY, x = docNoiDung(S, d, HOM_NAY);
+    if (i < 0) nd = d.replace(n ? n[0] : '\0', ' ').replace(/[+]?\s*\d{1,3}(?:[.,]\d{3})+(?:\s*(?:VND|đ)(?![a-zà-ỹ]))?/gi, ' ').replace(/\s+/g, ' ').replace(/^[\s;,|:-]+|[\s;,|:-]+$/g, '') || d;
+    return { nd, tien: s.v, trung: daCo(nd, s.v, ngay, x), p: taoKhoan(S, { id: 'p' + uid(), ngay, gio: (d.match(/\b(\d{1,2}:\d{2})\b/) || [''])[0], tien: s.v, nd, luc: 0 }) };
   }).filter(Boolean);
 }
 
@@ -351,7 +406,7 @@ const A = {
   buoibu: k => mo('buoibu', { k, fngay: V.ym === THANG ? HOM_NAY : V.ym + '-01', fs: lop(k).lich[0]?.s || '18:00', fe: lop(k).lich[0]?.e || '20:00' }),
   luubu: () => { const F = V.F; if (!F.fngay) return; if (buoiThang(S, F.k, F.fngay.slice(0, 7)).some(x => x.ngay === F.fngay)) return bao(`Ngày ${ngayGon(F.fngay)} lớp đã có buổi học.`); ghi(`${ma(F.k)}: thêm buổi bù ${ngayGon(F.fngay)}`, () => { S.bu.push({ id: 'b' + uid(), lop: F.k, ngay: F.fngay, s: F.fs, e: F.fe }); }); },
   them: () => mo('them'), dong: () => { V.mo = null; veT(); },
-  hs: k => { if (!hs(k)) return; V.q = ''; $('#timhs').value = ''; if (!(V.muc === 'phi' || V.lop)) V.ym = THANG; mo('hs', { id: k }); },
+  hs: k => { if (!hs(k)) return; V.q = ''; $('#timhs').value = ''; if (!(V.muc === 'phi' || V.lop)) V.ym = kyThu(); mo('hs', { id: k }); },
   themhs: k => mo('themhs', { ften: '', lop: k ? [k] : [], ftu: HOM_NAY }), chonlop: k => { const l = V.F.lop; l.includes(k) ? l.splice(l.indexOf(k), 1) : l.push(k); veT(); },
   luuhs: () => { const t = tenMoi(), F = V.F; themNhieu(t, F.lop, F.ftu, `Đã thêm ${t.length} học sinh vào ${F.lop.map(ma).join(', ')}`); },
   emkhac: () => { const t = V.trung; if (!t) return; A.hoantac(); V.trung = null; ghi(`Đã thêm ${t.ds.length > 1 ? t.ds.length + ' học sinh' : t.ds[0]}`, () => t.ds.forEach(x => themEm(x, t.ids, t.tu, true)), true); },
@@ -379,10 +434,15 @@ const A = {
   sangthang: k => ghi('Đã chuyển sang tháng sau', () => { const p = boXem(k); p.muc = p.muc.map(m => ({ ...m, ym: congThang(m.ym, 1) })); }),
   xoakhoan: k => ghi('Đã xoá khoản tiền', () => { S.thu = S.thu.filter(p => p.id !== k); }), khoan: k => mo('khoan', { id: k }),
   gan: k => mo('gan', { id: k, fgan: '' }), ghitay: () => mo('gan', { id: null, fgan: '' }),
-  ganxong: k => { const [h, id, ym] = k.split('|'), i = V.F.id; ghi(`Đã ghi cho ${hs(h).ten}`, () => { const p = boXem(i); Object.assign(p, { hs: null, lop: null, muc: [] }); const s = soBuoi(S, hs(h), id, ym), n = Math.min(s.con, Math.floor(p.tien / s.phi)); Object.assign(p, { hs: h, lop: id, muc: [{ ym, n }] }); if (n * s.phi !== p.tien) p.xem = 'tien'; }); },
+  ganxong: k => A.gannhanh(V.F.id + '|' + k), gannhanh: k => { const [i, h, ds] = k.split('|'); ghi(`Đã ghi cho ${hs(h).ten}`, () => ganTien(i, hs(h), ds.split('+').map(o => o.split('~')))); const p = S.thu.find(p => p.id === i); if (p.xem === 'tien' && hs(p.hs) && duTien(p) >= 1e5) mo('conlai', { id: i }); }, // khoản lớn hơn học phí: hỏi luôn phần còn lại
+  nhantm: k => { const [h, ds] = k.split('|'), x = hs(h), c = [...conDong(x), ...conDong(x, congThang(kyThu(), 1))], r = ds.split('+').map(o => o.split('~')).map(([id, ym]) => c.find(o => o.id === id && o.ym === ym)).filter(Boolean); if (r.length) ghi(`Đã nhận tiền mặt ${vnd(cong(r))}, ${x.ten}`, () => r.forEach(o => S.thu.push({ id: 'p' + uid(), hs: h, lop: o.id, muc: o.muc.map(({ ym, n }) => ({ ym, n })), tien: o.tien, ngay: HOM_NAY, gio: gioNay(), kieu: 'tm', nd: '', luc: 0 }))); },
+  // một khoản đóng cho nhiều em: phần còn lại thành khoản riêng rồi chọn tiếp
+  chiatiep: k => { const i = `${k}-${uid()}`; ghi('Đã tách phần còn lại', () => { const p = boXem(k), du = duTien(p); p.tien -= du; S.thu.push({ ...p, id: i, hs: null, lop: null, muc: [], tien: du, xem: 'ai' }); }); mo('gan', { id: i, fgan: '' }); },
+  loai: k => { const p = S.thu.find(p => p.id === k); if (p) ghi(`Đã loại ${vnd(p.tien)} khỏi tiền về`, () => { Object.assign(boXem(k), { hs: null, lop: null, muc: [], bo: 1 }); }); },
+  dualai: k => ghi('Đã đưa lại khoản tiền', () => { const p = S.thu.find(p => p.id === k); delete p.bo; p.xem = 'ai'; }),
   saoke: () => mo('saoke', { fsk: '' }), docsaoke: () => { V.F.r = docSaoKe(V.F.fsk || ''); veT(); },
   ghisaoke: () => { const r = V.F.r.filter(o => !o.trung); ghi(`Đã ghi ${r.length} khoản`, () => r.forEach(o => S.thu.push(...taoKhoan(S, { ...o.p[0], nd: o.nd, tien: o.tien })))); di('tien'); bao(`Đã ghi ${r.length} khoản`, true); },
-  guizalo: k => { const cs = lopMo(); if (!cs.length) return; const id = k || (cs.find(c => !S.gui[V.ym + '|' + c.id]) || cs[0]).id; if (!V.lop && V.muc !== 'phi') V.ym = THANG; mo('zalo', { id, moi: V.F.moi && V.F.id === id }); },
+  guizalo: k => { const cs = lopMo(); if (!cs.length) return; if (!V.lop && V.muc !== 'phi') V.ym = kyThu(); const id = k || (cs.find(c => !S.gui[V.ym + '|' + c.id]) || cs[0]).id; mo('zalo', { id, moi: V.F.moi && V.F.id === id }); },
   // chia sẻ kèm ảnh QR; tin nhắn luôn được chép sẵn vì có máy Zalo chỉ nhận ảnh
   guiqua: () => { const id = V.F.id, t = tinNhan(id, V.ym), tep = ANH[id].tep, chep = saoChep(t, () => {}), gui = tep && navigator.canShare && navigator.canShare({ files: [tep] }) && matchMedia('(pointer: coarse)').matches;
     const xong = loi => { daGui(id); V.F.da = loi; veT(); };
@@ -466,7 +526,7 @@ const catPhien = () => { if ('caches' in window && V.may && V.may.baoMay) caches
 
 /* ---------- link cập nhật sổ: quan-ly.html#sua=<danh sách thay đổi>, gửi riêng cho cô, không nằm trong kho ---------- */
 // mỗi việc: ['ten', mã, tên mới] ['them', lớp, tên, từ ngày] (luôn là học sinh mới, dù trùng tên em lớp khác; thêm mã ở cuối thì không tính em đó là trùng) ['bot', mã, lớp, từ ngày] ['tach', mã, lớp, từ ngày, tên mới nếu có] ['dong', mã, lớp, [các tháng đã đóng]] (phụ huynh chuyển ngoài link) ['phi', mã, lớp, tháng, tiền] ['vang', mã, lớp, ngày] ['nghi', lớp, tháng, lý do, ngày nếu biết]
-// ['so', lớp, tháng hoặc [tháng gộp, tháng thu], số buổi thực học, lý do nghỉ, [ngày nghỉ nếu biết]] ['vao', mã, lớp, từ ngày] ['hoc', mã, lớp] (bỏ ghi thôi học) ['gio', lớp, giờ vào, giờ ra, từ ngày] ['gia', lớp, tháng, tiền]; thêm '?' ở đầu là việc phải xác nhận, chọn mới sửa
+// ['so', lớp, tháng hoặc [tháng gộp, tháng thu], số buổi thực học, lý do nghỉ, [ngày nghỉ nếu biết]] ['vao', mã, lớp, từ ngày] ['hoc', mã, lớp] (bỏ ghi thôi học) ['gio', lớp, giờ vào, giờ ra, từ ngày] ['gia', lớp, tháng, tiền] ['ve', ngày, giờ, tiền, nội dung] (khoản tiền về chưa vào sổ); thêm '?' ở đầu là việc phải xác nhận, chọn mới sửa
 // chỉ sửa được học sinh và buổi học; việc nào sổ đã có thì bỏ qua, nên mở lại link nhiều lần không ghi thừa
 const docSua = c => { try { const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0)))); return Array.isArray(j) && j.every(Array.isArray) ? j : null; } catch (e) { return null; } };
 const noiVa = a => a.join(', ').replace(/, ([^,]*)$/, ' và $1');
@@ -485,6 +545,7 @@ const VIEC_SUA = {
     const tien = muc.reduce((a, o) => a + o.n * o.phi, 0), ve = S.thu.filter(p => p.xem && !hs(p.hs)).slice(-8).reverse(), tu = khongDau(x.ten).toUpperCase(), khopTen = ve.filter(p => (' ' + khongDau(p.nd).toUpperCase().replace(/[^A-Z0-9]+/g, ' ') + ' ').includes(` ${tu} `)), c0 = ((V.F || {}).chon || {})[i], c = c0 != null ? c0 : khopTen.length === 1 ? khopTen[0].id : '';
     return { t: x.ten, n: `Đã đóng ${noiVa(muc.map(o => `tháng ${+o.ym.slice(5)}`))}, ${tenLop(lop(id))}: ${vnd(tien)}`, n2: ve.length && !c ? 'Chọn khoản tiền về của học sinh này nếu có' : '', chon: ve.length ? ve.map(p => p.id) : null, nhan: k => { const p = ve.find(p => p.id === k); return `${vnd(p.tien)}, ${[p.gio, ngayGon(p.ngay)].filter(Boolean).join(' ')}`; }, c, bo: 1,
       lam: () => { const o = { hs: x.id, lop: id, muc: muc.map(({ ym, n }) => ({ ym, n })) }; if (c && S.thu.some(p => p.id === c)) Object.assign(boXem(c), o); else S.thu.push({ id: 'p' + uid(), ...o, tien, ngay: HOM_NAY, gio: gioNay(), kieu: 'ck', nd: '', luc: 0 }); } }; },
+  ve: ([ngay, gio, tien, nd]) => !daCo(nd, tien, ngay, docNoiDung(S, nd, ngay)) && { t: vnd(tien), n: `Tiền về ${[gio, ngayGon(ngay)].filter(Boolean).join(', ')}: ${nd}`, lam: () => S.thu.push(...taoKhoan(S, { id: 'p' + uid(), ngay, gio, tien, nd, luc: 0 })) },
   bot: ([m, id, tu]) => { const x = trongLop(S, id).find(o => o.ma === m); return x && { t: x.ten, n: `Thôi học ${tenLop(lop(id))} từ ${ngayGon(tu)}`, lam: () => { x.thoi = { ...x.thoi, [id]: tu }; } }; },
   phi: ([m, id, ym, v]) => { const x = trongLop(S, id).find(o => o.ma === m); return x && phiCua(S, x, id, ym) !== v && { t: x.ten, n: `Học phí ${vnd(v)}/buổi, ${tenLop(lop(id))}, từ tháng ${+ym.slice(5)}`, lam: () => datPhi(x, id, ym, v) }; },
   vang: ([m, id, n]) => { const x = trongLop(S, id).find(o => o.ma === m), k = x && `${x.id}|${id}|${n}`; return x && !S.vang[k] && { t: x.ten, n: `Nghỉ buổi ${ngayGon(n)}, ${tenLop(lop(id))}`, lam: () => { S.vang[k] = 1; } }; },
@@ -515,7 +576,7 @@ A.bosua = () => { delete K.sua; V.suaF = null; luuKho(); veT(); };
 function khiDoi(td) {
   const moi = td.filter(t => t.b === 'thu' && t.v && t.v.kieu === 'ck' && t.v.luc > Date.now() - 6e5 && t.v.luc > (K.bao || 0)).map(t => t.v); veT(); if (!moi.length) return;
   K.bao = Math.max(...moi.map(p => p.luc)); const p = moi[moi.length - 1], x = hs(p.hs), e = document.createElement('button'); e.className = 'bao';
-  e.innerHTML = `<img src="icons/icon-192.png" alt="" width="38" height="38"><span><b>+${vnd(p.tien)}</b>${x ? `${esc(x.ten)}, ${tenLop(lop(p.lop))}<br>${hoa(mucChu(p))}` : 'Chưa rõ học sinh'}</span>`;
+  e.innerHTML = `<img src="icons/icon-192.png" alt="" width="38" height="38"><span><b>+${vnd(p.tien)}</b>${x ? `${esc(x.ten)}, ${tenLop(lop(p.lop))}<br>${hoa(mucChu(p))}` : `Cần xác định<br>${esc(p.nd.slice(0, 60))}`}</span>`;
   e.onclick = () => { e.remove(); di('tien'); }; $$('.bao').forEach(o => o.remove()); T.append(e); setTimeout(() => e.remove(), 9000);
 }
 
@@ -526,7 +587,7 @@ T.addEventListener('change', e => { const i = e.target, f = i.dataset.f || ''; i
 T.addEventListener('submit', e => { e.preventDefault(); const f = e.target; if (f.dataset.f === 'dn') return dangNhap(); if (f.dataset.f === 'themnhanh') { const i = $('input', f), t = i.value.trim().replace(/\s+/g, ' '); if (!t) return; i.value = ''; themNhieu([t], [f.dataset.k], V.ym < THANG ? V.ym + '-01' : HOM_NAY, `Đã thêm ${t}`); $('#themnhanh')?.focus(); } });
 T.addEventListener('keydown', e => { if (e.key === 'Escape') { if (V.q) { V.q = ''; $('#timhs').value = ''; veTim(); } else if (V.mo) A.dong(); } });
 let CAI = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); CAI = e; }); addEventListener('appinstalled', () => { CAI = null; A.ancai(); });
-const tinhGiac = () => { if (document.visibilityState !== 'visible') return; if (sangNgay()) { V.ngay = HOM_NAY; V.ym = THANG; veT(); } dongBo(); };
+const tinhGiac = () => { if (document.visibilityState !== 'visible') return; if (sangNgay()) { V.ngay = HOM_NAY; V.ym = V.muc === 'phi' ? kyThu() : THANG; veT(); } dongBo(); };
 document.addEventListener('visibilitychange', tinhGiac); addEventListener('online', () => dongBo()); setInterval(tinhGiac, 30000);
 const theoDuong = () => { const h = location.hash.slice(1); if (h.startsWith('sua=')) { history.replaceState(null, '', location.pathname); const j = docSua(h.slice(4)); if (j) { K.sua = j; V.suaF = null; luuKho(); } return j ? (veT(), hienSua()) : bao('Link cập nhật bị thiếu ký tự. Cô mở lại link được gửi.'); } const k = { 'diem-danh': 'dd', 'thu-hoc-phi': 'phi', 'tien-ve': 'tien', 'cai-dat': 'cai' }[h]; if (k) { di(k); history.replaceState(null, '', location.pathname + location.search); } }; addEventListener('hashchange', theoDuong);
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'co-tin') dongBo(); }); }

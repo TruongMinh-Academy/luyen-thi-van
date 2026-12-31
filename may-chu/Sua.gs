@@ -1,5 +1,5 @@
-/* Phần bổ sung cho Mã.gs. Mỗi lớp chỉ mở được bằng link có chìa khoá riêng; đăng nhập bằng cách chọn tên; lớp thu gộp hai tháng. */
-(function (cu, cuGhi) {
+/* Phần bổ sung cho Mã.gs. Mỗi lớp chỉ mở được bằng link có chìa khoá riêng; đăng nhập bằng cách chọn tên; lớp thu gộp hai tháng; ghi mọi khoản tiền vào. */
+(function (cu, cuGhi, cuDoc) {
   var EMAIL_CO = '@@CO@@'; // chỉ điền trong Apps Script, không ghi vào kho công khai
   function themTen() { // ghi tên Admin và Cô Thảo vào tab NguoiDung, chỉ một lần
     if (bi_('VAI_2') || EMAIL_CO.indexOf('@@') === 0) return;
@@ -30,4 +30,12 @@
     var S; td.forEach(function (t) { if (t.b !== 'lop' || !t.v) return; S = S || so_(); var c = S.lop.filter(function (x) { return x.id === t.k; })[0]; if (c && c.k) t.v.k = c.k; });
     return cuGhi(td, ai);
   };
-})(xuLy_, ghi_);
+  docThu_ = function (chu) { // app Techcombank: nội dung đứng sau số dư, không có nhãn
+    var r = cuDoc(chu), s = r && !r.nd && khongDau(chu).toUpperCase().match(/SO DU ?:? ?(?:VND ?)?[\d.,]+(?: ?(?:VND|D)\b)?[\s.,;]*([\s\S]+)/);
+    if (s) r.nd = s[1].replace(/\s+/g, ' ').trim().slice(0, 160); return r;
+  };
+  tienVe_ = function (S, r, id, g, td, tin) { // tài khoản chỉ nhận học phí: khoản nào cũng ghi, chưa rõ của học sinh nào thì vào mục Cần xác định
+    taoKhoan(S, { id: id, ngay: ngayS(g), gio: haiSo(g.getHours()) + ':' + haiSo(g.getMinutes()), tien: r.tien, nd: r.nd, luc: Date.now() }).forEach(function (p) { S.thu.push(p); td.push({ b: 'thu', k: p.id, v: p }); });
+    tin.push(tinTien_(S, S.thu[S.thu.length - 1], r.tien)); return 'Đã ghi';
+  };
+})(xuLy_, ghi_, docThu_);

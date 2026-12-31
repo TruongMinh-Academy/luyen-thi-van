@@ -39,5 +39,5 @@ Nếu ngân hàng gửi được email: thêm lại dịch vụ Gmail và quyề
 - Trang phụ huynh hiện tháng cô gửi tin gần nhất. Mặc định số buổi cao nhất còn phải đóng, chỉ giảm được; đóng bù mặc định 0.
 - Lời với phụ huynh nhẹ nhàng, lễ độ. Không viết "Cô sẽ xem lại", không so số buổi các bác chọn với sổ, không nhắc lỗi, không giục, không dùng chữ "nợ". Tin Zalo không nhắc đóng bù. Chênh lệch chỉ hiện ở mục "Cần xem" của cô.
 - Câu chữ mới phải qua ChatGPT soát. Từ thống nhất: link, QR, app, chép, đóng bù, thôi học, tiền về, cần xem, báo nghỉ, Thu học phí.
-- Khoản tiền vào không liên quan học phí thì không ghi vào sổ; nhật ký không lưu số dư.
+- Tài khoản chỉ nhận học phí (chốt 31/12/2026): mọi khoản tiền vào đều ghi vào sổ. Khoản chưa biết của học sinh nào có `xem: "ai"`, nằm ở Tiền về ▸ Cần xác định (màu cam) cho tới khi cô chọn học sinh; khoản không phải học phí có `bo: 1`, nằm ở Đã loại, không tính vào đâu. Nhật ký không lưu số dư.
 - Đổi tệp `.js`, `.css` ⇒ tăng `?v=` ở `index.html`, `quan-ly.html`.

@@ -132,9 +132,7 @@ function ghi_(td, ai) { // gọi trong khoa_
 }
 
 /* ---------- email báo có ---------- */
-// chỉ tìm thư của ngân hàng; khoản không liên quan học phí thì bỏ qua, không ghi vào sổ
-// không dò riêng chữ VAN: trùng tên đệm (NGUYEN VAN A chuyen tien), sẽ ghi nhầm khoản riêng của gia đình vào sổ
-var TU_KHOA = /\bTM ?\d{3}|HOC ?PHI|\bHP\b|\bHOC\b|\b(?:MON|TIEN|PHI) VAN\b|\bLOP\b/;
+// chỉ tìm thư của ngân hàng. Tài khoản chỉ dùng để nhận học phí (người dùng chốt 31/12/2026) nên mọi khoản tiền vào đều ghi; chưa rõ của học sinh nào thì vào mục Cần xác định
 function chuThu_(m) {
   var html = '', chu = ''; (function di(p) { if (!p) return; if (p.body && p.body.data) { var t = Utilities.newBlob(typeof p.body.data === 'string' ? Utilities.base64DecodeWebSafe(p.body.data) : p.body.data).getDataAsString('UTF-8'); if (p.mimeType === 'text/html') html += t; else if (p.mimeType === 'text/plain') chu += t; } (p.parts || []).forEach(di); })(m.payload);
   return (chu.trim() || html).replace(/<(style|script)[\s\S]*?<\/\1>/gi, ' ').replace(/<br\s*\/?>|<\/(p|div|tr|td|th|li|h\d)>/gi, '\n').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&#(\d+);/g, function (a, n) { return String.fromCharCode(n); }).replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n[ \n]*/g, '\n').trim();
@@ -144,7 +142,8 @@ function docThu_(chu) { // ⇒ { tien, nd } khi là tiền vào, null khi không
   if (!m && /GHI CO|BAO CO|TIEN VAO|NHAN DUOC|NHAN TIEN|(?:VUA|DA) NHAN|DUOC CONG|CREDIT|RECEIVED/.test(k) && !/GHI NO|TIEN RA|CHUYEN THANH CONG|DEBIT/.test(k)) m = k.match(new RegExp('(?:NHAN|SO TIEN|AMOUNT|PHAT SINH|GIAO DICH|PS|VND)[^\\d+\\-\\n]{0,30}\\n?[^\\d\\-\\n]{0,10}' + so));
   if (m) tien = +m[1].replace(/\D/g, ''); if (!tien) return null;
   var n = k.match(/(?:NOI DUNG(?: GIAO DICH| CHUYEN KHOAN| THANH TOAN)?|DIEN GIAI|DESCRIPTION|DETAILS?|REMARKS?|\bND)\b[ :.\n]*([^\n]+)/), t = k.match(/TM ?\d{3,4}[^\n]*/);
-  return { tien: tien, nd: (t ? t[0] : n ? n[1] : '').trim().slice(0, 120) };
+  var s = k.match(/SO DU ?:? ?(?:VND ?)?[\d.,]+(?: ?(?:VND|D)\b)?[\s.,;]*([\s\S]+)/); // app Techcombank: nội dung đứng sau số dư, không có nhãn
+  return { tien: tien, nd: (t ? t[0] : n ? n[1] : s ? s[1].replace(/\s+/g, ' ') : '').trim().slice(0, 160) };
 }
 function quetMail_(ep) { // true = có khoản mới. Phụ huynh đang chờ cũng gọi, tối đa 10 giây một lần
   var c = CacheService.getScriptCache(); if (!ep && c.get('quet')) return false; c.put('quet', '1', 10); if (typeof Gmail === 'undefined' || bi_('BAO_LUC')) return false; // điện thoại đã báo thì thôi đọc email, tránh ghi hai lần
@@ -164,7 +163,6 @@ function quetMail_(ep) { // true = có khoản mới. Phụ huynh đang chờ c�
   } finally { l.releaseLock(); }
 }
 function tienVe_(S, r, id, g, td, tin) { // thêm khoản vào td, tin; trả về dòng nhật ký
-  if (!docNoiDung(S, r.nd, ngayS(g)) && !TU_KHOA.test(r.nd)) return 'Khoản khác, không ghi vào sổ';
   taoKhoan(S, { id: id, ngay: ngayS(g), gio: haiSo(g.getHours()) + ':' + haiSo(g.getMinutes()), tien: r.tien, nd: r.nd, luc: Date.now() }).forEach(function (p) { S.thu.push(p); td.push({ b: 'thu', k: p.id, v: p }); });
   tin.push(tinTien_(S, S.thu[S.thu.length - 1], r.tien)); return 'Đã ghi';
 }
