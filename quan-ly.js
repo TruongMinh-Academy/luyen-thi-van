@@ -393,7 +393,7 @@ const A = {
   xung: k => { const c = JSON.parse(JSON.stringify(S)); S.cd.xung = k; xepHang(soSanh(c, S)); veT(); }, qrlop: k => mo('qrlop', { id: k }), cheplink: k => saoChep(linkLop(k), () => bao(`Đã chép link lớp ${ma(k)}`)),
   copybang: k => { const d = bangPhi(k); saoChep(d.map(r => r.join('\t')).join('\n'), () => bao(`Đã chép ${d.length - 1} dòng. Dán vào Excel hoặc Google Sheet.`)); },
   taibang: k => { const d = bangPhi(k); taiTep(new Blob(['\ufeff' + d.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n')], { type: 'text/csv' }), `Hoc-phi-${V.ym}${k ? '-' + ma(k) : ''}.csv`); bao('Đã tải bảng học phí'); },
-  linkrieng: k => { const [h, id] = k.split('|'); saoChep(`${linkLop(id)}&con=${hs(h).ma}`, () => bao(`Đã chép link của ${hs(h).ten}`)); },
+  linkrieng: k => { const [h, id] = k.split('|'), c = lop(id); if (V.ym > (c.thu || '')) { const cu = JSON.parse(JSON.stringify(S)); c.thu = V.ym; xepHang(soSanh(cu, S)); } /* trang phụ huynh mở đúng tháng đang xem */ saoChep(`${linkLop(id)}&con=${hs(h).ma}`, () => bao(`Đã chép link của ${hs(h).ten}`)); },
   xemph: k => { luuKho(); window.open(`${GOC}?lop=${ma(k)}&xem=${V.ym}`, '_blank'); },
   hoantac: () => { if (!truoc) return; giuKhoa(truoc.td.filter(t => t.b === 'lop' && t.v).map(t => t.v)); apDung(S, truoc.td); xepHang(truoc.td); truoc = null; veT(); bao('Đã hoàn tác'); },
   // cài đặt
@@ -465,14 +465,16 @@ const hoiMay = async () => { if (!MC || !K.tk) return; const s = 'serviceWorker'
 const catPhien = () => { if ('caches' in window && V.may && V.may.baoMay) caches.open('lop-van-phien').then(c => c.put('phien', new Response(JSON.stringify({ mayChu: new URL(MC, location.href).href, tk: K.tk, may: V.may.may })))).catch(() => {}); };
 
 /* ---------- link cập nhật sổ: quan-ly.html#sua=<danh sách thay đổi>, gửi riêng cho cô, không nằm trong kho ---------- */
-// mỗi việc: ['ten', mã, tên mới] ['them', lớp, tên, từ ngày] (luôn là học sinh mới, dù trùng tên em lớp khác) ['bot', mã, lớp, từ ngày] ['tach', mã, lớp, từ ngày] ['phi', mã, lớp, tháng, tiền] ['vang', mã, lớp, ngày] ['nghi', lớp, tháng, lý do, ngày nếu biết]
-// ['so', lớp, tháng hoặc [tháng gộp, tháng thu], số buổi thực học, lý do nghỉ] ['gio', lớp, giờ vào, giờ ra, từ ngày] ['gia', lớp, tháng, tiền]; thêm '?' ở đầu là việc phải xác nhận, chọn mới sửa
+// mỗi việc: ['ten', mã, tên mới] ['them', lớp, tên, từ ngày] (luôn là học sinh mới, dù trùng tên em lớp khác; thêm mã ở cuối thì không tính em đó là trùng) ['bot', mã, lớp, từ ngày] ['tach', mã, lớp, từ ngày] ['phi', mã, lớp, tháng, tiền] ['vang', mã, lớp, ngày] ['nghi', lớp, tháng, lý do, ngày nếu biết]
+// ['so', lớp, tháng hoặc [tháng gộp, tháng thu], số buổi thực học, lý do nghỉ, [ngày nghỉ nếu biết]] ['vao', mã, lớp, từ ngày] ['hoc', mã, lớp] (bỏ ghi thôi học) ['gio', lớp, giờ vào, giờ ra, từ ngày] ['gia', lớp, tháng, tiền]; thêm '?' ở đầu là việc phải xác nhận, chọn mới sửa
 // chỉ sửa được học sinh và buổi học; việc nào sổ đã có thì bỏ qua, nên mở lại link nhiều lần không ghi thừa
 const docSua = c => { try { const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0)))); return Array.isArray(j) && j.every(Array.isArray) ? j : null; } catch (e) { return null; } };
 const noiVa = a => a.join(', ').replace(/, ([^,]*)$/, ' và $1');
 const VIEC_SUA = {
   ten: ([ma, ten]) => { const x = S.hs.find(o => o.ma === ma); return x && x.ten !== ten && { t: x.ten, n: `Đổi tên thành ${ten}`, lam: () => { x.ten = ten; } }; },
-  them: ([id, ten, tu]) => lop(id) && !trongLop(S, id).some(x => x.ten.toLowerCase() === ten.toLowerCase()) && { t: ten, n: `Thêm vào ${tenLop(lop(id))}, học từ ${ngayGon(tu)}`, lam: () => themEm(ten, [id], tu, 1) },
+  them: ([id, ten, tu, tru]) => lop(id) && !trongLop(S, id).some(x => x.ma !== tru && x.ten.toLowerCase() === ten.toLowerCase()) && { t: ten, n: `Thêm vào ${tenLop(lop(id))}, học từ ${ngayGon(tu)}`, lam: () => themEm(ten, [id], tu, 1) },
+  vao: ([m, id, tu]) => { const x = S.hs.find(o => o.ma === m); return x && lop(id) && !x.lop.includes(id) && { t: x.ten, n: `Thêm vào ${tenLop(lop(id))}, học từ ${ngayGon(tu)}`, lam: () => { x.lop.push(id); x.tu = { ...x.tu, [id]: tu }; } }; },
+  hoc: ([m, id]) => { const x = S.hs.find(o => o.ma === m); return x && (x.thoi || {})[id] && { t: x.ten, n: `Vẫn học ${tenLop(lop(id))}`, lam: () => { x.thoi = { ...x.thoi }; delete x.thoi[id]; } }; },
   // hai em trùng tên bị ghi thành một: tách lớp này ra thành học sinh riêng, mang theo buổi nghỉ và khoản đã đóng của lớp
   tach: ([m, id, tu]) => { const x = trongLop(S, id).find(o => o.ma === m); return x && x.lop.length > 1 && { t: x.ten, n: `Tách riêng học sinh ${tenLop(lop(id))}`, lam: () => {
     x.lop = x.lop.filter(i => i !== id); x.tu = { ...x.tu }; delete x.tu[id]; themEm(x.ten, [id], tu, 1); const y = S.hs[S.hs.length - 1];
@@ -483,8 +485,8 @@ const VIEC_SUA = {
   vang: ([m, id, n]) => { const x = trongLop(S, id).find(o => o.ma === m), k = x && `${x.id}|${id}|${n}`; return x && !S.vang[k] && { t: x.ten, n: `Nghỉ buổi ${ngayGon(n)}, ${tenLop(lop(id))}`, lam: () => { S.vang[k] = 1; } }; },
   nghi: ([id, ym, ly, n], i) => { const b = lop(id) ? buoiThang(S, id, ym) : [], co = b.filter(o => !o.nghi); if (!co.length || (n ? !co.some(o => o.ngay === n) : co.length < b.length)) return null;
     const c = n || ((V.F || {}).chon || {})[i]; return { t: `${hoa(tenLop(lop(id)))} nghỉ 1 buổi trong tháng ${+ym.slice(5)}`, n: n ? `Ngày ${ngayGon(n)}` : 'Chọn ngày lớp nghỉ', chon: n ? null : co.map(o => o.ngay), c, thieu: !c && ma(id), lam: () => { S.nghiLop[`${id}|${c}`] = ly; } }; },
-  so: ([id, yms, n, ly], i) => { const c = lop(id); if (!c) return null; yms = [].concat(yms); const [g, y] = yms.length > 1 ? yms : ['', yms[0]], b = yms.flatMap(ym => buoiThang(S, id, ym)), cu = b.filter(o => o.nghi).map(o => o.ngay); if (b.length - cu.length === n && thangGop(c, y) === g) return null;
-    const ch = (((V.F || {}).chon || {})[i] || cu).filter(d => b.some(o => o.ngay === d)), du = b.length - n - ch.length;
+  so: ([id, yms, n, ly, ngay], i) => { const c = lop(id); if (!c) return null; yms = [].concat(yms); const [g, y] = yms.length > 1 ? yms : ['', yms[0]], b = yms.flatMap(ym => buoiThang(S, id, ym)), cu = b.filter(o => o.nghi).map(o => o.ngay); if (b.length - cu.length === n && thangGop(c, y) === g && (!ngay || ngay.join() === cu.join())) return null;
+    const ch = (((V.F || {}).chon || {})[i] || ngay || cu).filter(d => b.some(o => o.ngay === d)), du = b.length - n - ch.length;
     return { t: hoa(tenLop(c)), n: g ? `Thu gộp tháng ${+g.slice(5)} và tháng ${+y.slice(5)}, tổng ${n} buổi` : `Tháng ${+y.slice(5)}, ${n} buổi`, n2: du > 0 ? `Chọn ${du === 1 ? '' : du + ' '}ngày lớp nghỉ` : du < 0 ? `Bỏ chọn ${-du} ngày` : ch.length ? `Lớp nghỉ ngày ${noiVa(ch.map(ngayGon))}` : '', chon: b.map(o => o.ngay), c: ch, toi: b.length - n, thieu: du && ma(id),
       lam: () => { for (const o of b) { const k = `${id}|${o.ngay}`; if (!ch.includes(o.ngay)) delete S.nghiLop[k]; else if (!S.nghiLop[k]) S.nghiLop[k] = ly || 'Lý do khác'; } if (g) c.gop = { ...c.gop, [y]: g }; } }; },
   gio: ([id, s, e, tu]) => { const c = lop(id), l = c && c.lich; return l && l.length === 1 && (l[0].s !== s || l[0].e !== e) && { t: hoa(tenLop(c)), n: `Giờ học mới từ ${s} đến ${e}, áp dụng từ ${ngayGon(tu)}`, lam: () => datLich(c, [{ ...l[0], s, e }], tu) }; },
