@@ -1,12 +1,12 @@
-/* TRANG PHỤ HUYNH: link cố định của lớp ⇒ chọn tên con ⇒ số buổi ⇒ mã QR chuyển khoản riêng.
-   Máy nhớ con đã chọn; mã của con nằm trong địa chỉ trang (?lop=12T4&con=TM045) nên lưu ra màn hình chính là lưu đúng trang của con. */
+/* TRANG PHỤ HUYNH: link cố định của lớp (?lop=<mã lớp>-<chìa khoá>) ⇒ chọn tên con ⇒ số buổi ⇒ mã QR chuyển khoản riêng.
+   Máy nhớ con đã chọn; mã của con nằm trong địa chỉ trang (?lop=12T4-XXXXXX&con=TM045) nên lưu ra màn hình chính là lưu đúng trang của con. */
 const $ = (s, r = document) => r.querySelector(s), P = $('#P'), MC = (window.CAU_HINH || {}).mayChu || '', vnd = tienChu;
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const THU = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], THU_CHU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 const ngayGon = s => +s.slice(8) + '/' + +s.slice(5, 7), thangChu = ym => `tháng ${+ym.slice(5)}/${ym.slice(0, 4)}`;
 const ve = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC = { trai: ve('<path d="M15 5l-7 7 7 7"/>'), phai: ve('<path d="M9 5l7 7-7 7"/>'), tim: ve('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'), xong: ve('<path d="M5 12l5 5L20 7"/>') };
-// tuDien = 1: app được ghi nhận tự điền số tiền + nội dung (dl.vietqr.io). Còn lại chỉ mở app, phụ huynh quét ảnh QR vừa lưu
+// tuDien = 1: app được ghi nhận tự điền số tiền + nội dung (dl.vietqr.io). App nào cũng lưu ảnh QR trước, vì nhiều app đăng nhập xong là quên mất thông tin
 const NH = [['mb', 'MB', 1], ['icb', 'VietinBank', 1], ['bidv', 'BIDV', 1], ['acb', 'ACB', 1], ['ocb', 'OCB', 1], ['tcb', 'Techcombank'], ['vcb', 'Vietcombank'], ['vpb', 'VPBank'], ['tpb', 'TPBank'], ['vba', 'Agribank'], ['khac', 'Ngân hàng khác']];
 const UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), DT = IOS || /Android/i.test(UA), TRONG_APP = /Zalo|FBAN|FBAV|Messenger/i.test(UA), DA_LUU = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
@@ -15,24 +15,26 @@ try { M = { ...M, ...JSON.parse(localStorage.getItem(NHO) || '{}') }; if (!M.nh)
 const nho = () => { try { localStorage.setItem(NHO, JSON.stringify(M)); } catch (e) { /* bỏ qua */ } };
 
 const H = { buoc: 'tai', L: null, con: null, n: 0, bu: {}, moBu: false, moLich: false, q: '', cach: false, loi: '', anh: '', sua: false };
-let Q = {}; const docLink = () => { const p = new URLSearchParams(location.search); Q = { lop: (p.get('lop') || '').toUpperCase(), con: (p.get('con') || location.hash.slice(1)).toUpperCase(), xem: p.get('xem') || '', ds: p.get('ds') }; };
-const duongDan = (lop, con, ds) => location.pathname + '?lop=' + encodeURIComponent(lop) + (con ? '&con=' + con : '') + (ds ? '&ds=1' : '') + (Q.xem ? '&xem=' + Q.xem : '');
+let Q = {}; const docLink = () => { const p = new URLSearchParams(location.search); const [, l, k] = (p.get('lop') || '').toUpperCase().match(/^(.*?)(?:-([A-Z0-9]{6}))?$/) || [, '', '']; Q = { lop: l, k: k || '', con: (p.get('con') || location.hash.slice(1)).toUpperCase(), xem: p.get('xem') || '', ds: p.get('ds') }; };
+const khoaCua = lop => lop === Q.lop && Q.k || (M.con.find(c => c.lop === lop) || {}).k || '';
+const duongDan = (lop, con, ds) => location.pathname + '?lop=' + encodeURIComponent(lop) + (khoaCua(lop) ? '-' + khoaCua(lop) : '') + (con ? '&con=' + con : '') + (ds ? '&ds=1' : '') + (Q.xem ? '&xem=' + Q.xem : '');
 const di = u => { history.pushState(null, '', u); batDau(); };
 
 let NOI = !!MC; // máy chủ có lớp này thì mới chờ báo tiền về
 async function layTrang() {
   if (Q.xem) { const k = JSON.parse(localStorage.getItem('lopvan2') || 'null'); return k && trangLop(k.S, Q.lop, ngayS(new Date()), Q.xem); } // cô xem trước ngay trên máy cô
-  if (MC) { const r = await (await fetch(MC, { method: 'POST', body: JSON.stringify({ viec: 'trang', lop: Q.lop }) })).json(); if (!r.ok && r.code !== 'LOP') throw 0; NOI = r.ok; if (r.ok) return r.trang; } // sổ trên mạng chưa có lớp này: đọc bản cũ nếu còn
-  if (!window.chuyenSoCu) await new Promise((ok, loi) => { const s = document.createElement('script'); s.src = 'du-lieu-cu.js?v=1'; s.onload = ok; s.onerror = loi; document.head.append(s); });
-  const f = await fetch('data.json?t=' + Date.now()); if (MC && f.status === 404) return null; const nay = ngayS(new Date()); return trangLop(chuyenSoCu(await f.json(), nay), Q.lop, nay);
+  if (MC) { const r = await (await fetch(MC, { method: 'POST', body: JSON.stringify({ viec: 'trang', lop: Q.lop, k: Q.k }) })).json(); if (!r.ok && r.code !== 'LOP') throw 0; NOI = r.ok; return r.ok ? r.trang : null; }
+  // chưa nối máy chủ: chạy thử với data.json
+  if (!window.chuyenSoCu) await new Promise((ok, loi) => { const s = document.createElement('script'); s.src = 'du-lieu-cu.js?v=2'; s.onload = ok; s.onerror = loi; document.head.append(s); });
+  const f = await fetch('data.json?t=' + Date.now()); const nay = ngayS(new Date()); return trangLop(chuyenSoCu(await f.json(), nay), Q.lop, nay);
 }
 async function batDau() {
   docLink(); Object.assign(H, { buoc: 'tai', con: null, bu: {}, moBu: false, moLich: false, q: '', cach: false, loi: '', anh: '', sua: false, L: null }); clearTimeout(henHoi);
   if (!Q.lop) { if (M.con.length === 1) { history.replaceState(null, '', duongDan(M.con[0].lop, M.con[0].ma)); return batDau(); } H.buoc = 'nha'; return veP(); }
-  const cu = !Q.xem && M.dem[Q.lop]; if (cu) nhanTrang(cu); else { H.buoc = 'tai'; veP(); }
-  const k = Q.lop + Q.con; let L; try { L = await layTrang(); } catch (e) { if (!H.L) { H.loi = 'mang'; veP(); } return; }
-  if (k !== Q.lop + Q.con) return; if (!L) { H.L = null; H.loi = 'lop'; H.buoc = 'tai'; return veP(); }
-  if (!Q.xem) { M.dem = { [Q.lop]: L }; nho(); } nhanTrang(L);
+  const cu = !Q.xem && M.dem[Q.lop + '-' + Q.k]; if (cu) nhanTrang(cu); else { H.buoc = 'tai'; veP(); }
+  const k = Q.lop + Q.k + Q.con; let L; try { L = await layTrang(); } catch (e) { if (!H.L) { H.loi = 'mang'; veP(); } return; }
+  if (k !== Q.lop + Q.k + Q.con) return; if (!L) { if (!Q.xem) { M.dem = {}; nho(); } H.L = null; H.loi = 'lop'; H.buoc = 'tai'; return veP(); }
+  if (!Q.xem) { M.dem = { [Q.lop + '-' + Q.k]: L }; nho(); } nhanTrang(L);
 }
 function nhanTrang(L) {
   H.L = L; const cua = M.con.filter(c => c.lop === L.lop.vt && L.em.some(e => e.ma === c.ma)), ma = Q.con || (cua.length === 1 && !Q.ds ? cua[0].ma : ''), e = ma && L.em.find(e => e.ma === ma);
@@ -41,7 +43,7 @@ function nhanTrang(L) {
   else { if (H.con !== e.ma) return; H.n = H.sua ? Math.min(H.n, e.con) : e.con; }
   if (location.hash) history.replaceState(null, '', duongDan(Q.lop, e.ma)); veP();
 }
-function nhoCon(L, e) { M.con = [{ lop: L.lop.vt, ma: e.ma, ten: e.ten, tenLop: L.lop.ten }, ...M.con.filter(c => c.lop !== L.lop.vt || c.ma !== e.ma)].slice(0, 8); nho(); document.title = 'Học phí ' + e.ten; const t = $('meta[name=apple-mobile-web-app-title]'); if (t) t.content = 'Học phí ' + e.ten.split(' ').pop(); }
+function nhoCon(L, e) { M.con = [{ lop: L.lop.vt, k: Q.k, ma: e.ma, ten: e.ten, tenLop: L.lop.ten }, ...M.con.filter(c => c.lop !== L.lop.vt || c.ma !== e.ma)].slice(0, 8); nho(); document.title = 'Học phí ' + e.ten; const t = $('meta[name=apple-mobile-web-app-title]'); if (t) t.content = 'Học phí ' + e.ten.split(' ').pop(); }
 
 const emNay = () => H.L.em.find(e => e.ma === H.con);
 function tinh() {
@@ -56,7 +58,7 @@ const luuTrang = () => { if (DA_LUU || !DT || Q.xem) return ''; const b = TRONG_
   return `<div class="goiy"><b>Lưu trang của con ra màn hình chính</b><br>Tháng sau các bác mở lên là thấy ngay học phí của con.${H.cach ? `<ol class="buoccai">${b.map(x => `<li>${x}</li>`).join('')}</ol>` : '<br><button data-p="cach">Xem cách lưu</button>'}</div>`; };
 
 const MAN = {
-  tai: () => dau('Học phí', '') + `<div class="pm giua">${H.loi === 'lop' ? '<h1>Link lớp chưa đúng</h1><p>Các bác mở lại link trong nhóm Zalo của lớp giúp cô nhé.</p>' : H.loi ? '<h1>Chưa tải được trang</h1><p>Các bác kiểm tra mạng rồi thử lại giúp cô nhé.</p><button class="nut to" data-p="thulai">Thử lại</button>' : '<div class="quay"></div><p>Đang mở trang của lớp</p>'}</div>`,
+  tai: () => dau('Học phí', '') + `<div class="pm giua">${H.loi === 'lop' ? '<h1>Link lớp chưa đúng</h1><p>Các bác mở link mới nhất cô gửi trong nhóm Zalo của lớp giúp cô ạ.</p>' : H.loi ? '<h1>Chưa tải được trang</h1><p>Các bác kiểm tra mạng rồi thử lại giúp cô nhé.</p><button class="nut to" data-p="thulai">Thử lại</button>' : '<div class="quay"></div><p>Đang mở trang của lớp</p>'}</div>`,
   nha: () => dau('Học phí', '') + `<div class="pm">${M.con.length ? `<h1>Các bác chọn tên con ạ</h1>${cuaNha()}` : '<div class="giua"><h1>Kính chào các bác</h1><p>Các bác mở link hoặc quét mã QR trong nhóm Zalo của lớp giúp cô nhé.</p></div>'}</div>`,
   ten: () => { const L = H.L, em = L.em.filter(e => khop(e.ten, H.q)), nha = M.con.filter(c => c.lop === L.lop.vt && L.em.some(e => e.ma === c.ma)).map(c => c.ma), xep = [...em.filter(e => nha.includes(e.ma)), ...em.filter(e => !nha.includes(e.ma))];
     return dau('Lớp Văn cô Thảo', '', esc(L.lop.ten)) + `<div class="pm"><h1>${esc(L.lop.ten)}</h1><p>${lichL()}. Học phí ${thangChu(L.ym)}.</p><p class="moi">Mời các bác chọn tên con ạ.</p><label class="tim">${IC.tim}<input id="phq" type="search" autocomplete="off" placeholder="Tìm tên con" value="${esc(H.q)}" aria-label="Tìm tên con"></label><div class="dsten">${xep.map(e => `<button data-p="chon" data-k="${e.ma}">${esc(e.ten)}${IC.phai}</button>`).join('') || '<p class="trong">Chưa tìm thấy tên con. Các bác nhắn cô Thảo giúp cô nhé.</p>'}</div></div>`; },
@@ -69,16 +71,25 @@ const MAN = {
       <div class="dongbu"><button data-p="molich" aria-expanded="${H.moLich}"><span>Lịch học tháng ${t}</span>${IC.phai}</button>${H.moLich ? `<section><div class="lichcon">${L.b.map((n, i) => x.tt[i] === '-' ? '' : `<span class="${{ c: 'co', v: 'vang', n: 'nghi' }[x.tt[i]]}"><small>${THU[ngayD(n).getDay()]}</small>${ngayGon(n)}${x.tt[i] === 'c' ? '' : `<em>${x.tt[i] === 'v' ? 'con nghỉ' : 'lớp nghỉ'}</em>`}</span>`).join('')}</div>
         ${nghi ? `<p>Lớp nghỉ ${nghi} buổi, cô Thảo không tính học phí.</p>` : ''}${x.con && x.da ? `<p>Các bác đã đóng học phí cho ${x.da} buổi trước đó.</p>` : ''}</section>` : ''}</div>
       ${x.cu.length ? `<div class="dongbu lien"><button data-p="mobu" aria-expanded="${H.moBu}"><span>Đóng bù các tháng trước</span>${IC.phai}</button>${H.moBu ? x.cu.map(([ym, c]) => `<div><span>T${thangChu(ym).slice(1)}</span>${c ? buocSo('bu', H.bu[ym] || 0, c, ym) : '<b class="xanh">Đã đóng đủ</b>'}</div>`).join('') : ''}</div>` : ''}
-      ${x.khac.length ? `<div class="khac" style="margin-top:18px"><span class="mo" style="width:100%;text-align:center">Lớp khác của con</span>${x.khac.map(([vt, ten]) => `<button class="em" data-p="lopkhac" data-k="${vt}">${esc(ten)} ${vt}</button>`).join('')}</div>` : ''}${luuTrang()}</div>
+      ${luuTrang()}</div>
     ${tong || x.con ? `<footer class="pf"><button class="nut to" data-p="ck" ${tong ? '' : 'disabled'}>Chuyển khoản</button></footer>` : ''}`;
   },
-  qr: () => { const { x, tien, nd } = tinh(), tk = H.L.tk, b = NH.find(n => n[0] === M.nh), mo1 = b && b[0] !== 'khac';
+  qr: () => { const { x, tien, nd } = tinh(), tk = H.L.tk, b = NH.find(n => n[0] === M.nh);
     return dau(esc(x.ten), 'luibuoi') + `<div class="pm giua"><b class="tienlon">${vnd(tien)}</b><p class="nhan2"><b>${esc(tk.ten)}</b>${esc(tk.nganHang)} ${esc(tk.so)}</p><div class="qr">${qrSvg(vietQR(tk, tien, nd))}</div><p class="nd"><small>Nội dung chuyển khoản</small>${esc(nd)}</p>
-    ${!DT ? '<p class="giai">Các bác mở app ngân hàng trên điện thoại, chọn Quét QR rồi quét mã này ạ. Số tiền và nội dung chuyển khoản sẽ tự hiện ra ạ.</p><button class="nut vien nho" data-p="luuqr">Lưu ảnh QR</button>' : mo1 ? `${b[2] ? '' : '<button class="nut vien nho" data-p="luuqr">Lưu ảnh QR</button>'}<button class="nut to cao" data-p="nh" data-k="${b[0]}">Mở app ${b[1]}</button><p class="giai">${b[2] ? 'App sẽ tự điền số tiền và nội dung chuyển khoản.' : `Các bác lưu ảnh mã QR, mở app ${b[1]}, chọn Quét QR rồi chọn ảnh vừa lưu ạ.`}</p><div class="nhs haichu"><button class="chu" data-p="doinh">Đổi ngân hàng</button>${b[2] ? '<button class="chu" data-p="luuqr">Lưu ảnh QR</button>' : ''}<button class="chu" data-p="chepnd">Chép nội dung</button></div>`
-      : `<button class="nut vien nho" data-p="luuqr">Lưu ảnh QR</button><h2>Ngân hàng của các bác</h2><p class="giai">${b ? 'Các bác lưu ảnh mã QR, mở app ngân hàng, chọn Quét QR rồi chọn ảnh vừa lưu ạ.' : 'Mời các bác chọn ngân hàng để mở app ạ. Máy sẽ nhớ lựa chọn này cho lần sau.'}</p><div class="nhs">${NH.map(([k, t]) => `<button data-p="nh" data-k="${k}">${t}</button>`).join('')}</div>`}</div>`; },
+    ${!DT ? '<p class="giai">Các bác mở app ngân hàng trên điện thoại, chọn Quét QR rồi quét mã này ạ. Số tiền và nội dung chuyển khoản sẽ tự hiện ra ạ.</p><button class="nut vien nho" data-p="luuqr">Lưu ảnh QR</button></div>'
+      : !b ? `<h2>Ngân hàng của các bác</h2><p class="giai">Mời các bác chọn ngân hàng để mở app ạ. Máy sẽ nhớ lựa chọn này cho lần sau.</p><div class="nhs">${NH.map(([k, t]) => `<button data-p="nh" data-k="${k}">${t}</button>`).join('')}</div></div>` : cachCK(b)}`; },
   cho: () => { const { x, tien } = tinh(); return dau(esc(x.ten), 'luiqr') + `<div class="pm giua"><b class="tienlon">${vnd(tien)}</b><div class="quay"></div><h1>Đang chờ xác nhận</h1><p>Ngân hàng thường xác nhận trong 1 đến 2 phút.<br>Các bác có thể đóng trang này ạ.</p><button class="nut vien nho" data-p="luiqr">Xem lại mã QR</button></div>`; },
   xong: () => { const p = H.bien, x = emNay(); return dau(esc(x.ten)) + `<div class="pm giua"><div class="tich">${IC.xong}</div><b class="tienlon xanh">${vnd(p.tien)}</b><h1>Đã nhận học phí</h1><div class="bien"><dl><dt>Học sinh</dt><dd>${esc(x.ten)}</dd><dt>Lớp</dt><dd>${esc(H.L.lop.ten)} (${H.L.lop.vt})</dd>${p.muc.filter(m => m.n).map(m => `<dt>Số buổi tháng ${+m.ym.slice(5)}</dt><dd>${m.n}</dd>`).join('')}<dt>Giờ nhận</dt><dd>${p.gio}, ${ngayGon(p.ngay)}</dd></dl></div><p>Cô Thảo cảm ơn các bác ạ!</p>${luuTrang()}<button class="nut vien to" data-p="ve">Chọn con khác</button></div>`; },
 };
+// ba bước trên điện thoại. Android lưu ảnh rồi mở app trong một lần bấm; iPhone phải qua bảng Chia sẻ; trong Zalo không lưu được ảnh thì chụp màn hình
+function cachCK([k, t, tu]) {
+  const la = k === 'khac', b1 = TRONG_APP ? 'Các bác chụp lại màn hình này để giữ mã QR ạ.' : IOS || la ? `Các bác bấm Lưu ảnh QR${IOS ? ', rồi chọn Lưu hình ảnh' : ', ảnh sẽ tự lưu vào máy'} ạ.` : 'Các bác bấm nút bên dưới, ảnh mã QR sẽ tự lưu vào máy và app ngân hàng sẽ mở ra ạ.';
+  const b = [b1, la ? 'Các bác mở app ngân hàng của mình, chọn Quét QR ạ.' : `Các bác đăng nhập app ${t}, chọn Quét QR ạ.`, `Các bác bấm biểu tượng ảnh, chọn ảnh vừa ${TRONG_APP ? 'chụp' : 'lưu'}. Số tiền và nội dung sẽ tự hiện ra ạ.`];
+  const luu = `<button class="nut to" data-p="luuqr">Lưu ảnh QR</button>`, mo = c => `<button class="nut to" data-p="moapp">${c}</button>`;
+  return `<h2>Cách chuyển khoản</h2><ol class="buocck">${b.map((x, i) => `<li${H.luu && !i ? ' class="roi"' : ''}>${x}</li>`).join('')}</ol>${tu ? `<p class="giai">App ${t} thường tự điền số tiền và nội dung. Nếu chưa thấy, các bác làm tiếp bước 2 và 3 giúp cô ạ.</p>` : ''}
+    <div class="nhs haichu"><button class="chu" data-p="doinh">Đổi ngân hàng</button><button class="chu" data-p="chepstk">Chép số tài khoản</button><button class="chu" data-p="chepnd">Chép nội dung</button>${H.luu && !la ? '<button class="chu" data-p="luuqr">Lưu ảnh QR</button>' : ''}</div></div>
+    ${la && TRONG_APP ? '' : `<footer class="pf">${la ? luu : TRONG_APP ? mo('Mở app ' + t) : IOS ? (H.luu ? mo('Mở app ' + t) : luu) : mo('Lưu QR, mở ' + t)}</footer>`}`;
+}
 const cuaNha = () => `<div class="conluu">${M.con.map(c => `<button data-p="moc" data-k="${c.lop}|${c.ma}"><span><b>${esc(c.ten)}</b>${esc(c.tenLop)}</span>${IC.phai}</button>`).join('')}</div>`;
 function khop(ten, q) { q = khongDau(q).toLowerCase().trim(); if (!q) return true; const w = khongDau(ten).toLowerCase().split(/\s+/); return q.split(/\s+/).every(t => w.some(x => x.startsWith(t))) || (q.length >= 3 && w.join(' ').includes(q)) || (q.length >= 2 && !q.includes(' ') && w.map(x => x[0]).join('').includes(q)); }
 function veP() {
@@ -99,23 +110,28 @@ async function anhCon() {
   let y = y0 + w + 65; for (const [t, f] of [[tk.ten, '600 34px'], [`${tk.nganHang} ${tk.so}`, '400 32px'], ['Nội dung: ' + nd, '600 34px'], ['Lớp Văn cô Thảo', '400 28px']]) { chu(t, y, f, '#17224a'); y += 54; }
   return v;
 }
+// tên tệp có giờ phút giây: trùng tên thì điện thoại hỏi lại, làm lỡ việc mở app
+const anhQR = () => anhCon().then(v => new Promise(r => v.toBlob(b => r(new File([b], `QR-hoc-phi-${H.con}-${new Date().toTimeString().slice(0, 8).replace(/:/g, '')}.png`, { type: 'image/png' })), 'image/png')));
+const taiVe = f => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); };
 /* ---------- chờ tiền về ---------- */
 let henHoi, lanHoi = 0;
 function hoiTien(ms) { clearTimeout(henHoi); if (!NOI || Q.xem || lanHoi > 90) return; henHoi = setTimeout(async () => {
   if (document.visibilityState !== 'visible' || !['qr', 'cho'].includes(H.buoc)) return; lanHoi++; const c = H.con;
-  try { const r = await (await fetch(MC, { method: 'POST', body: JSON.stringify({ viec: 'hoi', lop: Q.lop, con: c, sau: H.L.luc }) })).json(); if (r.ok && r.khoan && c === H.con) { H.bien = r.khoan; H.buoc = 'xong'; veP(); layTrang().then(L => { if (L) { M.dem = { [Q.lop]: L }; nho(); } }).catch(() => {}); return; } } catch (e) { /* thử lại */ }
+  try { const r = await (await fetch(MC, { method: 'POST', body: JSON.stringify({ viec: 'hoi', lop: Q.lop, k: Q.k, con: c, sau: H.L.luc }) })).json(); if (r.ok && r.khoan && c === H.con) { H.bien = r.khoan; H.buoc = 'xong'; veP(); layTrang().then(L => { if (L) { M.dem = { [Q.lop + '-' + Q.k]: L }; nho(); } }).catch(() => {}); return; } } catch (e) { /* thử lại */ }
   hoiTien(H.buoc === 'cho' ? 6000 : 12000); }, ms); }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') return; if (H.daMo && H.buoc === 'qr' && NOI && !Q.xem) { H.daMo = 0; H.buoc = 'cho'; veP(); } if (['qr', 'cho'].includes(H.buoc)) hoiTien(1500); else if (H.L && Date.now() - (H.moLuc || 0) > 6e4 && H.buoc !== 'xong') { H.moLuc = Date.now(); layTrang().then(L => { if (L) nhanTrang(L); }).catch(() => {}); } });
 
 const B = {
-  chon: k => { const L = H.L, e = L.em.find(e => e.ma === k); if (!Q.xem) nhoCon(L, e); di(duongDan(Q.lop, k)); }, ve: () => di(duongDan(Q.lop, '', 1)), moc: k => { const [l, m] = k.split('|'); di(duongDan(l, m)); }, lopkhac: k => di(duongDan(k, H.con)),
+  chon: k => { const L = H.L, e = L.em.find(e => e.ma === k); if (!Q.xem) nhoCon(L, e); di(duongDan(Q.lop, k)); }, ve: () => di(duongDan(Q.lop, '', 1)), moc: k => { const [l, m] = k.split('|'); di(duongDan(l, m)); },
   thulai: () => batDau(), molich: () => { H.moLich = !H.moLich; }, mobu: () => { H.moBu = !H.moBu; }, cach: () => { H.cach = true; veP(); $('.goiy', P).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return 1; },
   n: k => { H.sua = true; H.n = Math.max(0, H.n + +k.split('|')[1]); }, bu: k => { const [ym, d] = k.split('|'); H.bu[ym] = Math.max(0, (H.bu[ym] || 0) + +d); },
-  ck: () => { H.buoc = 'qr'; lanHoi = 0; hoiTien(12000); }, luibuoi: () => { H.buoc = 'buoi'; }, luiqr: () => { H.buoc = 'qr'; hoiTien(12000); }, doinh: () => { M.nh = ''; nho(); }, donganh: () => { H.anh = ''; },
+  ck: () => { H.buoc = 'qr'; H.luu = 0; lanHoi = 0; hoiTien(12000); }, luibuoi: () => { H.buoc = 'buoi'; }, luiqr: () => { H.buoc = 'qr'; hoiTien(12000); }, doinh: () => { M.nh = ''; nho(); }, donganh: () => { H.anh = ''; },
   chepnd: () => { chep(tinh().nd).then(() => bao('Đã chép nội dung chuyển khoản')); return 1; },
-  luuqr: () => { anhCon().then(v => v.toBlob(async b => { const f = new File([b], `hoc-phi-${H.con}.png`, { type: 'image/png' }); if (DT && !TRONG_APP && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } } H.anh = v.toDataURL('image/png'); veP(); }, 'image/png')); return 1; },
-  nh: k => { const b = NH.find(n => n[0] === k); M.nh = k; nho(); if (k === 'khac' || !b[2] && $('.nhs [data-p=nh]', P)) return; // app chưa tự điền: hiện cách lưu ảnh trước, rồi mới mở app
-    const { tien, nd } = tinh(), tk = H.L.tk; H.daMo = Date.now(); chep(nd); location.href = `https://dl.vietqr.io/pay?app=${k}&ba=${encodeURIComponent(tk.so + '@' + (tk.ma || 'tcb'))}&am=${Math.round(tien)}&tn=${encodeURIComponent(nd)}`; },
+  chepstk: () => { chep(H.L.tk.so).then(() => bao('Đã chép số tài khoản')); return 1; },
+  luuqr: () => { anhQR().then(async f => { if (IOS && !TRONG_APP && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); H.luu = 1; return veP(); } catch (e) { if (e.name === 'AbortError') return; } } if (!IOS && !TRONG_APP) { taiVe(f); H.luu = 1; veP(); return bao('Đã lưu ảnh QR'); } const r = new FileReader(); r.onload = () => { H.anh = r.result; H.luu = 1; veP(); }; r.readAsDataURL(f); }); return 1; },
+  nh: k => { M.nh = k; nho(); veP(); const m = $('#P .pm'); if (m) m.scrollTop = 0; scrollTo(0, 0); return 1; }, // về đầu trang để thấy trọn mã QR
+  moapp: () => { const { tien, nd } = tinh(), tk = H.L.tk, u = `https://dl.vietqr.io/pay?app=${M.nh}&ba=${encodeURIComponent(tk.so + '@' + (tk.ma || 'tcb'))}&am=${Math.round(tien)}&tn=${encodeURIComponent(nd)}`, mo = () => { H.daMo = Date.now(); location.href = u; };
+    chep(nd); if (IOS || TRONG_APP) mo(); else anhQR().then(f => { taiVe(f); H.luu = 1; veP(); bao('Đã lưu ảnh QR'); setTimeout(mo, 1200); }).catch(mo); return 1; },
 };
 P.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; const v = B[b.dataset.p](b.dataset.k ?? ''); if (v !== 1) veP(); });
 P.addEventListener('input', e => { if (e.target.id === 'phq') { H.q = e.target.value; veP(); } });

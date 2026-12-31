@@ -31,13 +31,13 @@ function xuLy_(p) {
 
 /* ---------- ai cũng gọi được ---------- */
 var CONG = {
-  trang: function (p) { // trang phụ huynh: một lớp
-    var k = String(p.lop || '').toUpperCase().slice(0, 20), nay = ngayS(new Date()), c = CacheService.getScriptCache(), khoa = 'T_' + ver_() + '_' + nay + '_' + k, s = c.get(khoa), t;
-    if (s) t = JSON.parse(s); else { t = trangLop(so_(), k, nay); s = JSON.stringify(t); if (s.length < 95000) c.put(khoa, s, 1800); }
+  trang: function (p) { // trang phụ huynh: một lớp, phải có đúng chìa khoá trong link
+    var k = String(p.lop || '').toUpperCase().slice(0, 20), nay = ngayS(new Date()), c = CacheService.getScriptCache(), khoa = 'T_' + ver_() + '_' + nay + '_' + k + '_' + String(p.k || '').toUpperCase().slice(0, 12), s = c.get(khoa), t, S;
+    if (s) t = JSON.parse(s); else { S = so_(); t = lopKhoa_(S, p) && trangLop(S, k, nay); if (t) { s = JSON.stringify(t); if (s.length < 95000) c.put(khoa, s, 1800); } }
     if (!t) return { ok: false, code: 'LOP' }; t.luc = Date.now(); return { ok: true, trang: t };
   },
   hoi: function (p) { // phụ huynh đang chờ: có khoản mới của đúng em, đúng lớp chưa
-    var S = so_(), c = timLop(S, p.lop), x = S.hs.filter(function (h) { return h.ma === String(p.con); })[0]; if (!c || !x) return { ok: false, code: 'LOP' };
+    var S = so_(), c = lopKhoa_(S, p), x = S.hs.filter(function (h) { return h.ma === String(p.con); })[0]; if (!c || !x) return { ok: false, code: 'LOP' };
     if (quetMail_(false)) S = so_();
     var k = S.thu.filter(function (t) { return t.hs === x.id && t.lop === c.id && t.kieu === 'ck' && t.luc > +p.sau; }).pop();
     return { ok: true, khoan: k ? { tien: k.tien, muc: k.muc, gio: k.gio, ngay: k.ngay } : null };
@@ -59,6 +59,9 @@ var CONG = {
     var b = Utilities.base64EncodeWebSafe(JSON.stringify({ e: em, x: Date.now() + 180 * 864e5 })); return { ok: true, tk: b + '.' + ky_(b), ng: u };
   }
 };
+
+// link lớp: ?lop=12T4-XXXXXX, sáu ký tự cuối là chìa khoá riêng của lớp. Đoán được mã lớp khác cũng không xem được
+function lopKhoa_(S, p) { var c = timLop(S, p.lop); return c && c.k && c.k === String(p.k || '').toUpperCase() ? c : null; }
 
 /* ---------- phải đăng nhập ---------- */
 var RIENG = {
@@ -115,7 +118,8 @@ function ghi_(td, ai) { // gọi trong khoa_
     if (DANH_SACH.indexOf(t.b) < 0 && TRA_CUU.indexOf(t.b) < 0) return; var g = t.v, k = String(t.k).slice(0, 200);
     if (t.b === 'hs' && g && maCo[g.ma] && maCo[g.ma] !== k) { var m = Object.keys(maCo).reduce(function (a, b) { return Math.max(a, +b.slice(2) || 0); }, 0) + 1; g.ma = 'TM' + ('00' + m).slice(m > 999 ? -4 : -3); } // hai máy cùng thêm em mới: đổi mã em sau
     if (t.b === 'hs' && g) maCo[g.ma] = k;
-    var r = [t.b, k, g == null ? '' : JSON.stringify(g), v, nay, ai], i = o[t.b + '|' + k];
+    var i = o[t.b + '|' + k], cu = t.b === 'lop' && g && i != null ? (i < d.length ? d[i] : them[i - d.length])[2] : ''; if (cu && JSON.parse(cu).k) g.k = JSON.parse(cu).k; // chìa khoá lớp đã có thì không đổi: link đã gửi luôn mở được
+    var r = [t.b, k, g == null ? '' : JSON.stringify(g), v, nay, ai];
     if (i == null) { o[t.b + '|' + k] = d.length + them.length; them.push(r); } else if (i >= d.length) them[i - d.length] = r; else { d[i] = r; sua.push(i); }
   });
   if (sua.length > 15) s.getRange(2, 1, d.length, 6).setValues(d); else sua.forEach(function (i) { s.getRange(i + 2, 1, 1, 6).setValues([d[i]]); });
@@ -387,12 +391,13 @@ function apDung(S, td) {
 
 /* ---------- phần trang phụ huynh được xem: đúng một lớp, tháng đang thu và hai tháng trước ---------- */
 const thangThu = (c, nay) => c.thu || (c.tu && c.tu.slice(0, 7) > nay.slice(0, 7) ? c.tu : nay).slice(0, 7);
+// một lớp, chỉ có học sinh của lớp đó (khac để trống: bản trang cũ còn lưu trong máy vẫn đọc mục này)
 function trangLop(S, k, nay, thang) {
   const c = timLop(S, k); if (!c || c.dong) return null;
   const ym = thang || thangThu(c, nay), b = buoiThang(S, c.id, ym), cu = [-1, -2].map(i => congThang(ym, i)).filter(t => !c.tu || t >= c.tu.slice(0, 7));
   const em = trongLop(S, c.id).concat(S.hs.filter(x => x.lop.includes(c.id) && (x.thoi || {})[c.id] && [ym, ...cu].some(t => soBuoi(S, x, c.id, t).con)).sort(theoTen)).map(x => {
     const g = soBuoi(S, x, c.id, ym), tt = b.map(d => { const y = g.b.find(z => z.ngay === d.ngay && z.s === d.s); return y ? y.tt[0] : '-'; }).join(''); // c có học, v con nghỉ, n lớp nghỉ, - chưa vào lớp
-    return { ma: x.ma, ten: x.ten, n: g.n, da: g.da, con: g.con, phi: g.phi, tt, cu: cu.map(t => { const o = soBuoi(S, x, c.id, t); return [t, o.con, o.phi]; }), khac: x.lop.filter(id => id !== c.id && !(x.thoi || {})[id]).map(id => lopCua(S, id)).filter(c => c && dangMo(c)).map(c => [maLop(c), c.ten]) };
+    return { ma: x.ma, ten: x.ten, n: g.n, da: g.da, con: g.con, phi: g.phi, tt, cu: cu.map(t => { const o = soBuoi(S, x, c.id, t); return [t, o.con, o.phi]; }), khac: [] };
   });
   return { lop: { id: c.id, vt: maLop(c), ten: c.ten, lich: c.lich }, ym, b: b.map(d => d.ngay), em, tk: S.cd.tk || {} };
 }

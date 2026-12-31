@@ -28,3 +28,9 @@ function chuyenSoCu(d, nay) {
   }
   return S;
 }
+// Dấu vết từng mục của bản sổ 8/12/2026 (goc.json chỉ có mã và dấu vết, không có tên hay số tiền): để biết máy cô ghi thêm gì sau bản đó
+function dauVet(b, v) {
+  const t = JSON.stringify(v == null ? null : b === 'lop' ? { ...v, thu: 0, k: 0 } : b === 'hs' ? { ...v, ten: 0, sdt: 0 } : v); let a = 0xdeadbeef, c = 0x41c6ce57;
+  for (let i = 0; i < t.length; i++) { const m = t.charCodeAt(i); a = Math.imul(a ^ m, 2654435761); c = Math.imul(c ^ m, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(c ^ (c >>> 13), 3266489909); return (a >>> 0).toString(36);
+}

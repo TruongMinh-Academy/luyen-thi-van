@@ -1,13 +1,13 @@
 # Lớp Văn cô Thảo (Trường Minh Academy)
 
 - **App của cô**: `quan-ly.html` (`so.js` lưu sổ và đồng bộ, `quan-ly.js` màn hình và thao tác).
-- **Trang phụ huynh**: `index.html` + `phu-huynh.js`. Mỗi lớp một link cố định `?lop=12T4`; chọn con xong địa chỉ thành `?lop=12T4&con=TM045`, lưu ra màn hình chính là mở đúng trang của con.
+- **Trang phụ huynh**: `index.html` + `phu-huynh.js`. Mỗi lớp một link cố định `?lop=12T4-XXXXXX` (sáu ký tự cuối là chìa khoá riêng của lớp, app tự tạo, chỉ nằm trong sổ; máy chủ chỉ trả danh sách khi chìa khoá đúng); chọn con xong địa chỉ thành `?lop=12T4-XXXXXX&con=TM045`, lưu ra màn hình chính là mở đúng trang của con.
 - **Phép tính dùng chung**: `chung.js` (buổi trong tháng, học phí, nội dung chuyển khoản, mã VietQR, so sánh hai bản sổ). Máy chủ dùng đúng tệp này.
 - **Máy chủ**: Google Apps Script, mã ở `may-chu/nguon.js`. Sửa `nguon.js` hoặc `chung.js` ⇒ chạy `node tools/dung-may-chu.mjs` để ghép lại `may-chu/Code.gs`.
 - `du-lieu-cu.js` chuyển dữ liệu app cũ sang dạng mới.
 
 ## Trạng thái
-Máy chủ đã triển khai và nối vào `cau-hinh.js` (30/12/2026). Sổ trên mạng còn trống thì trang phụ huynh vẫn đọc `data.json`; đưa sổ lên xong thì đọc từ sổ. `mayChu` để trống ⇒ app của cô lưu trên máy đang dùng, không tự ghi nhận chuyển khoản. Sửa máy chủ: dán lại `may-chu/Code.gs`, Quản lý tuỳ chọn triển khai ▸ bút chì ▸ Phiên bản mới để giữ nguyên địa chỉ.
+Máy chủ đã triển khai và nối vào `cau-hinh.js` (30/12/2026). Trang phụ huynh chỉ đọc từ sổ trên mạng. `mayChu` để trống ⇒ app của cô lưu trên máy đang dùng, không tự ghi nhận chuyển khoản. Sửa máy chủ: dán lại `may-chu/Code.gs`, Quản lý tuỳ chọn triển khai ▸ bút chì ▸ Phiên bản mới để giữ nguyên địa chỉ.
 
 ## Nối máy chủ
 1. Tạo Google Sheet mới bằng Gmail riêng (sổ có tên học sinh) ▸ Tiện ích mở rộng ▸ Apps Script. Xoá mã có sẵn, dán `may-chu/Code.gs`, lưu. `appsscript.json` không bắt buộc: `caiDat` tự báo nếu múi giờ dự án chưa phải GMT+7.
@@ -15,7 +15,7 @@ Máy chủ đã triển khai và nối vào `cau-hinh.js` (30/12/2026). Sổ tr�
 3. Triển khai ▸ Tùy chọn triển khai mới ▸ Ứng dụng web ▸ Thực thi: Tôi, Quyền truy cập: Bất kỳ ai. Chép địa chỉ `/exec` vào `cau-hinh.js`.
 4. Đăng nhập app trên đúng máy cô vẫn điểm danh, bấm **Đưa sổ lên mạng**.
 5. Nối điện thoại báo tiền về (mục dưới).
-6. Gỡ `data.json` khỏi kho (kho công khai). Lịch sử git vẫn giữ bản cũ.
+6. `data.json` (sổ cũ có tên học sinh) đã gỡ khỏi kho 31/12/2026; lịch sử git vẫn giữ bản cũ. `goc.json` chỉ có mã và dấu vết từng mục của bản đó, để máy cô biết đã ghi thêm gì sau 8/12.
 
 Khoá phiên, khoá thông báo, khoá nhận tiền về do `caiDat` tự tạo trong Thuộc tính tập lệnh, không nằm trong kho.
 

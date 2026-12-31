@@ -15,42 +15,40 @@ async function goi(viec, p = {}, giay = 30) {
 let dangDB = false, henDB;
 const henDongBo = (ms = 500) => { clearTimeout(henDB); henDB = setTimeout(dongBo, ms); };
 function xepHang(td) { if (MC && !K.rong) K.hang.push(...td); luuKho(); henDongBo(); }
-/* Bản sổ lưu trong kho (data.json): dùng khi máy này chưa có sổ, và để biết máy đã điểm danh bằng app cũ ghi thêm những gì sau bản đó. */
-let BAN_CU = null;
-async function laySoCu() {
-  if (BAN_CU) return BAN_CU;
-  try { const d = await (await fetch('data.json?t=' + Date.now())).json(); if (d.classes && !d.demo) BAN_CU = { S: chuyenSoCu(d, HOM_NAY), ngay: d.updated }; } catch (e) { /* mất mạng hoặc kho không còn tệp */ }
-  return BAN_CU;
-}
 const coSoCu = () => { const cu = dungKho(KHO_CU); return !!(cu && cu.classes && !cu.demo && +cu.rev >= 3); };
-async function timGop(cu) { // cu: sổ đang có trên máy, S: sổ vừa lấy trên mạng về
-  if (!cu || !cu.hs.length || !coSoCu() || !await laySoCu()) return;
-  const boThu = (b, v) => JSON.stringify(b === 'lop' && v ? { ...v, thu: 0 } : v ?? null), tim = (b, k) => DANH_SACH.includes(b) ? S[b].find(o => o.id === k) : S[b][k], goc = (b, k) => DANH_SACH.includes(b) ? BAN_CU.S[b].find(o => o.id === k) : BAN_CU.S[b][k];
-  const td = soSanh(BAN_CU.S, cu).filter(({ b, k, v }) => boThu(b, goc(b, k)) !== boThu(b, v) && boThu(b, tim(b, k)) !== boThu(b, v));
+// máy từng điểm danh bằng app cũ: phần ghi sau bản sổ 8/12 mà sổ trên mạng chưa có. cu: sổ đang có trên máy, S: sổ vừa lấy về
+async function timGop(cu) {
+  if (!cu || !cu.hs.length || !coSoCu()) return;
+  let goc; try { goc = await (await fetch('goc.json')).json(); } catch (e) { return; }
+  const tim = (b, k) => DANH_SACH.includes(b) ? S[b].find(o => o.id === k) : S[b][k], c0 = soSanh(sTrong(), cu), co = new Set(c0.map(t => t.b + '|' + t.k));
+  for (const m in goc) if (!co.has(m)) { const i = m.indexOf('|'); c0.push({ b: m.slice(0, i), k: m.slice(i + 1), v: null }); }
+  const td = c0.filter(({ b, k, v }) => b !== 'cd' && (v == null ? 'x' : dauVet(b, v)) !== goc[b + '|' + k] && dauVet(b, tim(b, k)) !== dauVet(b, v)).map(t => { const l = t.b === 'lop' && t.v && tim('lop', t.k); return l ? { ...t, v: { ...t.v, k: l.k, thu: l.thu } } : t; });
   if (td.length) K.gop = td;
 }
+// chìa khoá riêng của lớp, nằm cuối link gửi phụ huynh. Lớp thử dùng chìa khoá cố định vì không hiện trong app
+const taoKhoa = id => id === 'THU' ? 'LOPTHU' : [...crypto.getRandomValues(new Uint8Array(6))].map(x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
+function capKhoa() { const td = S.lop.filter(c => !c.k).map(c => { c.k = taoKhoa(c.id); return { b: 'lop', k: c.id, v: c }; }); if (td.length) K.hang.push(...td); }
 async function dongBo() {
   if (!MC || !K.tk || dangDB) return;
   dangDB = true; let r;
   try {
     if (!K.ver) { // máy mới đăng nhập: lấy sổ trên mạng về, bản đang có trên máy cất sang chỗ khác
       r = await goi('dongBo', { ver: 0, td: [] });
-      if (r.ok && r.rong) { const ve = !S.hs.length && !BAN_CU && await laySoCu(), moi = !K.rong; K.rong = 1; luuKho(); if (moi || ve) veT(); return; }
+      if (r.ok && r.rong) { const moi = !K.rong; K.rong = 1; luuKho(); if (moi) veT(); return; }
       if (r.ok) { const cu = S; K.rong = 0; if (S && S.hs.length) try { localStorage.setItem(KHO + '_luu', JSON.stringify({ v: 2, S })); } catch (e) { /* bỏ qua */ } S = apDung(sTrong(), r.td); K.ver = r.ver; K.hang = []; await timGop(cu); }
     } else {
       const g = K.dang || (K.hang.length ? (K.dang = { rid: uid(), n: Math.min(400, K.hang.length) }) : null); luuKho();
       r = await goi('dongBo', { ver: K.ver, td: g ? K.hang.slice(0, g.n) : [], rid: g && g.rid });
       if (r.ok) { if (g) { K.hang = K.hang.slice(g.n); delete K.dang; } apDung(S, r.td); apDung(S, K.hang); K.ver = r.ver; }
     }
-    if (r.ok) { K.luc = Date.now(); if (r.ng) K.ng = r.ng; luuKho(); if (r.td.length) khiDoi(r.td); } else if (r.code === 'AUTH') { K.tk = null; luuKho(); veT(); }
+    if (r.ok) { K.luc = Date.now(); capKhoa(); if (r.ng) K.ng = r.ng; luuKho(); if (r.td.length) khiDoi(r.td); } else if (r.code === 'AUTH') { K.tk = null; luuKho(); veT(); }
   } finally { dangDB = false; }
   if (K.hang.length && r && r.ok) henDongBo(0); else if (K.hang.length) henDongBo(15000);
 }
-async function duaLen() { // lần đầu: đưa toàn bộ sổ lên máy chủ. Máy này chưa có sổ thì dùng bản lưu trong kho
+async function duaLen() { // lần đầu: đưa toàn bộ sổ lên máy chủ
   while (dangDB) await new Promise(r => setTimeout(r, 150));
   const r = await goi('dongBo', { ver: 0, td: [] }); if (!r.ok) return 'MANG';
   if (!r.rong) { K.rong = K.ver = 0; await dongBo(); return 'CO'; } // máy khác vừa đưa lên: lấy sổ đó về
-  if (!S.hs.length) { if (!await laySoCu()) return 'MANG'; S = JSON.parse(JSON.stringify(BAN_CU.S)); }
   while (dangDB) await new Promise(r => setTimeout(r, 150));
   K.hang = soSanh(sTrong(), S); K.rong = 0; delete K.dang; K.ver = 1; luuKho(); await dongBo();
 }

@@ -49,7 +49,7 @@ const tinNhan = (id, ym) => {
 };
 // mỗi lớp một link cố định, không theo tháng: trang tự hiện tháng cô đang thu
 const GOC = location.origin + location.pathname.replace(/[^/]*$/, '');
-const linkLop = id => `${GOC}?lop=${ma(id)}`, linkGon = id => linkLop(id).replace(/^https?:\/\//, '');
+const linkLop = id => `${GOC}?lop=${ma(id)}${lop(id).k ? '-' + lop(id).k : ''}`, linkGon = id => linkLop(id).replace(/^https?:\/\//, '');
 const lichGon = c => c.lich.map(l => `${hoa(THU_CHU[l.d])} ${l.s}`).join(', ');
 const tenLop = c => (/^lớp/i.test(c.ten) ? 'l' + c.ten.slice(1) : 'lớp ' + c.ten) + (c.lich.length ? ` (${c.lich.map(l => `${THU_CHU[l.d]} ${l.s}`).join(', ')})` : '');
 function qrSvg(t, nhan) {
@@ -106,8 +106,7 @@ const demGop = td => { const m = b => td.filter(t => t.b === b && t.v).length, a
 function theSo(si) {
   if (K.gop) return `<div class="moi3"><b>Phần ghi thêm</b><span>Trên máy này, cô đã ghi ${demGop(K.gop)} chưa có trong sổ trên mạng.</span><div class="hangnut0"><button class="nut" data-a="gop">Thêm vào sổ</button><button class="nut vien" data-a="bogop">Không thêm</button></div></div>`;
   if (!K.rong) return '';
-  const o = !S.hs.length && BAN_CU && BAN_CU.S, so = o ? new Set(o.lop.filter(dangMo).flatMap(c => trongLop(o, c.id).map(x => x.id))).size : 0;
-  return `<div class="moi3"><b>Sổ trên mạng còn trống</b>${o ? `<span>Bản sổ ngày ${BAN_CU.ngay.replace(/^0|(?<=\/)0/g, '')} có ${so} học sinh, ${o.lop.filter(dangMo).length} lớp.</span><button class="nut" data-a="dualen">Đưa sổ lên mạng</button><small>Nếu cô đã điểm danh thêm trên máy khác, cô có thể mở app trên máy đó để thêm vào sổ sau.</small>` : S.hs.length ? `<span>Máy này có ${si} học sinh, ${lopMo().length} lớp, ${S.thu.length} khoản đã đóng. Cô chỉ bấm nút dưới trên máy vẫn dùng để điểm danh hằng ngày.</span><button class="nut" data-a="dualen">Đưa sổ lên mạng</button>` : '<span>Máy này chưa có sổ. Cô mở app trên máy vẫn dùng để điểm danh hằng ngày rồi đưa sổ lên mạng từ máy đó.</span>'}</div>`;
+  return `<div class="moi3"><b>Sổ trên mạng còn trống</b>${S.hs.length ? `<span>Máy này có ${si} học sinh, ${lopMo().length} lớp, ${S.thu.length} khoản đã đóng. Cô chỉ bấm nút dưới trên máy vẫn dùng để điểm danh hằng ngày.</span><button class="nut" data-a="dualen">Đưa sổ lên mạng</button>` : '<span>Máy này chưa có sổ. Cô mở app trên máy vẫn dùng để điểm danh hằng ngày rồi đưa sổ lên mạng từ máy đó.</span>'}</div>`;
 }
 function vTong() {
   const cs = lopMo(), si = new Set(cs.flatMap(c => trongLop(S, c.id).map(x => x.id))).size, t = cs.map(c => tongLop(c, THANG)), phai = t.reduce((a, x) => a + x.phai, 0), thu = t.reduce((a, x) => a + x.thu, 0);
@@ -301,6 +300,7 @@ function ghi(t, f, giu, them) {
   const cu = JSON.parse(JSON.stringify(S)); f(); const td = soSanh(cu, S); truoc = { cu, td: soSanh(S, cu) };
   if (td.length) xepHang(td); if (!giu) V.mo = null; veT(); bao(t, td.length > 0, them);
 }
+const giuKhoa = ds => ds.forEach(c => { const l = lop(c.id); if (l && l.k) c.k = l.k; }); // hoàn tác hay khôi phục sổ thì link các lớp vẫn giữ nguyên
 const maMoi = () => 'TM' + String(Math.max(0, ...S.hs.map(x => +x.ma.slice(2) || 0)) + 1).padStart(3, '0');
 // trùng tên với em đang học lớp khác thì coi là cùng một em; bấm "Em khác" để tách
 function themEm(ten, ids, tu, moi) {
@@ -361,7 +361,7 @@ const A = {
       if (F.fphi !== phiLop(c, F.thang)) { const den = congThang(F.thang, -1); if (!c.tu || den >= c.tu.slice(0, 7)) c.phiCu = [...(c.phiCu || []).filter(g => g.den < den), { den, phi: phiLop(c, den) }]; else delete c.phiCu; c.phi = F.fphi; }
       Object.assign(c, { ten, khoi: F.khoi }); });
     const g = F.khoi + (lich[0] ? THU[lich[0].d] : 'M'), co = k => S.lop.some(c => c.id === k || c.vt === k); let id = g, i = 1; while (co(id)) id = g + 'ABCDEFGHIK'[i++]; const ds = tenMoi(F.fds), tu = F.ftul || HOM_NAY;
-    ghi(`Đã tạo lớp ${id}`, () => { S.lop.push({ id, ten, khoi: F.khoi, lich, phi: F.fphi, tu, thu: tu.slice(0, 7) }); ds.forEach(x => themEm(x, [id], tu)); }); Object.assign(V, { muc: 'lop', lop: id, ym: tu.slice(0, 7) }); mo('zalo', { id, moi: true }); },
+    ghi(`Đã tạo lớp ${id}`, () => { S.lop.push({ id, k: taoKhoa(id), ten, khoi: F.khoi, lich, phi: F.fphi, tu, thu: tu.slice(0, 7) }); ds.forEach(x => themEm(x, [id], tu)); }); Object.assign(V, { muc: 'lop', lop: id, ym: tu.slice(0, 7) }); mo('zalo', { id, moi: true }); },
   xoalop: k => { ghi(`Đã xoá lớp ${ma(k)}`, () => { lop(k).dong = HOM_NAY; }); if (V.lop === k) V.lop = null; if (V.phiLop === k) V.phiLop = null; veT(); bao(`Đã xoá lớp ${ma(k)}`, true); },
   molai: k => ghi(`Đã mở lại lớp ${ma(k)}`, () => { delete lop(k).dong; }),
   mobot: k => mo('bot', { k, fthoi: congNgay(HOM_NAY, 1) }),
@@ -394,7 +394,7 @@ const A = {
   taibang: k => { const d = bangPhi(k); taiTep(new Blob(['\ufeff' + d.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n')], { type: 'text/csv' }), `Hoc-phi-${V.ym}${k ? '-' + ma(k) : ''}.csv`); bao('Đã tải bảng học phí'); },
   linkrieng: k => { const [h, id] = k.split('|'); saoChep(`${linkLop(id)}&con=${hs(h).ma}`, () => bao(`Đã chép link của ${hs(h).ten}`)); },
   xemph: k => { luuKho(); window.open(`${GOC}?lop=${ma(k)}&xem=${V.ym}`, '_blank'); },
-  hoantac: () => { if (!truoc) return; apDung(S, truoc.td); xepHang(truoc.td); truoc = null; veT(); bao('Đã hoàn tác'); },
+  hoantac: () => { if (!truoc) return; giuKhoa(truoc.td.filter(t => t.b === 'lop' && t.v).map(t => t.v)); apDung(S, truoc.td); xepHang(truoc.td); truoc = null; veT(); bao('Đã hoàn tác'); },
   // cài đặt
   dongbo: () => { dongBo().then(() => { if (K.rong) return di('lop'); veT(); bao(K.hang.length ? 'Chưa gửi được. App sẽ tự thử lại khi có mạng.' : 'Sổ đã khớp với sổ trên mạng'); }); },
   dualen: async (k, b) => { b.disabled = true; b.textContent = 'Đang đưa sổ lên mạng'; const r = await duaLen(); veT(); bao(r === 'MANG' ? 'Chưa kết nối được. Cô thử lại khi có mạng.' : r === 'CO' ? 'Sổ đã có trên mạng. App vừa lấy về máy này.' : K.hang.length ? 'App đang gửi tiếp phần còn lại.' : 'Sổ đã lên mạng'); hoiMay(); },
@@ -402,7 +402,7 @@ const A = {
   suatk: () => mo('suatk', { fso: (S.cd.tk || {}).so || '', ftk: (S.cd.tk || {}).ten || '' }), luutk: () => { const so = V.F.fso.replace(/\s/g, ''), ten = khongDau(V.F.ftk).toUpperCase().trim(); if (!/^\w{6,19}$/.test(so) || !ten) return bao('Cô xem lại số tài khoản và tên chủ tài khoản.'); ghi('Đã đổi tài khoản nhận tiền', () => { S.cd.tk = { bin: '970407', nganHang: 'Techcombank', ma: 'tcb', so, ten }; }); },
   nhac: () => ghi(S.cd.nhac ? 'Đã tắt nhắc điểm danh' : 'Đã bật nhắc điểm danh', () => { S.cd.nhac = S.cd.nhac ? 0 : 1; }), lopdong: () => mo('lopdong'), banluu: () => mo('banluu'),
   taisao: () => { taiTep(new Blob([JSON.stringify({ v: 2, ngay: HOM_NAY, S })], { type: 'application/json' }), `So-Lop-Van-${HOM_NAY}.json`); bao('Đã tải bản lưu'); },
-  napsao: () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { try { const m = chuyenSoCu(JSON.parse(await i.files[0].text()), HOM_NAY); if (!m.lop || !m.hs) throw 0; ghi(`Đã nạp sổ có ${m.hs.length} học sinh`, () => { S = m; }); } catch (e) { bao('Tệp này không phải bản lưu của sổ.'); } }; i.click(); },
+  napsao: () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { try { const m = chuyenSoCu(JSON.parse(await i.files[0].text()), HOM_NAY); if (!m.lop || !m.hs) throw 0; giuKhoa(m.lop); ghi(`Đã nạp sổ có ${m.hs.length} học sinh`, () => { S = m; }); } catch (e) { bao('Tệp này không phải bản lưu của sổ.'); } }; i.click(); },
   noibao: () => mo('noibao', {}), chepbao: k => saoChep(k === 'dc' ? diaChiBao() : NOI_BAO, () => bao('Đã chép')),
   kiembao: async () => { await hoiMay(); veT(); const l = V.may && V.may.bao; bao(l && Date.now() - l < 6e5 ? `Đã nối xong. Điện thoại vừa báo lúc ${gioPhut(l)}` : 'Chưa nhận được thông báo nào. Cô bấm chạy thử trong MacroDroid rồi kiểm tra lại.'); },
   doibao: async () => { const r = await goi('may', { doiBao: 1 }); if (!r.ok) return bao('Chưa kết nối được. Cô thử lại khi có mạng.'); V.may.khoaBao = r.khoaBao; veT(); bao('Đã đổi địa chỉ. Cô dán địa chỉ mới vào MacroDroid.'); },
