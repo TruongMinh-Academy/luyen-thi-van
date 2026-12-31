@@ -465,7 +465,7 @@ const hoiMay = async () => { if (!MC || !K.tk) return; const s = 'serviceWorker'
 const catPhien = () => { if ('caches' in window && V.may && V.may.baoMay) caches.open('lop-van-phien').then(c => c.put('phien', new Response(JSON.stringify({ mayChu: new URL(MC, location.href).href, tk: K.tk, may: V.may.may })))).catch(() => {}); };
 
 /* ---------- link cập nhật sổ: quan-ly.html#sua=<danh sách thay đổi>, gửi riêng cho cô, không nằm trong kho ---------- */
-// mỗi việc: ['ten', mã, tên mới] ['them', lớp, tên, từ ngày] (luôn là học sinh mới, dù trùng tên em lớp khác) ['bot', mã, lớp, từ ngày] ['phi', mã, lớp, tháng, tiền] ['vang', mã, lớp, ngày] ['nghi', lớp, tháng, lý do, ngày nếu biết]
+// mỗi việc: ['ten', mã, tên mới] ['them', lớp, tên, từ ngày] (luôn là học sinh mới, dù trùng tên em lớp khác) ['bot', mã, lớp, từ ngày] ['tach', mã, lớp, từ ngày] ['phi', mã, lớp, tháng, tiền] ['vang', mã, lớp, ngày] ['nghi', lớp, tháng, lý do, ngày nếu biết]
 // ['so', lớp, tháng hoặc [tháng gộp, tháng thu], số buổi thực học, lý do nghỉ] ['gio', lớp, giờ vào, giờ ra, từ ngày] ['gia', lớp, tháng, tiền]; thêm '?' ở đầu là việc phải xác nhận, chọn mới sửa
 // chỉ sửa được học sinh và buổi học; việc nào sổ đã có thì bỏ qua, nên mở lại link nhiều lần không ghi thừa
 const docSua = c => { try { const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0)))); return Array.isArray(j) && j.every(Array.isArray) ? j : null; } catch (e) { return null; } };
@@ -473,6 +473,11 @@ const noiVa = a => a.join(', ').replace(/, ([^,]*)$/, ' và $1');
 const VIEC_SUA = {
   ten: ([ma, ten]) => { const x = S.hs.find(o => o.ma === ma); return x && x.ten !== ten && { t: x.ten, n: `Đổi tên thành ${ten}`, lam: () => { x.ten = ten; } }; },
   them: ([id, ten, tu]) => lop(id) && !trongLop(S, id).some(x => x.ten.toLowerCase() === ten.toLowerCase()) && { t: ten, n: `Thêm vào ${tenLop(lop(id))}, học từ ${ngayGon(tu)}`, lam: () => themEm(ten, [id], tu, 1) },
+  // hai em trùng tên bị ghi thành một: tách lớp này ra thành học sinh riêng, mang theo buổi nghỉ và khoản đã đóng của lớp
+  tach: ([m, id, tu]) => { const x = trongLop(S, id).find(o => o.ma === m); return x && x.lop.length > 1 && { t: x.ten, n: `Tách riêng học sinh ${tenLop(lop(id))}`, lam: () => {
+    x.lop = x.lop.filter(i => i !== id); x.tu = { ...x.tu }; delete x.tu[id]; themEm(x.ten, [id], tu, 1); const y = S.hs[S.hs.length - 1];
+    if ((x.phi || {})[id] != null) { y.phi = { [id]: x.phi[id] }; x.phi = { ...x.phi }; delete x.phi[id]; }
+    for (const k in S.vang) if (k.startsWith(`${x.id}|${id}|`)) { S.vang[y.id + k.slice(x.id.length)] = S.vang[k]; delete S.vang[k]; } S.thu.forEach(p => { if (p.hs === x.id && p.lop === id) p.hs = y.id; }); } }; },
   bot: ([m, id, tu]) => { const x = trongLop(S, id).find(o => o.ma === m); return x && { t: x.ten, n: `Thôi học ${tenLop(lop(id))} từ ${ngayGon(tu)}`, lam: () => { x.thoi = { ...x.thoi, [id]: tu }; } }; },
   phi: ([m, id, ym, v]) => { const x = trongLop(S, id).find(o => o.ma === m); return x && phiCua(S, x, id, ym) !== v && { t: x.ten, n: `Học phí ${vnd(v)}/buổi, ${tenLop(lop(id))}, từ tháng ${+ym.slice(5)}`, lam: () => datPhi(x, id, ym, v) }; },
   vang: ([m, id, n]) => { const x = trongLop(S, id).find(o => o.ma === m), k = x && `${x.id}|${id}|${n}`; return x && !S.vang[k] && { t: x.ten, n: `Nghỉ buổi ${ngayGon(n)}, ${tenLop(lop(id))}`, lam: () => { S.vang[k] = 1; } }; },
@@ -495,7 +500,7 @@ A.batsua = k => { V.F.bat = { ...V.F.bat, [k]: !(V.F.bat || {})[k] }; V.suaF = V
 A.ghisua = () => { const d = viecSua().filter(o => o.bat), lam = d.filter(o => !o.thieu), con = d.filter(o => o.thieu).map(o => o.thieu); if (!lam.length) return bao(con.length ? `Chọn ngày nghỉ của lớp ${noiVa(con)}.` : 'Chưa chọn mục nào.'); ghi(con.length ? `Đã cập nhật sổ. Lớp ${noiVa(con)} chưa chọn đủ ngày nghỉ.` : 'Đã cập nhật sổ', () => lam.forEach(o => o.lam())); };
 const coSua = () => K.sua && (!MC || (K.tk && K.ver && !K.rong)), hienSua = () => { if (coSua()) mo('sua', V.suaF || {}); };
 // giữ danh sách trên máy tới khi ghi xong: lỡ đóng bảng thì trang Tổng quan còn nhắc
-const theSua = () => { const n = coSua() ? viecSua().length : 0; return n ? `<div class="moi3"><b>Thay đổi chưa cập nhật</b><span>Còn ${n} thay đổi về học sinh, lịch học và học phí.</span><div class="hangnut0"><button class="nut" data-a="mosua">Cập nhật sổ</button><button class="nut vien" data-a="bosua">Bỏ qua</button></div></div>` : ''; };
+const theSua = () => { const d = coSua() ? viecSua() : [], n = d.length, k = d.filter(o => o.thieu).length; return n ? `<div class="moi3"><b>Thay đổi chưa cập nhật</b><span>${k ? `Còn ${k} lớp chưa chọn ngày nghỉ nên học phí vẫn tính cả những buổi nghỉ.` : `Còn ${n} thay đổi về học sinh, lịch học và học phí.`}</span><div class="hangnut0"><button class="nut" data-a="mosua">Cập nhật sổ</button><button class="nut vien" data-a="bosua">Bỏ qua</button></div></div>` : ''; };
 A.mosua = () => hienSua();
 A.bosua = () => { delete K.sua; V.suaF = null; luuKho(); veT(); };
 
