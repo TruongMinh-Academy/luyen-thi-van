@@ -114,7 +114,7 @@ function vTong() {
   const nay = lopNgay(HOM_NAY), nhom = V.nhom === 'thu' ? TUAN.map(d => ({ t: THU_DAI[d], nay: d === thuCua(HOM_NAY), c: cs.filter(c => c.lich.some(l => +l.d === d)).sort((a, b) => a.lich[0].s < b.lich[0].s ? -1 : 1) }))
     : [...new Set(cs.map(c => c.khoi))].sort((a, b) => b - a).map(k => ({ t: 'Khối ' + k, c: cs.filter(c => c.khoi === k) }));
   const chua = cs.filter(c => !c.lich.length); if (V.nhom === 'thu' && chua.length) nhom.push({ t: 'Chưa có lịch', c: chua });
-  return `${theSo(si)}${DA_CAI || K.anCai ? '' : `<div class="moicai"><img src="icons/icon-192.png" alt="" width="44" height="44"><div><b>Cài app lên điện thoại</b><span>Mở nhanh từ màn hình chính</span></div><button class="nut nho" data-a="caiapp">Cài app</button><button class="xoa" data-a="ancai" aria-label="Ẩn">${IC.x}</button></div>`}
+  return `${theSo(si)}${theSua()}${DA_CAI || K.anCai ? '' : `<div class="moicai"><img src="icons/icon-192.png" alt="" width="44" height="44"><div><b>Cài app lên điện thoại</b><span>Mở nhanh từ màn hình chính</span></div><button class="nut nho" data-a="caiapp">Cài app</button><button class="xoa" data-a="ancai" aria-label="Ẩn">${IC.x}</button></div>`}
   <div class="dau"><div class="lon"><b>${si}</b><span>học sinh</span></div><div class="lon"><b>${cs.length}</b><span>lớp</span></div>
     <button class="thuve" data-a="muc" data-k="phi"><span>Học phí tháng ${+THANG.slice(5)}</span><b>${gon(thu)} <small>/ ${gon(phai)}</small></b><span class="thanh"><i style="width:${phai ? thu / phai * 100 : 0}%"></i></span></button></div>
   <div class="hangtd"><h2>Sĩ số từng lớp</h2><div class="chuyen" role="group" aria-label="Cách xếp"><button data-a="nhom" data-k="thu" aria-pressed="${V.nhom === 'thu'}">Theo thứ</button><button data-a="nhom" data-k="khoi" aria-pressed="${V.nhom === 'khoi'}">Theo khối</button></div></div>
@@ -465,35 +465,39 @@ const hoiMay = async () => { if (!MC || !K.tk) return; const s = 'serviceWorker'
 const catPhien = () => { if ('caches' in window && V.may && V.may.baoMay) caches.open('lop-van-phien').then(c => c.put('phien', new Response(JSON.stringify({ mayChu: new URL(MC, location.href).href, tk: K.tk, may: V.may.may })))).catch(() => {}); };
 
 /* ---------- link cập nhật sổ: quan-ly.html#sua=<danh sách thay đổi>, gửi riêng cho cô, không nằm trong kho ---------- */
-// mỗi việc: ['ten', mã, tên mới] ['them', lớp, tên, từ ngày] ['bot', mã, lớp, từ ngày] ['phi', mã, lớp, tháng, tiền] ['vang', mã, lớp, ngày] ['nghi', lớp, tháng, lý do, ngày nếu biết]
+// mỗi việc: ['ten', mã, tên mới] ['them', lớp, tên, từ ngày] (luôn là học sinh mới, dù trùng tên em lớp khác) ['bot', mã, lớp, từ ngày] ['phi', mã, lớp, tháng, tiền] ['vang', mã, lớp, ngày] ['nghi', lớp, tháng, lý do, ngày nếu biết]
 // ['so', lớp, tháng hoặc [tháng gộp, tháng thu], số buổi thực học, lý do nghỉ] ['gio', lớp, giờ vào, giờ ra, từ ngày] ['gia', lớp, tháng, tiền]; thêm '?' ở đầu là việc phải xác nhận, chọn mới sửa
 // chỉ sửa được học sinh và buổi học; việc nào sổ đã có thì bỏ qua, nên mở lại link nhiều lần không ghi thừa
 const docSua = c => { try { const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0)))); return Array.isArray(j) && j.every(Array.isArray) ? j : null; } catch (e) { return null; } };
 const noiVa = a => a.join(', ').replace(/, ([^,]*)$/, ' và $1');
 const VIEC_SUA = {
   ten: ([ma, ten]) => { const x = S.hs.find(o => o.ma === ma); return x && x.ten !== ten && { t: x.ten, n: `Đổi tên thành ${ten}`, lam: () => { x.ten = ten; } }; },
-  them: ([id, ten, tu]) => lop(id) && !trongLop(S, id).some(x => x.ten.toLowerCase() === ten.toLowerCase()) && { t: ten, n: `Thêm vào ${tenLop(lop(id))}, học từ ${ngayGon(tu)}`, lam: () => themEm(ten, [id], tu) },
+  them: ([id, ten, tu]) => lop(id) && !trongLop(S, id).some(x => x.ten.toLowerCase() === ten.toLowerCase()) && { t: ten, n: `Thêm vào ${tenLop(lop(id))}, học từ ${ngayGon(tu)}`, lam: () => themEm(ten, [id], tu, 1) },
   bot: ([m, id, tu]) => { const x = trongLop(S, id).find(o => o.ma === m); return x && { t: x.ten, n: `Thôi học ${tenLop(lop(id))} từ ${ngayGon(tu)}`, lam: () => { x.thoi = { ...x.thoi, [id]: tu }; } }; },
   phi: ([m, id, ym, v]) => { const x = trongLop(S, id).find(o => o.ma === m); return x && phiCua(S, x, id, ym) !== v && { t: x.ten, n: `Học phí ${vnd(v)}/buổi, ${tenLop(lop(id))}, từ tháng ${+ym.slice(5)}`, lam: () => datPhi(x, id, ym, v) }; },
   vang: ([m, id, n]) => { const x = trongLop(S, id).find(o => o.ma === m), k = x && `${x.id}|${id}|${n}`; return x && !S.vang[k] && { t: x.ten, n: `Nghỉ buổi ${ngayGon(n)}, ${tenLop(lop(id))}`, lam: () => { S.vang[k] = 1; } }; },
   nghi: ([id, ym, ly, n], i) => { const b = lop(id) ? buoiThang(S, id, ym) : [], co = b.filter(o => !o.nghi); if (!co.length || (n ? !co.some(o => o.ngay === n) : co.length < b.length)) return null;
-    const c = n || (V.F.chon || {})[i]; return { t: `${hoa(tenLop(lop(id)))} nghỉ 1 buổi trong tháng ${+ym.slice(5)}`, n: n ? `Ngày ${ngayGon(n)}` : 'Chọn ngày lớp nghỉ', chon: n ? null : co.map(o => o.ngay), c, thieu: !c && ma(id), lam: () => { S.nghiLop[`${id}|${c}`] = ly; } }; },
+    const c = n || ((V.F || {}).chon || {})[i]; return { t: `${hoa(tenLop(lop(id)))} nghỉ 1 buổi trong tháng ${+ym.slice(5)}`, n: n ? `Ngày ${ngayGon(n)}` : 'Chọn ngày lớp nghỉ', chon: n ? null : co.map(o => o.ngay), c, thieu: !c && ma(id), lam: () => { S.nghiLop[`${id}|${c}`] = ly; } }; },
   so: ([id, yms, n, ly], i) => { const c = lop(id); if (!c) return null; yms = [].concat(yms); const [g, y] = yms.length > 1 ? yms : ['', yms[0]], b = yms.flatMap(ym => buoiThang(S, id, ym)), cu = b.filter(o => o.nghi).map(o => o.ngay); if (b.length - cu.length === n && thangGop(c, y) === g) return null;
-    const ch = ((V.F.chon || {})[i] || cu).filter(d => b.some(o => o.ngay === d)), du = b.length - n - ch.length;
+    const ch = (((V.F || {}).chon || {})[i] || cu).filter(d => b.some(o => o.ngay === d)), du = b.length - n - ch.length;
     return { t: hoa(tenLop(c)), n: g ? `Thu gộp tháng ${+g.slice(5)} và tháng ${+y.slice(5)}, tổng ${n} buổi` : `Tháng ${+y.slice(5)}, ${n} buổi`, n2: du > 0 ? `Chọn ${du === 1 ? '' : du + ' '}ngày lớp nghỉ` : du < 0 ? `Bỏ chọn ${-du} ngày` : ch.length ? `Lớp nghỉ ngày ${noiVa(ch.map(ngayGon))}` : '', chon: b.map(o => o.ngay), c: ch, toi: b.length - n, thieu: du && ma(id),
       lam: () => { for (const o of b) { const k = `${id}|${o.ngay}`; if (!ch.includes(o.ngay)) delete S.nghiLop[k]; else if (!S.nghiLop[k]) S.nghiLop[k] = ly || 'Lý do khác'; } if (g) c.gop = { ...c.gop, [y]: g }; } }; },
   gio: ([id, s, e, tu]) => { const c = lop(id), l = c && c.lich; return l && l.length === 1 && (l[0].s !== s || l[0].e !== e) && { t: hoa(tenLop(c)), n: `Giờ học mới từ ${s} đến ${e}, áp dụng từ ${ngayGon(tu)}`, lam: () => datLich(c, [{ ...l[0], s, e }], tu) }; },
   gia: ([id, ym, v]) => { const c = lop(id); return c && phiLop(c, ym) !== v && { t: hoa(tenLop(c)), n: `Học phí ${vnd(v)}/buổi từ tháng ${+ym.slice(5)}`, lam: () => datPhiLop(c, ym, v) }; }
 };
-const viecSua = () => (V.sua || []).map((v, i) => { const hoi = v[0] === '?', [k, ...p] = hoi ? v.slice(1) : v, o = VIEC_SUA[k] && VIEC_SUA[k](p, i); return o && { ...o, i, hoi, bat: !hoi || !!(V.F.bat || {})[i] }; }).filter(Boolean);
+const viecSua = () => (K.sua || []).map((v, i) => { const hoi = v[0] === '?', [k, ...p] = hoi ? v.slice(1) : v, o = VIEC_SUA[k] && VIEC_SUA[k](p, i); return o && { ...o, i, hoi, bat: !hoi || !!((V.F || {}).bat || {})[i] }; }).filter(Boolean);
 NGAN.sua = () => { const d = viecSua(), chinh = d.filter(o => !o.hoi), hoi = d.filter(o => o.hoi), ngay = o => [].concat(o.c || []);
   const hang = o => `<div class="hangem"><div class="tenhs"><b>${esc(o.t)}</b><span>${esc(o.n)}</span>${o.n2 ? `<span class="${o.thieu ? 'do' : 'xanh'}">${esc(o.n2)}</span>` : ''}${o.chon ? `<div class="chon">${o.chon.map(n => `<button class="em${ngay(o).includes(n) ? ' c' : ''}" data-a="chonsua" data-k="${o.i}|${n}" aria-pressed="${ngay(o).includes(n)}">${ngayGon(n)}</button>`).join('')}</div>` : ''}</div></div>`;
   return `<h2>Cập nhật sổ</h2>${d.length ? `<p class="mo">Xem lại các thay đổi rồi bấm Cập nhật sổ.</p>${chinh.length ? `<div class="dsem">${chinh.map(hang).join('')}</div>` : ''}${hoi.length ? `<div class="muc2"><h3>Cần xác nhận</h3><p class="mo">Chọn mục đúng. Mục không chọn vẫn giữ nguyên trong sổ.</p>${hoi.map(o => `<label class="xacnhan"><input type="checkbox" data-a="batsua" data-k="${o.i}" ${o.bat ? 'checked' : ''}><span><b>${esc(o.t)}</b>${esc(o.n)}</span></label>`).join('')}</div>` : ''}<button class="nut to" data-a="ghisua">Cập nhật sổ</button>` : '<p class="mo">Sổ đã có đủ các thay đổi này.</p><button class="nut to" data-a="dong">Đóng</button>'}`; };
-A.chonsua = k => { const [i, n] = k.split('|'), o = viecSua().find(o => o.i === +i); if (!o) return; let c = n; if (o.toi != null) { c = o.c.includes(n) ? o.c.filter(d => d !== n) : [...o.c, n]; if (c.length > o.toi && !o.c.includes(n)) c = c.slice(1); c = o.chon.filter(d => c.includes(d)); } V.F.chon = { ...V.F.chon, [i]: c }; veT(); };
-A.batsua = k => { V.F.bat = { ...V.F.bat, [k]: !(V.F.bat || {})[k] }; veT(); };
+A.chonsua = k => { const [i, n] = k.split('|'), o = viecSua().find(o => o.i === +i); if (!o) return; let c = n; if (o.toi != null) { c = o.c.includes(n) ? o.c.filter(d => d !== n) : [...o.c, n]; if (c.length > o.toi && !o.c.includes(n)) c = c.slice(1); c = o.chon.filter(d => c.includes(d)); } V.F.chon = { ...V.F.chon, [i]: c }; V.suaF = V.F; veT(); };
+A.batsua = k => { V.F.bat = { ...V.F.bat, [k]: !(V.F.bat || {})[k] }; V.suaF = V.F; veT(); };
 // lớp chưa chọn đủ ngày nghỉ thì để lại, các việc khác vẫn ghi
 A.ghisua = () => { const d = viecSua().filter(o => o.bat), lam = d.filter(o => !o.thieu), con = d.filter(o => o.thieu).map(o => o.thieu); if (!lam.length) return bao(con.length ? `Chọn ngày nghỉ của lớp ${noiVa(con)}.` : 'Chưa chọn mục nào.'); ghi(con.length ? `Đã cập nhật sổ. Lớp ${noiVa(con)} chưa chọn đủ ngày nghỉ.` : 'Đã cập nhật sổ', () => lam.forEach(o => o.lam())); };
-const hienSua = () => { if (V.sua && (!MC || (K.tk && K.ver && !K.rong))) mo('sua', {}); };
+const coSua = () => K.sua && (!MC || (K.tk && K.ver && !K.rong)), hienSua = () => { if (coSua()) mo('sua', V.suaF || {}); };
+// giữ danh sách trên máy tới khi ghi xong: lỡ đóng bảng thì trang Tổng quan còn nhắc
+const theSua = () => { const n = coSua() ? viecSua().length : 0; return n ? `<div class="moi3"><b>Thay đổi chưa cập nhật</b><span>Còn ${n} thay đổi về học sinh, lịch học và học phí.</span><div class="hangnut0"><button class="nut" data-a="mosua">Cập nhật sổ</button><button class="nut vien" data-a="bosua">Bỏ qua</button></div></div>` : ''; };
+A.mosua = () => hienSua();
+A.bosua = () => { delete K.sua; V.suaF = null; luuKho(); veT(); };
 
 /* ---------- có thay đổi từ máy khác, từ email ngân hàng ---------- */
 function khiDoi(td) {
@@ -512,6 +516,6 @@ T.addEventListener('keydown', e => { if (e.key === 'Escape') { if (V.q) { V.q = 
 let CAI = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); CAI = e; }); addEventListener('appinstalled', () => { CAI = null; A.ancai(); });
 const tinhGiac = () => { if (document.visibilityState !== 'visible') return; if (sangNgay()) { V.ngay = HOM_NAY; V.ym = THANG; veT(); } dongBo(); };
 document.addEventListener('visibilitychange', tinhGiac); addEventListener('online', () => dongBo()); setInterval(tinhGiac, 30000);
-const theoDuong = () => { const h = location.hash.slice(1); if (h.startsWith('sua=')) { history.replaceState(null, '', location.pathname); V.sua = docSua(h.slice(4)); return V.sua ? hienSua() : bao('Link cập nhật bị thiếu ký tự. Cô mở lại link được gửi.'); } const k = { 'diem-danh': 'dd', 'thu-hoc-phi': 'phi', 'tien-ve': 'tien', 'cai-dat': 'cai' }[h]; if (k) { di(k); history.replaceState(null, '', location.pathname + location.search); } }; addEventListener('hashchange', theoDuong);
+const theoDuong = () => { const h = location.hash.slice(1); if (h.startsWith('sua=')) { history.replaceState(null, '', location.pathname); const j = docSua(h.slice(4)); if (j) { K.sua = j; V.suaF = null; luuKho(); } return j ? (veT(), hienSua()) : bao('Link cập nhật bị thiếu ký tự. Cô mở lại link được gửi.'); } const k = { 'diem-danh': 'dd', 'thu-hoc-phi': 'phi', 'tien-ve': 'tien', 'cai-dat': 'cai' }[h]; if (k) { di(k); history.replaceState(null, '', location.pathname + location.search); } }; addEventListener('hashchange', theoDuong);
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'co-tin') dongBo(); }); }
 moSo().then(() => { veT(); theoDuong(); dongBo(); hoiMay(); });
