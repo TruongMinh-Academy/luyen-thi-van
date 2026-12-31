@@ -76,17 +76,17 @@ const MAN = {
   },
   qr: () => { const { x, tien, nd } = tinh(), tk = H.L.tk, b = NH.find(n => n[0] === M.nh);
     return dau(esc(x.ten), 'luibuoi') + `<div class="pm giua"><b class="tienlon">${vnd(tien)}</b><p class="nhan2"><b>${esc(tk.ten)}</b>${esc(tk.nganHang)} ${esc(tk.so)}</p><div class="qr">${qrSvg(vietQR(tk, tien, nd))}</div><p class="nd"><small>Nội dung chuyển khoản</small>${esc(nd)}</p>
-    ${!DT ? '<p class="giai">Các bác mở app ngân hàng trên điện thoại, chọn Quét QR rồi quét mã này ạ. Số tiền và nội dung chuyển khoản sẽ tự hiện ra ạ.</p><button class="nut vien nho" data-p="luuqr">Lưu ảnh QR</button></div>'
-      : !b ? `<h2>Ngân hàng của các bác</h2><p class="giai">Mời các bác chọn ngân hàng để mở app ạ. Máy sẽ nhớ lựa chọn này cho lần sau.</p><div class="nhs">${NH.map(([k, t]) => `<button data-p="nh" data-k="${k}">${t}</button>`).join('')}</div></div>` : cachCK(b)}`; },
+    ${!DT ? '<p class="giai">Các bác mở app ngân hàng trên điện thoại, chọn Quét QR rồi quét mã này. Số tiền và nội dung chuyển khoản sẽ tự hiện ra.</p><button class="nut vien nho" data-p="luuqr">Lưu ảnh QR</button></div>'
+      : !b ? `<h2>Ngân hàng của các bác</h2><p class="giai">Mời các bác chọn ngân hàng để mở app. Máy sẽ nhớ lựa chọn này cho lần sau.</p><div class="nhs">${NH.map(([k, t]) => `<button data-p="nh" data-k="${k}">${t}</button>`).join('')}</div></div>` : cachCK(b)}`; },
   cho: () => { const { x, tien } = tinh(); return dau(esc(x.ten), 'luiqr') + `<div class="pm giua"><b class="tienlon">${vnd(tien)}</b><div class="quay"></div><h1>Đang chờ xác nhận</h1><p>Ngân hàng thường xác nhận trong 1 đến 2 phút.<br>Các bác có thể đóng trang này ạ.</p><button class="nut vien nho" data-p="luiqr">Xem lại mã QR</button></div>`; },
   xong: () => { const p = H.bien, x = emNay(); return dau(esc(x.ten)) + `<div class="pm giua"><div class="tich">${IC.xong}</div><b class="tienlon xanh">${vnd(p.tien)}</b><h1>Đã nhận học phí</h1><div class="bien"><dl><dt>Học sinh</dt><dd>${esc(x.ten)}</dd><dt>Lớp</dt><dd>${esc(H.L.lop.ten)} (${H.L.lop.vt})</dd>${p.muc.filter(m => m.n).map(m => `<dt>Số buổi tháng ${+m.ym.slice(5)}</dt><dd>${m.n}</dd>`).join('')}<dt>Giờ nhận</dt><dd>${p.gio}, ${ngayGon(p.ngay)}</dd></dl></div><p>Cô Thảo cảm ơn các bác ạ!</p>${luuTrang()}<button class="nut vien to" data-p="ve">Chọn con khác</button></div>`; },
 };
 // ba bước trên điện thoại. Android lưu ảnh rồi mở app trong một lần bấm; iPhone phải qua bảng Chia sẻ; trong Zalo không lưu được ảnh thì chụp màn hình
 function cachCK([k, t, tu]) {
-  const la = k === 'khac', b1 = TRONG_APP ? 'Các bác chụp lại màn hình này để giữ mã QR ạ.' : IOS || la ? `Các bác bấm Lưu ảnh QR${IOS ? ', rồi chọn Lưu hình ảnh' : ', ảnh sẽ tự lưu vào máy'} ạ.` : 'Các bác bấm nút bên dưới, ảnh mã QR sẽ tự lưu vào máy và app ngân hàng sẽ mở ra ạ.';
-  const b = [b1, la ? 'Các bác mở app ngân hàng của mình, chọn Quét QR ạ.' : `Các bác đăng nhập app ${t}, chọn Quét QR ạ.`, `Các bác bấm biểu tượng ảnh, chọn ảnh vừa ${TRONG_APP ? 'chụp' : 'lưu'}. Số tiền và nội dung sẽ tự hiện ra ạ.`];
+  const la = k === 'khac', b1 = TRONG_APP ? 'Chụp lại màn hình này để giữ mã QR.' : IOS ? 'Bấm Lưu ảnh QR, rồi chọn Lưu hình ảnh.' : la ? 'Bấm Lưu ảnh QR để lưu ảnh vào máy.' : 'Bấm nút bên dưới để lưu ảnh mã QR và mở app ngân hàng.';
+  const b = [b1, la ? 'Mở app ngân hàng của mình, chọn Quét QR.' : `Đăng nhập app ${t}, chọn Quét QR.`, `Bấm biểu tượng ảnh, chọn ảnh vừa ${TRONG_APP ? 'chụp' : 'lưu'}. Số tiền và nội dung chuyển khoản sẽ tự hiện ra.`];
   const luu = `<button class="nut to" data-p="luuqr">Lưu ảnh QR</button>`, mo = c => `<button class="nut to" data-p="moapp">${c}</button>`;
-  return `<h2>Cách chuyển khoản</h2><ol class="buocck">${b.map((x, i) => `<li${H.luu && !i ? ' class="roi"' : ''}>${x}</li>`).join('')}</ol>${tu ? `<p class="giai">App ${t} thường tự điền số tiền và nội dung. Nếu chưa thấy, các bác làm tiếp bước 2 và 3 giúp cô ạ.</p>` : ''}
+  return `<h2>Cách chuyển khoản</h2><p class="giai mocua">Các bác làm theo ba bước dưới đây giúp cô ạ.</p><ol class="buocck">${b.map((x, i) => `<li${H.luu && !i ? ' class="roi"' : ''}>${x}</li>`).join('')}</ol>${tu ? `<p class="giai">App ${t} thường tự điền số tiền và nội dung chuyển khoản. Nếu chưa thấy, làm tiếp bước 2 và 3.</p>` : ''}
     <div class="nhs haichu"><button class="chu" data-p="doinh">Đổi ngân hàng</button><button class="chu" data-p="chepstk">Chép số tài khoản</button><button class="chu" data-p="chepnd">Chép nội dung</button>${H.luu && !la ? '<button class="chu" data-p="luuqr">Lưu ảnh QR</button>' : ''}</div></div>
     ${la && TRONG_APP ? '' : `<footer class="pf">${la ? luu : TRONG_APP ? mo('Mở app ' + t) : IOS ? (H.luu ? mo('Mở app ' + t) : luu) : mo('Lưu QR, mở ' + t)}</footer>`}`;
 }
@@ -94,7 +94,7 @@ const cuaNha = () => `<div class="conluu">${M.con.map(c => `<button data-p="moc"
 function khop(ten, q) { q = khongDau(q).toLowerCase().trim(); if (!q) return true; const w = khongDau(ten).toLowerCase().split(/\s+/); return q.split(/\s+/).every(t => w.some(x => x.startsWith(t))) || (q.length >= 3 && w.join(' ').includes(q)) || (q.length >= 2 && !q.includes(' ') && w.map(x => x[0]).join('').includes(q)); }
 function veP() {
   const a = document.activeElement, id = a && a.id, p = id && a.selectionStart, y = $('.pm', P)?.scrollTop, cu = P.dataset.buoc;
-  P.innerHTML = MAN[H.buoc]() + (H.anh ? `<div class="phuanh"><div><img src="${H.anh}" alt="Ảnh mã QR học phí"><p>Các bác nhấn giữ vào ảnh rồi chọn Lưu ảnh ạ.</p><div class="doi"><a class="nut" href="${H.anh}" download="hoc-phi-${H.con}.png">Tải ảnh</a><button class="nut vien" data-p="donganh">Đóng</button></div></div></div>` : '') + '<div class="tt" aria-live="polite"></div>';
+  P.innerHTML = MAN[H.buoc]() + (H.anh ? `<div class="phuanh"><div><img src="${H.anh}" alt="Ảnh mã QR học phí"><p>Nhấn giữ ảnh rồi chọn Lưu ảnh.</p><div class="doi"><a class="nut" href="${H.anh}" download="hoc-phi-${H.con}.png">Tải ảnh</a><button class="nut vien" data-p="donganh">Đóng</button></div></div></div>` : '') + '<div class="tt" aria-live="polite"></div>';
   P.dataset.buoc = H.buoc; if (cu === H.buoc && y) $('.pm', P).scrollTop = y;
   if (id && document.getElementById(id)) { const b = document.getElementById(id); b.focus({ preventScroll: true }); try { b.setSelectionRange(p, p); } catch (e) { /* bỏ qua */ } }
 }

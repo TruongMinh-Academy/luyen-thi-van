@@ -6,6 +6,8 @@
 - **Máy chủ**: Google Apps Script, mã ở `may-chu/nguon.js`. Sửa `nguon.js` hoặc `chung.js` ⇒ chạy `node tools/dung-may-chu.mjs` để ghép lại `may-chu/Code.gs`.
 - `du-lieu-cu.js` chuyển dữ liệu app cũ sang dạng mới.
 
+**Chữ với phụ huynh**: nhẹ nhàng, lễ độ, nhưng mỗi màn hướng dẫn chỉ một chữ "ạ" ở câu mở đầu; các bước viết gọn, không lặp "Các bác" (người dùng góp ý 31/12/2026).
+
 ## Trạng thái
 Máy chủ đã triển khai và nối vào `cau-hinh.js` (30/12/2026). Trang phụ huynh chỉ đọc từ sổ trên mạng. `mayChu` để trống ⇒ app của cô lưu trên máy đang dùng, không tự ghi nhận chuyển khoản. Sửa máy chủ: dán lại `may-chu/Code.gs`, Quản lý tuỳ chọn triển khai ▸ bút chì ▸ Phiên bản mới để giữ nguyên địa chỉ.
 
