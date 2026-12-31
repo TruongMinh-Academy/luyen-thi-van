@@ -40,13 +40,13 @@ function tongLop(c, ym) {
   const phai = em.reduce((a, e) => a + e.k.n * e.k.phi, 0), thu = em.reduce((a, e) => a + Math.min(e.k.da, e.k.n) * e.k.phi, 0);
   return { em, si: trongLop(S, c.id).length, phai, thu, du: em.filter(e => e.k.n && !e.k.con).length, buoi: buoiThang(S, c.id, ym) };
 }
-/* ---- tin nhắn thu học phí: lời người dùng chốt 30/12/2026, không tự sửa câu chữ ---- */
+/* ---- tin nhắn thu học phí: lời người dùng chốt 30/12/2026, gọn lại 31/12/2026 (số buổi, tháng chỉ nói một lần), không tự sửa câu chữ ---- */
 const XUNG = { co: ['Cô Thảo xin chào các bác ạ!', 'cô', 'Cô nhờ'], em: ['Em Thảo kính chào các bác ạ!', 'em', 'Em xin nhờ'] };
 const thangGop = (c, ym) => (c.gop || {})[ym] || ''; // lớp thu gộp: tháng ym thu luôn cả tháng này
 const tinNhan = (id, ym) => {
   const c = lop(id), g = thangGop(c, ym), b = [...(g ? buoiThang(S, id, g) : []), ...buoiThang(S, id, ym)], hoc = b.filter(x => !x.nghi), nghi = g ? [] : b.filter(x => x.nghi), phi = phiLop(c, ym), T2 = g && `tháng ${+g.slice(5)} và tháng ${+ym.slice(5)}`;
   const [chao, x, nho] = XUNG[S.cd.xung || 'co'], X = hoa(x);
-  return `${chao}\n\n${X} xin gửi lại các bác thông tin học phí của lớp trong ${T2 || 'tháng ' + +ym.slice(5)} ạ:\n${hoa(tenLop(c))}\nHọc phí ${T2 || thangChu(ym)}\n${hoc.length} buổi × ${vnd(phi)}/buổi\nHọc đủ ${hoc.length} buổi: ${vnd(hoc.length * phi)}${nghi.length ? `\nNgày ${nghi.map(b => ngayGon(b.ngay)).join(', ')} lớp nghỉ, ${x} không tính học phí ${nghi.length > 1 ? 'các buổi' : 'buổi'} đó.` : ''}\n\n${T2 ? `Cả hai tháng, lớp mình học ${hoc.length} buổi.` : `Lớp mình tháng này học ${hoc.length} buổi.`} Các bác chủ động trừ đi số buổi nghỉ của các con (nếu có) giúp ${x} ạ.\n\n${nho} các bác quét mã QR của lớp hoặc bấm vào link dưới đây, rồi chọn tên con để lấy mã QR chuyển khoản riêng của con.\n${linkLop(id)}\n\n${X} Thảo cảm ơn các bác nhiều!`;
+  return `${chao}\n\n${X} xin gửi lại các bác thông tin học phí ${T2 ? `gộp ${T2}/${ym.slice(0, 4)}` : thangChu(ym)} của lớp mình ạ:\n${hoa(tenLop(c))}\n${hoc.length} buổi × ${vnd(phi)}/buổi = ${vnd(hoc.length * phi)}${nghi.length ? `\nNgày ${nghi.map(b => ngayGon(b.ngay)).join(', ')} lớp nghỉ, ${x} không tính học phí ${nghi.length > 1 ? 'các buổi' : 'buổi'} đó.` : ''}\n\nCác bác chủ động trừ đi số buổi nghỉ của các con (nếu có) giúp ${x} ạ.\n\n${nho} các bác quét mã QR của lớp hoặc bấm vào link dưới đây, rồi chọn tên con để lấy mã QR chuyển khoản riêng của con.\n${linkLop(id)}\n\n${X} Thảo cảm ơn các bác nhiều!`;
 };
 // mỗi lớp một link cố định, không theo tháng: trang tự hiện tháng cô đang thu
 const GOC = location.origin + location.pathname.replace(/[^/]*$/, '');
