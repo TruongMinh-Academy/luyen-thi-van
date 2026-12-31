@@ -313,7 +313,7 @@ function soBuoi(S, x, id, ym) {
   const n = chinh != null ? Math.min(chinh, dem) : dem, da = S.thu.reduce((a, p) => a + (p.hs === x.id && p.lop === id ? p.muc.reduce((u, m) => u + (m.ym === ym ? m.n : 0), 0) : 0), 0);
   return { b, n, da, con: phi ? Math.max(0, n - da) : 0, vang: b.filter(b => b.tt === 'vang'), phi };
 }
-const theoTen = (a, b) => { const t = x => x.ten.split(' ').pop(); return t(a).localeCompare(t(b), 'vi') || a.ten.localeCompare(b.ten, 'vi'); };
+const theoTen = (a, b) => { const t = x => x.ten.replace(/ \d+$/, '').split(' ').pop(); return t(a).localeCompare(t(b), 'vi') || a.ten.localeCompare(b.ten, 'vi'); };
 const trongLop = (S, id) => S.hs.filter(x => x.lop.includes(id) && !(x.thoi || {})[id]).sort(theoTen);
 
 // danh sách tính học phí của tháng: em đang học, cộng em đã thôi học nhưng tháng đó còn buổi

@@ -44,7 +44,7 @@ function gopThang(L) {
 const cacThang = (L, nam) => L.gopYm ? `tháng ${+L.gopYm.slice(5)} và tháng ${+L.ym.slice(5)}` : nam ? thangChu(L.ym) : `tháng ${+L.ym.slice(5)}`;
 function nhanTrang(L) {
   gopThang(L);
-  H.L = L; const cua = M.con.filter(c => c.lop === L.lop.vt && L.em.some(e => e.ma === c.ma)), ma = Q.con || (cua.length === 1 && !Q.ds ? cua[0].ma : ''), e = ma && L.em.find(e => e.ma === ma);
+  H.L = L; L.em.sort(theoTen); const cua = M.con.filter(c => c.lop === L.lop.vt && L.em.some(e => e.ma === c.ma)), ma = Q.con || (cua.length === 1 && !Q.ds ? cua[0].ma : ''), e = ma && L.em.find(e => e.ma === ma);
   if (!e) { if (H.buoc === 'tai') H.buoc = 'ten'; return veP(); }
   if (!H.con) { H.con = e.ma; H.n = e.con; H.buoc = 'buoi'; if (!Q.xem) { nhoCon(L, e); if (!Q.con) history.replaceState(null, '', duongDan(Q.lop, e.ma)); } }
   else { if (H.con !== e.ma) return; H.n = H.sua ? Math.min(H.n, e.con) : e.con; }
